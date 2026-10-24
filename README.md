@@ -2,6 +2,8 @@
 
 Agent skills for bioinformatics software and analysis, adapted from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Same philosophy: small, composable skills you invoke yourself; state lives in your repo (CONTEXT.md, ADRs, GitHub Issues). Adapted for the failures that matter in bioinformatics: silently wrong results, tests that agree with a wrong implementation, and restricted data.
 
+Design rationale and per-workflow guidance: [docs/design.md](docs/design.md).
+
 ## Install
 
 Copy or symlink `skills/*` into your agent's skills directory:
