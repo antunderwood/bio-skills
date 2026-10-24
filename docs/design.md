@@ -54,7 +54,7 @@ The set has 10 user-invoked skills and 17 model-invoked skills, of which 7 are s
 | `/bio-tickets` | Spec to tracer-bullet tickets with blocking edges | to-tickets |
 | `/bio-implement` | Ticket to tested code, three-axis review, PR | implement |
 | `/bio-explore` | Exploratory analysis with a lab log and anti-self-deception rules | new |
-| `/bio-promote` | Exploratory code to a tested module or pipeline step | new |
+| `/bio-formalise` | Exploratory code to a tested module or pipeline step | new |
 | `/bio-figure` | Claim to publication figure, data contract and source data | new |
 | `/bio-handoff` | Session summary for the next session or a colleague | handoff |
 
@@ -119,11 +119,11 @@ The cost of restricted is slower debugging: the agent cannot look at the read th
 
 ## How the workflows combine the skills
 
-Seven workflows share one quality gate. Workflows 1, 2, 3 and 6 follow the spine (grill, spec, tickets, implement with TDD and review); analysis and reproduction replace its front with explore and promote; figures run a short path of their own. The matrix shows which skills each workflow leans on.
+Seven workflows share one quality gate. Workflows 1, 2, 3 and 6 follow the spine (grill, spec, tickets, implement with TDD and review); analysis and reproduction replace its front with explore and formalise; figures run a short path of their own. The matrix shows which skills each workflow leans on.
 
 ![Skill flow: seven workflows, one quality gate](skill-flow.png)
 
-Packages, tools, pipelines and maintenance run the full spine; analyses and reproductions enter through explore and join the spine only when promoted; figures run their own short path.
+Packages, tools, pipelines and maintenance run the full spine; analyses and reproductions enter through explore and join the spine only when formalised; figures run their own short path.
 
 ### The entry point: `/bio-grill`
 
@@ -132,25 +132,25 @@ Packages, tools, pipelines and maintenance run the full spine; analyses and repr
 1. **Classify.** Map the task to a workflow (or an ordered pair, such as analysis then figures), recommend one with a runner-up, and have the user confirm. A workflow outside the repo's project types is flagged.
 2. **Discovery sweep.** Look for unknown unknowns before asking the checklist: prior art (always: bio.tools, nf-core, Snakemake catalog, Bioconductor, bioconda, PyPI, crates.io, papers), data surprises from the real inputs, output consumers, cost of being wrong, a pre-mortem, hidden stakeholders, real scale, history, and whether the work is needed at all. At most ten questions; everything else is recorded as a fact, risk or open question.
 3. **Workflow checklist.** The per-workflow questions, skipping what Phase 2 or existing ADRs settled. The oracle question is never skipped and must match the cost of being wrong.
-4. **Write down and hand off.** A scoping note in `docs/scoping/`, ADR drafts, GLOSSARY.md updates, and the recommended next command (`/bio-spec`, `/bio-explore`, `/bio-figure` or `/bio-promote`).
+4. **Write down and hand off.** A scoping note in `docs/scoping/`, ADR drafts, GLOSSARY.md updates, and the recommended next command (`/bio-spec`, `/bio-explore`, `/bio-figure` or `/bio-formalise`).
 
 | Skill | 1 Package (Python or R) | 2 Rust tool | 3 Pipeline (Nextflow or Snakemake) | 4 Analysis | 5 Figures | 6 Maintenance | 7 Reproduction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `/bio-grill` | Core | Core | Core | Short, inside explore | Inside `/bio-figure` | Core | Short, inside explore |
-| `/bio-spec`, `/bio-tickets` | Core | Core | Core | Promotion only | Optional, one per figure | Core | Promotion only |
-| `/bio-implement` | Core | Core | Core | Via promote | Optional | Core | Via promote |
-| `/bio-explore`, `/bio-promote` |  |  |  | Core |  |  | Core |
+| `/bio-spec`, `/bio-tickets` | Core | Core | Core | Formalisation only | Optional, one per figure | Core | Formalisation only |
+| `/bio-implement` | Core | Core | Core | Via formalise | Optional | Core | Via formalise |
+| `/bio-explore`, `/bio-formalise` |  |  |  | Core |  |  | Core |
 | `/bio-figure` |  |  |  | Often | Core |  | Often |
 | `bio-inspect-data` | Core | Core | Core | Core | Often | Core | Core |
 | `bio-conventions` | Core | Core | Core | Core | Rare | Core | Core |
-| `bio-tdd` | Core | Core | Core (module or script level) | In promote | Number asserts only | Core | In promote |
-| `bio-fixtures` | Core | Core | Core (test profile or `.test`) | In promote | Rare | Core | Rare |
+| `bio-tdd` | Core | Core | Core (module or script level) | In formalise | Number asserts only | Core | In formalise |
+| `bio-fixtures` | Core | Core | Core (test profile or `.test`) | In formalise | Rare | Core | Rare |
 | `bio-diagnose` | Often | Often | Often | Often | Rare | Core | Often |
-| `bio-review` (3 axes) | Core | Core | Core | In promote | Often | Core | In promote |
+| `bio-review` (3 axes) | Core | Core | Core | In formalise | Often | Core | In formalise |
 | `bio-repro` | At release | At release | Core | Core | Core | Core | Core |
-| `bio-module-design` | Core | Core | Modules, rules, scripts | In promote | Split compute and plot | Core, survey first | In promote |
-| Stack skill | `bio-python-package` or `bio-r-package` | `bio-rust-tool` | `bio-nextflow` or `bio-snakemake`, plus the package skill for scripts | `bio-python-package` or `bio-r-package` at promotion | `bio-figure-craft` or `bio-figure-craft-r` | The stack skill of the existing code | As analysis |
-| Main oracle | Hand fixture plus reference tool | Characterisation plus hand fixture | Module fixtures plus invariants | Positive controls plus promoted tests | Numbers asserted against source | Characterisation plus hand fixture for new behaviour | The paper's numbers within a stated tolerance, plus positive controls |
+| `bio-module-design` | Core | Core | Modules, rules, scripts | In formalise | Split compute and plot | Core, survey first | In formalise |
+| Stack skill | `bio-python-package` or `bio-r-package` | `bio-rust-tool` | `bio-nextflow` or `bio-snakemake`, plus the package skill for scripts | `bio-python-package` or `bio-r-package` at formalisation | `bio-figure-craft` or `bio-figure-craft-r` | The stack skill of the existing code | As analysis |
+| Main oracle | Hand fixture plus reference tool | Characterisation plus hand fixture | Module fixtures plus invariants | Positive controls plus formalised tests | Numbers asserted against source | Characterisation plus hand fixture for new behaviour | The paper's numbers within a stated tolerance, plus positive controls |
 
 ## Workflow 1: a new Python or R package
 
@@ -208,7 +208,7 @@ Pipelines follow the spine, but the tracer bullet is the test profile: a two-sam
 
 ## Workflow 4: bespoke analysis
 
-This is where Pocock's spec-first workflow does not fit, and forcing it would lock in assumptions before the data has been seen. Analysis runs in two phases: explore under a lab log, then promote what matters into tested code.
+This is where Pocock's spec-first workflow does not fit, and forcing it would lock in assumptions before the data has been seen. Analysis runs in two phases: explore under a lab log, then formalise what matters into tested code.
 
 **Phase A: explore**
 
@@ -219,9 +219,9 @@ This is where Pocock's spec-first workflow does not fit, and forcing it would lo
 5. Filters, thresholds and models chosen along the way become ADRs. Quick plots use `bio-figure-craft` defaults.
 6. The log counts every comparison tried, and labels any post hoc change of threshold or method.
 
-**Phase B: promote**, triggered when a result will be published, reused, or fed into a pipeline.
+**Phase B: formalise**, triggered when a result will be published, reused, or fed into a pipeline.
 
-1. `/bio-promote` inventories the code and every implicit decision, turning each into an ADR or a `bio:needs-human` question.
+1. `/bio-formalise` inventories the code and every implicit decision, turning each into an ADR or a `bio:needs-human` question.
 2. A characterisation test freezes current outputs on a fixture, so restructuring cannot silently change results.
 3. At least one independent oracle is added, because characterisation proves "unchanged", not "right".
 4. `bio-module-design` splits loading, science and plotting; `bio-tdd` rebuilds slice by slice; `bio-review` runs the three axes.
@@ -229,7 +229,7 @@ This is where Pocock's spec-first workflow does not fit, and forcing it would lo
 
 **Where it usually goes wrong:** the garden of forking paths (many analyses, one reported); confounding of condition with batch; a result that depends on a single outlier sample; notebooks run out of order. The log and the counted comparisons are the main defence.
 
-**Language.** `bio-explore` picks the language per step from the repo's `languages` setting, recommending whichever has the established method (R for DESeq2, edgeR or limma; Python for scanpy). R steps run from Quarto or scripts under `renv`, Python steps under uv. Mixed projects pass data through files with a stated schema (Parquet, h5ad, RDS), never through in-memory bridges in final code. Promotion goes to `bio-r-package` or `bio-python-package` in the same language as the analysis, or into a pipeline script.
+**Language.** `bio-explore` picks the language per step from the repo's `languages` setting, recommending whichever has the established method (R for DESeq2, edgeR or limma; Python for scanpy). R steps run from Quarto or scripts under `renv`, Python steps under uv. Mixed projects pass data through files with a stated schema (Parquet, h5ad, RDS), never through in-memory bridges in final code. Formalisation goes to `bio-r-package` or `bio-python-package` in the same language as the analysis, or into a pipeline script.
 
 ## Workflow 5: publication figures
 
@@ -270,7 +270,7 @@ Re-deriving a published result from its paper and public data, to check it or to
 2. `/bio-explore` records the tolerance that counts as reproduced, then each step in the lab log before it runs. Data accessions and tool versions come from the paper; everything it leaves unstated is logged as a choice.
 3. Where the result differs from the paper, the difference is a finding, not a failure: log it with the candidate causes (version, filter, reference, unstated parameter) and test them one at a time.
 4. Under a restricted data policy only public data enters the agent's context; the human runs anything on controlled-access data and reports aggregates.
-5. Promotion via `/bio-promote` is optional and only if the reproduction will be reused.
+5. Formalisation via `/bio-formalise` is optional and only if the reproduction will be reused.
 
 **Oracle mix:** the paper's numbers within a stated tolerance, plus positive controls. Agreement with a paper shows the method was followed, not that the paper is right.
 

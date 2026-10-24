@@ -32,7 +32,7 @@ A repo's project type (from `/bio-setup`) is not the same as the task's workflow
 | Turning a result into a figure for others | 5 Figures | `/bio-figure` |
 | Changing code that already exists (bug fix, refactor, extension) in any stack | 6 Maintenance | `/bio-spec` |
 | Re-deriving a published result from its paper and public data | 7 Reproduction | `/bio-explore` |
-| Making an existing exploratory result reliable | 4 then 1 or 3 | `/bio-promote` |
+| Making an existing exploratory result reliable | 4 then 1 or 3 | `/bio-formalise` |
 
 ## Phase 2: discovery sweep (unknown unknowns)
 

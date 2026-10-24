@@ -25,7 +25,7 @@ disable-model-invocation: true
    - r-package: as python-package, with Bioconductor class round-trips (import, `seqinfo` set, export) as an early slice and a vignette ticket last.
    - snakemake-pipeline: `.test` config + schemas + one rule end to end → one ticket per added rule, each extending `.test` → execution profiles → full-size run (human).
    - maintenance (existing code, any stack): characterisation harness and `bio-module-design` survey → one ticket per behaviour change, each with a test pinning the new behaviour and an ADR if numeric output changes → changelog and `bio-repro` check. A small fix may be a single ticket with no spec.
-   - analysis and reproduction: not ticketed by default; use `/bio-explore`. Ticket only the promotion work.
+   - analysis and reproduction: not ticketed by default; use `/bio-explore`. Ticket only the formalisation work.
    - figures: one ticket per figure, plus one for shared style.
 4. Ask for approval, then create issues in dependency order: `gh issue create --label bio:ticket --body ...` with `Part of #<spec>` and `Blocked by #<n>` lines. Label tickets without open blockers `bio:ready-for-agent`.
 5. Post a checklist comment on the spec issue linking all tickets.

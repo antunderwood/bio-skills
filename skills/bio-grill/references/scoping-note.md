@@ -3,7 +3,7 @@
 - Date: YYYY-MM-DD
 - Requested by: @handle
 - Workflow: 1 Package | 2 Rust tool | 3 Pipeline | 4 Analysis | 5 Figures (and order, if several)
-- Next command: /bio-spec | /bio-explore | /bio-figure | /bio-promote
+- Next command: /bio-spec | /bio-explore | /bio-figure | /bio-formalise
 
 ## Request
 

@@ -28,7 +28,7 @@ Most tools and analyses decompose into three layers. Keep them separate:
 - In Nextflow, a module is a process or subworkflow: one tool, one responsibility, inputs and outputs as typed channels with `meta` maps.
 - In Snakemake, a rule wraps one tool or one script; science lives in `workflow/scripts/` as importable, tested functions, not inline `run:` blocks.
 - In R, reuse Bioconductor classes as the domain types (GRanges, SummarizedExperiment) rather than parallel data frames.
-- In notebooks promoted to code, the cells that compute become science functions; the cells that load become readers; the cells that plot go to `figures/`.
+- In notebooks formalised to code, the cells that compute become science functions; the cells that load become readers; the cells that plot go to `figures/`.
 
 ## When surveying a codebase
 

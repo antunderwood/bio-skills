@@ -1,6 +1,6 @@
 ---
 name: bio-explore
-description: Exploratory or bespoke analysis loop. Frames the question, keeps a lab log of hypotheses, decisions and results, separates exploratory from confirmatory work, and marks code for later promotion. Also runs Workflow 7, reproducing a published result. Use when the answer's shape is not yet known, or to re-derive a paper's numbers.
+description: Exploratory or bespoke analysis loop. Frames the question, keeps a lab log of hypotheses, decisions and results, separates exploratory from confirmatory work, and marks code for later formalisation. Also runs Workflow 7, reproducing a published result. Use when the answer's shape is not yet known, or to re-derive a paper's numbers.
 disable-model-invocation: true
 ---
 
@@ -46,7 +46,7 @@ Use when the scoping note's workflow is 7 Reproduction. The paper is the hypothe
 
 ## Exit
 
-When a result matters (goes in a paper, is reused, or feeds a pipeline), suggest `/bio-promote`. When pausing, suggest `/bio-handoff`.
+When a result matters (goes in a paper, is reused, or feeds a pipeline), suggest `/bio-formalise`. When pausing, suggest `/bio-handoff`.
 
 ## LOG.md template
 

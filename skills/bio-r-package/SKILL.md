@@ -1,6 +1,6 @@
 ---
 name: bio-r-package
-description: Conventions for bioinformatics R packages and R analysis projects using renv, testthat, lintr/styler and Bioconductor classes (GRanges, SummarizedExperiment). Use when creating or changing R package code, or when an R analysis is promoted to reusable code.
+description: Conventions for bioinformatics R packages and R analysis projects using renv, testthat, lintr/styler and Bioconductor classes (GRanges, SummarizedExperiment). Use when creating or changing R package code, or when an R analysis is formalised to reusable code.
 ---
 
 # bio-r-package

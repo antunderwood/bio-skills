@@ -29,7 +29,7 @@ User-invoked (you type the command):
 | `/bio-tickets` | Spec to tracer-bullet tickets with blocking edges |
 | `/bio-implement` | Ticket to tested code to three-axis review to PR |
 | `/bio-explore` | Exploratory analysis with a lab log |
-| `/bio-promote` | Exploratory code to tested module or pipeline step |
+| `/bio-formalise` | Exploratory code to tested module or pipeline step |
 | `/bio-figure` | Claim to publication figure with source data |
 | `/bio-handoff` | Session summary for the next session or colleague |
 
