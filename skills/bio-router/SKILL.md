@@ -18,6 +18,8 @@ Recommend the next skill. Do not run it; tell the user which slash command to ty
 | A spec issue exists; needs breaking into work | `/bio-tickets` |
 | A ticket labelled `bio:ready-for-agent` | `/bio-implement` |
 | Open question about data; not sure what the answer looks like | `/bio-explore` |
+| Reproduce a paper's numbers from its public data | `/bio-grill`, then `/bio-explore` (reproduction mode) |
+| Change existing code (fix, refactor, extension) and outputs must stay trustworthy | `/bio-grill`; it routes to `/bio-spec` and `/bio-tickets` with a characterisation harness first |
 | An exploratory result needs to become reliable code or a pipeline step | `/bio-promote` |
 | Need a figure for a paper, talk or report | `/bio-figure` |
 | Context window filling up, or stopping for the day | `/bio-handoff` |

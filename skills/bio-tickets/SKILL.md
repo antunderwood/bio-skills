@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## Principles
 
-- **Ticket 1 is always the tracer bullet:** the thinnest path from real input format to real output format, on the tiny fixture, with the feedback-loop command wired into CI. Everything else deepens it.
+- **Ticket 1 is always the tracer bullet:** the thinnest path from real input format to real output format, on the tiny fixture, with the feedback-loop command wired into CI. Everything else deepens it. For maintenance (Workflow 6) the tracer is the characterisation harness: current outputs frozen on fixtures, with tool and data versions recorded, before any change.
 - **Vertical, not horizontal.** "Count reads per gene on the fixture, end to end" is a slice. "Write the BAM parser" is a layer and is not a ticket.
 - **Each ticket names its oracle** and the test that will go red first.
 - **Each ticket fits one agent session**: a reviewer can read the diff in 15 minutes.
@@ -20,11 +20,12 @@ disable-model-invocation: true
 2. Draft the ticket list in chat as a table: number, title, slice description, oracle, blocked by.
 3. Typical shapes by project type (adapt, do not copy blindly):
    - python-package: tracer (CLI reads fixture, writes output) → core algorithm on hand fixture → property tests for invariants → edge formats (gz, CRAM, empty input) → performance on realistic size → packaging.
-   - rust-tool (adapted): characterisation harness against reference tool → tracer → feature parity slices, one per behaviour → deliberate divergences (each with an ADR) → benchmarks.
+   - rust-tool (port): characterisation harness against reference tool → tracer → feature parity slices, one per behaviour → deliberate divergences (each with an ADR) → benchmarks.
    - nextflow-pipeline: test profile + sample sheet + one module end to end → one ticket per added stage, each extending the test profile → resume and failure handling → full-size run on real infrastructure (human).
    - r-package: as python-package, with Bioconductor class round-trips (import, `seqinfo` set, export) as an early slice and a vignette ticket last.
    - snakemake-pipeline: `.test` config + schemas + one rule end to end → one ticket per added rule, each extending `.test` → execution profiles → full-size run (human).
-   - analysis: not ticketed by default; use `/bio-explore`. Ticket only the promotion work.
+   - maintenance (existing code, any stack): characterisation harness and `bio-module-design` survey → one ticket per behaviour change, each with a test pinning the new behaviour and an ADR if numeric output changes → changelog and `bio-repro` check. A small fix may be a single ticket with no spec.
+   - analysis and reproduction: not ticketed by default; use `/bio-explore`. Ticket only the promotion work.
    - figures: one ticket per figure, plus one for shared style.
 4. Ask for approval, then create issues in dependency order: `gh issue create --label bio:ticket --body ...` with `Part of #<spec>` and `Blocked by #<n>` lines. Label tickets without open blockers `bio:ready-for-agent`.
 5. Post a checklist comment on the spec issue linking all tickets.

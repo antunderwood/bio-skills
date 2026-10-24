@@ -28,13 +28,13 @@ benches/           # criterion
 - **rust-htslib:** wraps C htslib; mature CRAM and remote file support; positions 0-based; needs C toolchain.
 - Record the choice as an ADR. Do not mix both for one format.
 
-## Adapting an existing tool (port or reimplementation)
+## Porting an existing tool (reimplementation)
 
 1. **Characterise first.** Build a harness that runs the reference tool (pinned version, in a container) and the new tool on the same fixtures and compares outputs field by field. Commit the reference outputs with the version that produced them.
 2. Choose a parity target per behaviour: exact, within tolerance, or deliberate divergence. **Every divergence is an ADR** with the reason (bug in the original, performance, correctness) and a test that pins the new behaviour.
 3. Port one behaviour per ticket (vertical slices), keeping the harness green.
 4. Watch for silent differences: sort stability, tie-breaking, floating-point summation order, default filters (MAPQ, duplicates, secondary/supplementary flags), header ordering.
-5. If adapting an existing Rust codebase, run `bio-module-design` as a survey first and agree the seams before editing.
+5. Changing an existing Rust codebase is Workflow 6 (maintenance): survey with `bio-module-design` and freeze current output with a characterisation harness before editing.
 
 ## Commands and checks
 
