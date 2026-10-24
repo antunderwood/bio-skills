@@ -1,0 +1,47 @@
+---
+name: bio-python-package
+description: Conventions for bioinformatics Python packages using uv, pytest, hypothesis, ruff and pyright: src layout, typed domain objects, CLI, fixtures and distribution via PyPI and bioconda. Use when creating or changing a Python package.
+---
+
+# bio-python-package
+
+## Layout
+
+```
+pyproject.toml          # project metadata, [tool.ruff], [tool.pytest.ini_options], [tool.pyright]
+uv.lock
+src/<pkg>/
+    __init__.py         # public API re-exports only
+    io/                 # readers and writers; all convention handling (bio-conventions)
+    types.py            # Interval, Strand, Assembly ... with invariants
+    core/               # science: pure functions over types
+    cli.py              # thin: parse args, call core, write output
+tests/
+    fixtures/           # bio-fixtures; make_fixtures.py; README.md
+    test_<seam>.py
+    test_properties.py  # hypothesis
+```
+
+## Commands
+
+- Create: `uv init --package --lib <name>`; Python version from the grill (default: the oldest still supported that the deps allow).
+- Add deps: `uv add pysam` (or `polars`, `numpy`); dev: `uv add --dev pytest hypothesis ruff pyright pytest-cov`.
+- Feedback loop: `uv run pytest -x -q` (keep under 60 s); add `uv run ruff check && uv run ruff format --check && uv run pyright`.
+- CI: GitHub Actions running the same commands with `uv sync --locked` on Linux and macOS for each supported Python.
+
+## Conventions
+
+- Type hints everywhere; pyright in `standard` or `strict` mode on `src/`.
+- Domain types as frozen dataclasses (or attrs) validating in `__post_init__`; enums for strand and convention.
+- Library code raises specific exceptions with context (file, record number, contig); only `cli.py` exits.
+- Logging via `logging`, never `print` in library code.
+- Heavy optional deps (e.g. plotting) behind extras: `[project.optional-dependencies]`.
+- pysam objects stay inside `io/`; convert to domain types at the edge (pysam is 0-based half-open internally).
+- Hypothesis strategies for domain types live in `tests/strategies.py` and are reused across property tests (`bio-tdd` invariants).
+- CLI with `argparse` or `typer`; every option documented; `--version` prints package and key dependency versions.
+
+## Distribution
+
+- PyPI via trusted publishing from a GitHub release workflow.
+- Bioconda recipe once the package has CLI users who need non-Python deps; pin minimum versions, not exact, in the recipe.
+- Tag releases; changelog per release noting any change that alters numeric output.

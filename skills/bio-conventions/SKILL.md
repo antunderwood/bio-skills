@@ -1,0 +1,29 @@
+---
+name: bio-conventions
+description: Guard against silent scientific errors from convention mismatches. Checks coordinates, genome builds, contig names, strand, quality encodings, IDs and units at every boundary. Use when writing or reviewing code that reads, converts or writes genomic data.
+---
+
+# bio-conventions
+
+Most wrong-but-plausible bioinformatics results come from a convention crossing a boundary unconverted. For every boundary in the change (file in, file out, library call, join between tables), state the convention on each side and how it is converted. See `references/conventions.md` for the reference table.
+
+## Rules
+
+1. **One internal convention, converted at the edges.** Internally use a typed representation (e.g. an `Interval` with an explicit `convention` field, or 0-based half-open everywhere internally) and convert only in readers and writers. Never pass raw `(chrom, start, end)` tuples across module boundaries.
+2. **Build is data, not an assumption.** Carry assembly name through the program; refuse to join or compare inputs whose builds differ. Check contig lengths, not only names.
+3. **Contig names are normalised in one place** with an explicit mapping, never by ad hoc string stripping of `chr` (it breaks `chrM` vs `MT`, and alt/decoy contigs).
+4. **Strand is an enum** (`+`, `-`, `.` / unknown), never a boolean. Reverse complement applies only where strand says so.
+5. **IDs:** join on stable IDs, not symbols. Decide whether versions (`.12`) are kept or stripped and do it in one place.
+6. **Quantities carry units** in names or types: `depth`, `fraction`, `phred`, `log2fc`, `tpm`, `bp`.
+7. **Every conversion has a round-trip test** and a hand-checked example at the edges (position 1, last base of a contig, zero-length interval, minus strand).
+
+## Checklist for review
+
+- [ ] BED read as 0-based half-open; GTF/GFF/VCF/SAM POS as 1-based
+- [ ] Conversion `start0 = start1 - 1`, `end` unchanged, tested at edges
+- [ ] Assembly checked on every input against config
+- [ ] Contig naming normalised once, alt/MT handled
+- [ ] Strand handled explicitly; minus-strand features tested
+- [ ] Quality encoding detected, not assumed
+- [ ] IDs joined on stable, consistently versioned keys
+- [ ] Units explicit in names or types

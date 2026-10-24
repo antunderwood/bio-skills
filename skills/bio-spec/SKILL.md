@@ -1,0 +1,40 @@
+---
+name: bio-spec
+description: Turn the current conversation (usually after /bio-grill) into a spec published as a GitHub issue, including a Scientific Contract section. No re-interview; synthesise what was agreed. Adapted from Pocock's to-spec.
+disable-model-invocation: true
+---
+
+# bio-spec
+
+Synthesise, do not re-grill. If something essential is missing, ask at most three questions (one at a time) and mark the rest as open questions.
+
+## Spec structure
+
+Write the issue body with exactly these sections:
+
+1. **Problem.** One paragraph in CONTEXT.md vocabulary.
+2. **Outcome.** What exists when this is done; who uses it.
+3. **Scientific contract.**
+   - Inputs: formats, reference assembly and annotation (exact versions), coordinate convention, expected sizes.
+   - Outputs: format and fields, coordinate convention, units.
+   - Invariants that must always hold (e.g. read counts conserved through filtering: kept + discarded = input).
+   - Oracle: how correctness is established (hand fixture, simulation, truth set, reference tool + version + tolerance).
+   - Assumptions and their ADR numbers.
+4. **Engineering contract.** Public interfaces (function signatures, CLI, Nextflow params), performance target, platforms.
+5. **Feedback loop.** The tiny end-to-end fixture and the single command that runs it in under `feedback_loop.max_seconds`.
+6. **Out of scope.**
+7. **Open questions.** Each with an owner, labelled `bio:needs-human` if blocking.
+8. **Data policy note.** Which policy applies and anything it rules out.
+
+## Publish
+
+1. Show the draft in chat and ask for approval (publishing changes the remote repo).
+2. `gh issue create --title "Spec: <outcome>" --label bio:spec --body-file <tmp file>`.
+3. If scientific decisions need sign-off, add `bio:science-review`. Do not mention or assign anyone unless the user asks.
+4. Link the ADRs and CONTEXT.md changes. Commit those files on a branch named `spec/<short-name>`.
+5. Suggest `/bio-tickets` next.
+
+## Rules
+
+- Never paste data records or sample identifiers into the issue under `restricted` policy.
+- Prefer precise numbers with units over adjectives ("under 2 GB RAM on 30x WGS chr20", not "efficient").

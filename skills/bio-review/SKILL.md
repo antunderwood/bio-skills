@@ -1,0 +1,24 @@
+---
+name: bio-review
+description: Three-axis review of a diff for bioinformatics code: engineering quality, faithfulness to the spec, and scientific validity. Runs each axis as an independent sub-agent so reviews do not contaminate each other. Use before committing or merging any non-trivial change.
+---
+
+# bio-review
+
+Pocock's `code-review` reviews coding standards and faithfulness to the spec in parallel sub-agents. Bioinformatics adds a third axis, because code can match the spec and pass review while computing the wrong science.
+
+## Run
+
+1. Gather: the diff (`git diff main...HEAD`), the ticket and spec issues, linked ADRs, CONTEXT.md, test output.
+2. Launch three sub-agents **in parallel**, each with only the material it needs and the checklist in `references/checklists.md`. They must not see each other's findings.
+   - **Engineering:** readability, module depth (`bio-module-design`), tests at the seam, error handling, performance, smells.
+   - **Spec faithfulness:** does the diff do what the ticket and spec say, no more and no less; scientific contract fields honoured; out-of-scope respected.
+   - **Scientific validity:** conventions (`bio-conventions` checklist), oracle strength (`bio-tdd` hierarchy), statistical assumptions, edge cases in biology (minus strand, multi-mappers, multi-allelics, sex chromosomes, MT, alt contigs), whether the code does what a methods section would claim.
+3. Merge findings into one list with severity: **blocker** (wrong result possible, data policy breach, failing test), **should fix**, **note**. Each finding names file, line and a concrete fix.
+4. If the scientific axis finds a blocker that needs judgement, label the PR or ticket `bio:science-review`, name the repo's `science_reviewer` from `.bio-skills.yaml` in your message to the user (do not tag or notify them yourself), and ask the human; do not decide it yourself.
+
+## Rules
+
+- A reviewer that only praises has failed. Each axis must report at least what it checked.
+- Reviewers do not edit code. The implementer fixes or explains.
+- For high-stakes changes (anything feeding a publication or clinical-adjacent output), recommend a human scientific reviewer in addition.

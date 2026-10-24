@@ -1,0 +1,30 @@
+---
+name: bio-router
+description: Not sure which bio-* skill to use? Describe the situation and this recommends the next user-invoked skill and why. Good starting point for new users.
+disable-model-invocation: true
+---
+
+# bio-router
+
+Recommend the next skill. Do not run it; tell the user which slash command to type and why, in two or three lines.
+
+## Decision table
+
+| Situation | Next skill |
+| --- | --- |
+| Repo has no `.bio-skills.yaml` | `/bio-setup` |
+| New idea, feature, or bug of real size; nothing written down yet | `/bio-grill` |
+| Grilling done in this conversation; need it on GitHub | `/bio-spec` |
+| A spec issue exists; needs breaking into work | `/bio-tickets` |
+| A ticket labelled `bio:ready-for-agent` | `/bio-implement` |
+| Open question about data; not sure what the answer looks like | `/bio-explore` |
+| An exploratory result needs to become reliable code or a pipeline step | `/bio-promote` |
+| Need a figure for a paper, talk or report | `/bio-figure` |
+| Context window filling up, or stopping for the day | `/bio-handoff` |
+| Small, obvious fix (typo, one-line change) | No skill. Just ask, then run the tests. |
+
+## How to answer
+
+1. Check repo state: `.bio-skills.yaml`, open issues with `bio:*` labels (`gh issue list --label bio:spec`), recent ADRs, `analysis/LOG.md`.
+2. Pick one skill. If two are plausible, name the first and say when to use the second.
+3. If the user describes a hard bug, point out that `bio-diagnose` will be used automatically inside `/bio-implement`, or they can ask for it directly.
