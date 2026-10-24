@@ -1,6 +1,6 @@
 ---
 name: bio-explore
-description: Exploratory or bespoke analysis loop. Frames the question, keeps a lab log of hypotheses, decisions and results, separates exploratory from confirmatory work, and marks code for later promotion. Use when the answer's shape is not yet known.
+description: Exploratory or bespoke analysis loop. Frames the question, keeps a lab log of hypotheses, decisions and results, separates exploratory from confirmatory work, and marks code for later promotion. Also runs Workflow 7, reproducing a published result. Use when the answer's shape is not yet known, or to re-derive a paper's numbers.
 disable-model-invocation: true
 ---
 
@@ -27,6 +27,16 @@ For each step:
 6. **Decisions** (filters, thresholds, model) go to ADRs, not just the log.
 7. Quick looks use `bio-figure-craft` (Python) or `bio-figure-craft-r` (R) defaults; publication figures go through `/bio-figure` later.
 
+## Reproduction mode (Workflow 7)
+
+Use when the scoping note's workflow is 7 Reproduction. The paper is the hypothesis and its published numbers are the oracle.
+
+1. **Fix the target before running anything.** In LOG.md list each table, figure or number to reproduce, with the paper's PMID or DOI, and the tolerance that counts as reproduced (e.g. counts within 1%, same top 10 genes, p-values within an order of magnitude). Do not change it afterwards without logging a post hoc change.
+2. **Take inputs from the paper.** Data accessions, tool versions, reference and annotation releases. Anything the paper leaves unstated is logged as a **choice** with the alternatives considered, not assumed silently.
+3. **Public data only in context.** Under `restricted`, anything controlled-access is run by the human, who reports aggregates (`bio-data-policy`).
+4. **Differences are findings.** If a number differs beyond tolerance, log candidate causes (version, filter, reference, unstated parameter) and test them one at a time, counting each as a comparison tried. Never tune parameters until the numbers match: that is curve fitting, not reproduction.
+5. **Close each target** as `reproduced`, `diverged` (with the best-supported cause) or `not reproducible` (inputs or methods unavailable). Agreement shows the method was followed, not that the paper is right.
+
 ## Guarding against self-deception
 
 - Count and log every test or comparison tried, not just the ones that worked. Report the number when presenting results.
@@ -48,6 +58,6 @@ When a result matters (goes in a paper, is reused, or feeds a pipeline), suggest
 - Method / command:
 - Result (path):
 - Interpretation:
-- Status: exploratory | confirmed | abandoned
+- Status: exploratory | confirmed | abandoned (reproduction: reproduced | diverged | not reproducible)
 - Tests tried so far in this question: N
 ```
