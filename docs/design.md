@@ -29,6 +29,7 @@ Each skill exists to stop a specific, recurring failure. Pocock's four failure m
 | 5 | Code works but the science is wrong | Convention mismatches, untested assumptions | `bio-conventions`, `bio-inspect-data`, scientific axis of `bio-review` |
 | 6 | Tests agree with a wrong implementation | Implementer wrote the expected values | Oracle hierarchy in `bio-tdd` |
 | 7 | Results cannot be reproduced or data leaks | Unpinned tools and references; agent reads restricted data | `bio-repro`, `bio-data-policy` |
+| 8 | Work starts in the wrong shape, or should not start at all | Wrong workflow chosen; unknown unknowns (existing tool, data surprise, hidden consumer) never surfaced | Phases 1 and 2 of `bio-grill`, scoping note |
 
 Five rules hold across every skill:
 
@@ -48,7 +49,7 @@ The set has 10 user-invoked orchestrators and 17 model-invoked disciplines, of w
 | --- | --- | --- |
 | `/bio-setup` | One-time repo config: project type, data policy, labels, CONTEXT.md, ADRs | setup-matt-pocock-skills |
 | `/bio-router` | Recommends the next skill for the situation | ask-matt |
-| `/bio-grill` | Interview to shared understanding with a per-project-type scientific checklist | grill-with-docs |
+| `/bio-grill` | Entry point for any work: classifies the task into a workflow, sweeps for unknown unknowns (prior art always), runs the workflow checklist, writes a scoping note | grill-with-docs |
 | `/bio-spec` | Conversation to a GitHub spec issue with a Scientific Contract section | to-spec |
 | `/bio-tickets` | Spec to tracer-bullet tickets with blocking edges | to-tickets |
 | `/bio-implement` | Ticket to tested code, three-axis review, PR | implement |
@@ -87,9 +88,10 @@ Every workflow below rests on five repo artefacts that `/bio-setup` creates once
 
 | Artefact | What it holds | Maintained by |
 | --- | --- | --- |
-| `.bio-skills.yaml` | Project types, `data_policy`, GitHub labels, reference assembly and release, contig style, fixture paths, feedback-loop time limit (60 s) | `/bio-setup`; changes recorded as ADRs |
+| `.bio-skills.yaml` | Project types, languages, `data_policy`, GitHub labels, reference assembly and release, contig style, science reviewer and backup, Bioconductor release, executors (local by default), feedback-loop time limit (60 s) | `/bio-setup`; changes recorded as ADRs |
 | `CONTEXT.md` | Glossary seeded with overloaded bio terms (sample, library, read, fragment, depth, coverage, variant, allele, genotype, count) | `/bio-grill`, `/bio-explore` |
 | `docs/adr/` | One file per scientific, engineering or data-policy decision; doubles as the methods section | `bio-grilling` drafts; humans accept |
+| `docs/scoping/` | One scoping note per piece of work: chosen workflow, prior art, facts, risks, open questions, pre-mortem | `/bio-grill`; read by `/bio-spec`, `/bio-explore`, `/bio-figure` |
 | GitHub Issues | `bio:spec`, `bio:ticket`, `bio:decision`, `bio:needs-human`, `bio:ready-for-agent`, `bio:science-review` labels | `/bio-spec`, `/bio-tickets`, `/bio-implement` |
 | `tests/fixtures/` | Small fixtures, their generator script, truth files and provenance README | `bio-fixtures` |
 
@@ -123,6 +125,15 @@ Four workflows share one spine (grill, spec, tickets, implement with TDD and rev
 
 Packages, tools and pipelines run the full spine; analyses enter through explore and join the spine only when promoted; figures run their own short path.
 
+### The entry point: `/bio-grill`
+
+`/bio-setup` is repo-level and runs once; it does not choose a workflow, because one repo hosts many kinds of task. Every piece of work of real size starts with `/bio-grill`, the equivalent of Pocock's grill-with-docs, in four phases:
+
+1. **Classify.** Map the task to a workflow (or an ordered pair, such as analysis then figures), recommend one with a runner-up, and have the user confirm. A workflow outside the repo's project types is flagged.
+2. **Discovery sweep.** Look for unknown unknowns before asking the checklist: prior art (always: bio.tools, nf-core, Snakemake catalog, Bioconductor, bioconda, PyPI, crates.io, papers), data surprises from the real inputs, output consumers, cost of being wrong, a pre-mortem, hidden stakeholders, real scale, history, and whether the work is needed at all. At most ten questions; everything else is recorded as a fact, risk or open question.
+3. **Workflow checklist.** The per-workflow questions, skipping what Phase 2 or existing ADRs settled. The oracle question is never skipped and must match the cost of being wrong.
+4. **Write down and hand off.** A scoping note in `docs/scoping/`, ADR drafts, CONTEXT.md updates, and the recommended next command (`/bio-spec`, `/bio-explore`, `/bio-figure` or `/bio-promote`).
+
 | Skill | 1 Package (Python or R) | 2 Rust tool | 3 Pipeline (Nextflow or Snakemake) | 4 Analysis | 5 Figures |
 | --- | --- | --- | --- | --- | --- |
 | `/bio-grill` | Core | Core | Core | Short, inside explore | Inside `/bio-figure` |
@@ -146,7 +157,7 @@ Packages, tools and pipelines run the full spine; analyses enter through explore
 The full spec-driven spine applies: grill, spec, tickets, then implement one tracer-bullet slice at a time. Example used below: a package that counts reads per gene from BAM files, with a CLI and a library API.
 
 1. `/bio-setup` → project type `python-package`; policy restricted unless the target data is public.
-2. `/bio-grill` → `bio-inspect-data` reads a representative BAM header and GTF first (build, contig style, sort order, annotation release). Grill covers the public API, CLI vs library, strandedness handling, multi-mapper policy, and the oracle. Decisions such as "count fragments, not reads, for paired-end" become ADRs.
+2. `/bio-grill` → `bio-inspect-data` reads a representative BAM header and GTF first (build, contig style, sort order, annotation release). It classifies the task as Workflow 1, searches for prior art (does an existing counter already fit?), then grills on the public API, CLI vs library, strandedness handling, multi-mapper policy, and the oracle. Decisions such as "count fragments, not reads, for paired-end" become ADRs.
 3. `/bio-spec` → issue with the scientific contract: inputs (coordinate-sorted BAM, GENCODE 46 GTF, 1-based closed), output columns, invariant `assigned + unassigned_by_reason = total`, oracle (hand fixture plus differential test against featureCounts at a pinned version).
 4. `/bio-tickets` → ticket 1 is the tracer: CLI reads a 20-read fixture, writes a counts table, CI runs `uv run pytest`. Later tickets: strand modes, multi-mappers, property tests, CRAM, performance on one chromosome, packaging.
 5. `/bio-implement` per ticket → loads `bio-python-package`; `bio-fixtures` builds hand-written SAM and a toy GTF with a minus-strand gene and an overlapping pair; `bio-tdd` red-green at the CLI and `count_reads()` seams; `bio-conventions` checks GTF to internal conversion; `bio-review` runs the three axes; PR closes the ticket.
@@ -202,7 +213,7 @@ This is where Pocock's spec-first workflow does not fit, and forcing it would lo
 
 **Phase A: explore**
 
-1. `/bio-explore` → a short grill (at most five questions): the question as a falsifiable statement, the design (conditions, replicates, batches, confounders), and what result would change the conclusion.
+1. `/bio-explore` → after bio-grill has classified the task and run the discovery sweep, a short grill (at most five questions): the question as a falsifiable statement, the design (conditions, replicates, batches, confounders), and what result would change the conclusion.
 2. Each step is written into `analysis/LOG.md` before it runs: hypothesis, method, what would support or refute it.
 3. `bio-inspect-data` checks the sample sheet against the data and cross-tabulates condition by batch before any model is fitted.
 4. Every result gets sanity checks: positive controls behave (e.g. sex genes separate by sex), the effect is not driven by batch, depth or one sample, and numbers add up.
@@ -272,11 +283,7 @@ Compare against the previous 4 to 6 weeks on the same repos where possible. Smal
 
 ### Open questions
 
-- [ ] Who owns each stack skill and reviews changes to it?
-- [ ] Reviewers are set per repo; do we also need a fallback reviewer for `bio:science-review` when a repo's reviewer is away?
-- [ ] Which Bioconductor release do new R projects start on, and who keeps `bio-r-package` current with each release?
-- [ ] Which HPC or cloud executors must `bio-nextflow` and `bio-snakemake` cover by default?
-- [ ] When does the private repo go public, and what must the pilot show first?
+None at present. New questions from the pilot go here, then move to Decided.
 
 ### Decided
 
@@ -290,9 +297,13 @@ Compare against the previous 4 to 6 weeks on the same repos where possible. Smal
 | R support | Language-aware skills plus `bio-r-package` and `bio-figure-craft-r`; renv |
 | Snakemake | `bio-snakemake`, workflow catalog style |
 | Figures | matplotlib and ggplot2, one language per paper |
-| Scientific reviewer | Set per repo by `/bio-setup`, no global default |
+| Scientific reviewer | Primary and backup set per repo by `/bio-setup`, no global default |
 | Audience | Wider group, so strict defaults and self-explaining skills |
+| Skill ownership | Team review: any member approves a skill PR; no per-skill owners (CONTRIBUTING.md) |
+| Bioconductor release | Latest release at setup, recorded in an ADR; upgrades are deliberate tickets |
+| Pipeline executors | Local only by default; Slurm or cloud added per repo through an ADR and a profile |
 | Publication | Private repo `antunderwood/bio-skills`, MIT licence, copyright Anthony Underwood, credits Pocock |
+| Going public | After the pilot retrospective shows the metrics are no worse and skills are revised from use |
 
 ### Sources
 
