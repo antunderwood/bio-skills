@@ -13,7 +13,7 @@ Recommend the next skill. Do not run it; tell the user which slash command to ty
 | Situation | Next skill |
 | --- | --- |
 | Repo has no `.bio-skills.yaml` | `/bio-setup` |
-| New idea, feature, or bug of real size; nothing written down yet | `/bio-grill` |
+| New idea, feature, analysis, or bug of real size; nothing written down yet; or unsure which workflow fits | `/bio-grill` (it classifies the task and sweeps for unknowns) |
 | Grilling done in this conversation; need it on GitHub | `/bio-spec` |
 | A spec issue exists; needs breaking into work | `/bio-tickets` |
 | A ticket labelled `bio:ready-for-agent` | `/bio-implement` |
@@ -25,6 +25,6 @@ Recommend the next skill. Do not run it; tell the user which slash command to ty
 
 ## How to answer
 
-1. Check repo state: `.bio-skills.yaml`, open issues with `bio:*` labels (`gh issue list --label bio:spec`), recent ADRs, `analysis/LOG.md`.
+1. Check repo state: `.bio-skills.yaml`, scoping notes in `docs/scoping/`, open issues with `bio:*` labels (`gh issue list --label bio:spec`), recent ADRs, `analysis/LOG.md`.
 2. Pick one skill. If two are plausible, name the first and say when to use the second.
 3. If the user describes a hard bug, point out that `bio-diagnose` will be used automatically inside `/bio-implement`, or they can ask for it directly.

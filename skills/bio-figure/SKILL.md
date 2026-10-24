@@ -10,6 +10,7 @@ A figure is an argument. Start from the claim, not the plot type.
 
 ## Steps
 
+0. If there is no scoping note in `docs/scoping/` for this figure or paper, recommend `/bio-grill` first (prior art, consumers, cost of being wrong), unless the user says the figure is small and self-contained.
 1. **Grill** (`bio-grilling`, one question at a time):
    - The one-sentence claim the figure supports, with the key number if known.
    - Audience and venue: journal, talk, report. Size limits in mm (e.g. single column about 85 to 90 mm, double about 170 to 180 mm; check the journal), font family and minimum size (often 5 to 7 pt), file format (PDF/EPS vector, TIFF raster at 300 to 600 dpi).

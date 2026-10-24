@@ -13,7 +13,7 @@ Spec-first does not fit work whose answer is unknown. This skill keeps explorati
 1. Read `.bio-skills.yaml`, CONTEXT.md, ADRs. Apply `bio-data-policy`.
 2. Create `analysis/LOG.md` if missing (template below) and `analysis/explore/` for scratch code.
 3. Pick the language per step from `.bio-skills.yaml` `languages` (ask if both are listed and the step could go either way; recommend whichever has the established method, e.g. R for DESeq2/edgeR/limma, Python for scanpy). Environment: Python via a uv project, R via `renv` (`bio-repro`). Prefer scripts or Quarto documents (`.qmd`) run top to bottom over notebooks executed out of order. Mixed projects exchange data through files (Parquet, CSV, h5ad, RDS with a stated schema), never through in-memory bridges in final code.
-4. Grill briefly (`bio-grilling`, at most five questions): the question as a falsifiable statement; the design (conditions, replicates, batches, known confounders); what result would change the conclusion; what is already decided.
+4. If there is no scoping note in `docs/scoping/` for this question, stop and recommend `/bio-grill` first: it classifies the task and runs the discovery sweep (prior art, data surprises, cost of being wrong). Otherwise read the note, then grill briefly (`bio-grilling`, at most five questions): the question as a falsifiable statement; the design (conditions, replicates, batches, known confounders); what result would change the conclusion; what is already decided.
 
 ## Loop
 

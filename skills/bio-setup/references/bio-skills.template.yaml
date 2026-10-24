@@ -31,6 +31,13 @@ paths:
   figures: figures
 
 science_reviewer: "@handle"         # set per repo by bio-setup; "none" only if the user says so explicitly
+science_reviewer_backup: "@handle"  # used when the primary reviewer is away
+
+r:
+  bioconductor_release: "3.xx"      # pinned at setup to the release current then; see docs/adr/0002
+  r_version: "4.x"
+
+executors: [local]                  # pipelines support local by default; others added by ADR
 
 feedback_loop:
   max_seconds: 60                   # the end-to-end fixture run must finish within this

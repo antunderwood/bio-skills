@@ -15,7 +15,7 @@ Pocock's `code-review` reviews coding standards and faithfulness to the spec in 
    - **Spec faithfulness:** does the diff do what the ticket and spec say, no more and no less; scientific contract fields honoured; out-of-scope respected.
    - **Scientific validity:** conventions (`bio-conventions` checklist), oracle strength (`bio-tdd` hierarchy), statistical assumptions, edge cases in biology (minus strand, multi-mappers, multi-allelics, sex chromosomes, MT, alt contigs), whether the code does what a methods section would claim.
 3. Merge findings into one list with severity: **blocker** (wrong result possible, data policy breach, failing test), **should fix**, **note**. Each finding names file, line and a concrete fix.
-4. If the scientific axis finds a blocker that needs judgement, label the PR or ticket `bio:science-review`, name the repo's `science_reviewer` from `.bio-skills.yaml` in your message to the user (do not tag or notify them yourself), and ask the human; do not decide it yourself.
+4. If the scientific axis finds a blocker that needs judgement, label the PR or ticket `bio:science-review`, name the repo's `science_reviewer` (and `science_reviewer_backup`, if the user says the primary is away) from `.bio-skills.yaml` in your message to the user (do not tag or notify them yourself), and ask the human; do not decide it yourself.
 
 ## Rules
 

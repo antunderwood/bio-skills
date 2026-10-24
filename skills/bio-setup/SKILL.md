@@ -25,13 +25,14 @@ Configure this repository so every other `bio-*` skill knows what kind of projec
    2. Data policy: `restricted` or `open`. Explain both (see `bio-data-policy`). **Recommend `restricted` unless the user confirms all data in scope is public or non-human.** If unsure, choose `restricted`.
    3. Default organism and genome build, if any (e.g. `GRCh38`, `GRCm39`). Record the exact assembly name and source (GENCODE, Ensembl, RefSeq, UCSC) and release.
    4. Contig naming style expected in this project (`chr1` or `1`).
-   5. Who reviews scientific decisions in this repo (a GitHub handle or team). This is set per repo and has no default: keep asking until a reviewer is named or the user explicitly says none, in which case record `science_reviewer: none` and warn that `bio:science-review` items will have no owner. Record it; do not mention or notify anyone.
+   5. Who reviews scientific decisions in this repo (a GitHub handle or team), and a **backup reviewer** for when they are away. Both are set per repo and have no default: keep asking until a reviewer is named or the user explicitly says none, in which case record `science_reviewer: none` and warn that `bio:science-review` items will have no owner. Record them; do not mention or notify anyone.
+   6. For `r-package` or R analysis: pin the **current Bioconductor release** (and its matching R version) at setup time, and record it in `docs/adr/0002-bioconductor-release.md`. Upgrades are deliberate tickets, never silent.
 3. **Write `.bio-skills.yaml`** at repo root from `references/bio-skills.template.yaml`.
 4. **Seed `CONTEXT.md`** from `references/CONTEXT.seed.md` if none exists. If one exists, append only the missing glossary terms, never overwrite.
 5. **Create `docs/adr/`** with `0000-template.md` from `references/adr-template.md` and `0001-data-policy.md` recording the data-policy decision and why.
 6. **Create GitHub labels** with `gh label create` (skip existing): `bio:spec`, `bio:ticket`, `bio:decision`, `bio:needs-human`, `bio:ready-for-agent`, `bio:science-review`. Ask before running, since this changes the remote repository.
 7. **Gitignore guard.** Add patterns for raw data (`*.bam`, `*.cram`, `*.fastq.gz`, `*.vcf.gz` outside `tests/`, `data/raw/`) unless the user objects.
-8. Summarise what was written and suggest `bio-router` or `bio-grill` as the next step.
+8. Summarise what was written. Setup is repo-level and does not choose a workflow: suggest `/bio-grill` for the first piece of work, which classifies the task into a workflow and scopes it.
 
 ## Rules
 

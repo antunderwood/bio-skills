@@ -1,0 +1,52 @@
+# Scoping: <short title>
+
+- Date: YYYY-MM-DD
+- Requested by: @handle
+- Workflow: 1 Package | 2 Rust tool | 3 Pipeline | 4 Analysis | 5 Figures (and order, if several)
+- Next command: /bio-spec | /bio-explore | /bio-figure | /bio-promote
+
+## Request
+
+One sentence in CONTEXT.md terms.
+
+## Why this workflow
+
+One or two lines, and the runner-up considered.
+
+## Prior art
+
+| Candidate | Version | Licence | Maintained? | Fit | Decision |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | use / extend / not suitable (why) |
+
+## Findings
+
+### Facts
+
+- Fact (source: file header, config, doc, URL)
+
+### Risks
+
+| Risk | Likelihood | Impact | Mitigation |
+| --- | --- | --- | --- |
+
+### Open questions
+
+| Question | Owner | Blocking? |
+| --- | --- | --- |
+
+## Cost of being wrong
+
+One line; sets the oracle strength and whether human scientific review is required.
+
+## Pre-mortem
+
+Top three ways this fails, and what we do about each.
+
+## Decisions
+
+- ADR NNNN: title
+
+## Out of scope
+
+- 

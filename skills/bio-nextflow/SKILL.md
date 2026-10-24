@@ -32,6 +32,7 @@ tests/                     # nf-test: pipeline-level tests
 - **meta map** carries sample ID and attributes (single_end, strandedness); never parse sample IDs from filenames downstream.
 - **Containers pinned** by tag (digest preferred) for every process; Docker and Singularity both supported unless an ADR says otherwise.
 - **Reference handling:** genome files and indexes are params with checksums (`bio-repro`); assembly checked in the first process that reads them (`bio-conventions`).
+- **Executors:** local with Docker is the supported default (`-profile test,docker`). Slurm, cloud batch or other executors are added only through an ADR and a matching profile, and the human runs them.
 - **Resources** by labels in `base.config`; retry with escalating memory for known memory-hungry steps.
 - **Determinism:** same inputs give the same outputs; nf-test snapshots catch drift. Strip timestamps or non-deterministic headers before snapshotting, and note it.
 - **Resume:** avoid changing process inputs in ways that bust the cache unnecessarily; test `-resume` after a forced failure.

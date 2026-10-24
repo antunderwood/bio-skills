@@ -39,7 +39,7 @@ results/                   # gitignored
 - **Containers:** optionally `containerize` the conda envs for HPC with Apptainer; record the choice as an ADR.
 - **References:** paths and checksums in `config.yaml` (`bio-repro`); assembly checked in the first rule that reads them (`bio-conventions`).
 - **Determinism:** same inputs give the same outputs; strip timestamps before comparing. Use `--rerun-triggers mtime` deliberately and document it if the default content-based reruns are too aggressive.
-- **Executors:** profiles in `profiles/<name>/config.yaml` (local, Slurm, cloud); never hard-code cluster options in rules.
+- **Executors:** local is the supported default. Other executors (Slurm, cloud) are added only through an ADR and a profile in `profiles/<name>/config.yaml`; never hard-code cluster options in rules.
 - **Data policy:** `.test` uses public or synthetic data only (`bio-fixtures`). Real runs are done by the human; under `restricted` the agent reads only the run's stats, benchmarks and aggregate QC.
 
 ## Feedback loop

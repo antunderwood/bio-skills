@@ -24,7 +24,7 @@ User-invoked (you type the command; they orchestrate):
 | --- | --- |
 | `/bio-setup` | One-time repo config, data policy, labels, CONTEXT.md, ADRs |
 | `/bio-router` | Which skill next? |
-| `/bio-grill` | Interview to shared understanding; scientific checklist |
+| `/bio-grill` | Start here for any work: classifies the task into a workflow, sweeps for unknown unknowns (prior art, data surprises, cost of being wrong), then grills through the workflow checklist |
 | `/bio-spec` | Conversation to GitHub spec issue with scientific contract |
 | `/bio-tickets` | Spec to tracer-bullet tickets with blocking edges |
 | `/bio-implement` | Ticket to tested code to three-axis review to PR |
