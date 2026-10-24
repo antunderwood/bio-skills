@@ -9,7 +9,7 @@ Pocock's `code-review` reviews coding standards and faithfulness to the spec in 
 
 ## Run
 
-1. Gather: the diff (`git diff main...HEAD`), the ticket and spec issues, linked ADRs, CONTEXT.md, test output.
+1. Gather: the diff (`git diff main...HEAD`), the ticket and spec issues, linked ADRs, GLOSSARY.md, test output.
 2. Launch three sub-agents **in parallel**, each with only the material it needs and the checklist in `references/checklists.md`. They must not see each other's findings.
    - **Engineering:** readability, module depth (`bio-module-design`), tests at the seam, error handling, performance, smells.
    - **Spec faithfulness:** does the diff do what the ticket and spec say, no more and no less; scientific contract fields honoured; out-of-scope respected.

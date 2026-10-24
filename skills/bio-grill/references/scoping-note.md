@@ -7,7 +7,7 @@
 
 ## Request
 
-One sentence in CONTEXT.md terms.
+One sentence in GLOSSARY.md terms.
 
 ## Why this workflow
 

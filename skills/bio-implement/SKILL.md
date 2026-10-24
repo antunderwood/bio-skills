@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## Steps
 
-1. **Load context.** `gh issue view <n>` for the ticket and its spec; CONTEXT.md; relevant ADRs; `.bio-skills.yaml`. Confirm blockers are closed.
+1. **Load context.** `gh issue view <n>` for the ticket and its spec; GLOSSARY.md; relevant ADRs; `.bio-skills.yaml`. Confirm blockers are closed.
 2. **Load the stack skill** for the project type and language: `bio-python-package`, `bio-r-package`, `bio-rust-tool`, `bio-nextflow`, `bio-snakemake`, `bio-figure-craft` (Python) or `bio-figure-craft-r` (R). Follow its conventions. A pipeline's scripts also load the package skill for their language.
 3. **Agree the seam.** State in two or three lines which public interface the tests will exercise (a function, CLI, or Nextflow process). Ask the human to confirm if the ticket does not already say. Testing at the seam, not internals, keeps tests stable through refactors.
 4. **Confirm the oracle.** From the ticket. If the expected values would come only from your own reasoning, stop and either get them from the human, build them with `bio-fixtures` (simulation with known truth), or compare to a reference tool.

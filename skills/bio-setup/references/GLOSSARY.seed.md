@@ -1,4 +1,4 @@
-# CONTEXT
+# GLOSSARY
 
 Project glossary. Agents and humans use these words with exactly these meanings. When a term is ambiguous in conversation, resolve it here first; add new terms as they are agreed (`bio-grill` and `bio-explore` maintain this file).
 

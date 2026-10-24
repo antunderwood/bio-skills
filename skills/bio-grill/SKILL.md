@@ -1,6 +1,6 @@
 ---
 name: bio-grill
-description: Start every piece of work of real size here. Classifies the task into a workflow, sweeps for unknown unknowns (prior art, data surprises, consumers, cost of being wrong), then grills through the workflow checklist, updating CONTEXT.md, ADRs and a scoping note. Adapted from Pocock's grill-with-docs.
+description: Start every piece of work of real size here. Classifies the task into a workflow, sweeps for unknown unknowns (prior art, data surprises, consumers, cost of being wrong), then grills through the workflow checklist, updating GLOSSARY.md, ADRs and a scoping note. Adapted from Pocock's grill-with-docs.
 disable-model-invocation: true
 ---
 
@@ -8,28 +8,30 @@ disable-model-invocation: true
 
 Reach shared understanding before anything is built, including about the things nobody has thought to ask yet. Uses `bio-grilling` (method), `bio-inspect-data` (facts from data), `bio-conventions`, and `bio-data-policy`.
 
-The output is understanding written down: a scoping note, CONTEXT.md updates and ADR drafts. Do not start building.
+The output is understanding written down: a scoping note, GLOSSARY.md updates and ADR drafts. Do not start building.
 
 ## Phase 0: load context
 
-1. Read `.bio-skills.yaml`, `CONTEXT.md`, ADRs in `docs/adr/`, earlier scoping notes in `docs/scoping/`, and open `bio:*` issues. If `.bio-skills.yaml` is missing, stop and suggest `/bio-setup`.
-2. Restate the request in one sentence using CONTEXT.md terms. If a term is ambiguous, pin it now.
+1. Read `.bio-skills.yaml`, `GLOSSARY.md`, ADRs in `docs/adr/`, earlier scoping notes in `docs/scoping/`, and open `bio:*` issues. If `.bio-skills.yaml` is missing, stop and suggest `/bio-setup`.
+2. Restate the request in one sentence using GLOSSARY.md terms. If a term is ambiguous, pin it now.
 
 ## Phase 1: classify the task
 
 A repo's project type (from `/bio-setup`) is not the same as the task's workflow: a pipeline repo can host a bespoke analysis, a package repo can need a figure.
 
 1. Classify the task with the table below. It may be more than one workflow; if so, order them (e.g. analysis first, then figures).
-2. State your recommendation and the runner-up with one line each on why, then ask the user to confirm (one question).
+2. State your recommendation and the runner-up with one line each on why, then ask the user to confirm.
 3. If the chosen workflow is not among the repo's `project_types`, say so and ask whether to add it (record as an ADR) or whether the work belongs in another repo.
 
 | The task is mainly... | Workflow | Next command after grilling |
 | --- | --- | --- |
 | Reusable library or CLI in Python or R | 1 Package | `/bio-spec` |
-| A fast or memory-lean tool, or porting one, in Rust | 2 Rust tool | `/bio-spec` |
+| A new fast or memory-lean tool in Rust, or a port of an existing tool to Rust | 2 Rust tool | `/bio-spec` |
 | Chaining tools over many samples, rerunnable | 3 Pipeline (Nextflow or Snakemake) | `/bio-spec` |
 | Answering a question whose answer shape is unknown | 4 Analysis | `/bio-explore` |
 | Turning a result into a figure for others | 5 Figures | `/bio-figure` |
+| Changing code that already exists (bug fix, refactor, extension) in any stack | 6 Maintenance | `/bio-spec` |
+| Re-deriving a published result from its paper and public data | 7 Reproduction | `/bio-explore` |
 | Making an existing exploratory result reliable | 4 then 1 or 3 | `/bio-promote` |
 
 ## Phase 2: discovery sweep (unknown unknowns)
@@ -50,7 +52,7 @@ Record each finding in the scoping note as one of: **fact** (with source), **ris
 
 ## Phase 3: workflow checklist
 
-Grill through the checklist for the chosen workflow, skipping anything already settled by an ADR or found in Phase 2. One question at a time, each with your recommended answer.
+Grill through the checklist for the chosen workflow, skipping anything already settled by an ADR or found in Phase 2. Ask in rounds as `bio-grilling` describes, each question with your recommended answer.
 
 **All workflows**
 
@@ -66,7 +68,7 @@ Grill through the checklist for the chosen workflow, skipping anything already s
 
 **1 Package, R:** exported functions and the Bioconductor classes they take and return; R and Bioconductor release; target (GitHub only, CRAN, or Bioconductor); heavy dependencies to avoid.
 
-**2 Rust tool:** new or adapted; if adapted, the reference tool and version whose behaviour we must match, and where we intend to differ; I/O crates (noodles, rust-htslib); threading model; target platforms.
+**2 Rust tool:** new tool or port; if a port, the reference tool and version whose behaviour we must match, and where we intend to differ; I/O crates (noodles, rust-htslib); threading model; target platforms. Changing an existing Rust codebase is workflow 6.
 
 **3 Pipeline, Nextflow:** stages and the tools for each; which nf-core modules to reuse; sample sheet schema; executors (local is the default; anything else needs an ADR); containers (Docker, Singularity, Wave); resume behaviour; the test profile's data.
 
@@ -76,15 +78,19 @@ Grill through the checklist for the chosen workflow, skipping anything already s
 
 **5 Figures:** language (matplotlib or ggplot2); the single claim each figure supports; the journal and its size limits (mm) and font rules; colour-blind-safe palette; which statistics are shown and how; source data requirements. Keep this short: `/bio-figure` continues it.
 
+**6 Maintenance:** the change wanted (fix, refactor or extension) and the behaviour that must not change; the stack and its existing tests; whether outputs may change numerically (if so, a changelog entry and an ADR); which seams exist today (survey with `bio-module-design` before any edit); the characterisation harness to freeze current output first.
+
+**7 Reproduction:** the paper (PMID or DOI) and the exact tables, figures and numbers to reproduce; the tolerance that counts as reproduced; public data accessions and tool versions the paper states, and what it leaves unstated; anything controlled-access, which the human runs under `bio-data-policy`. Keep this short: `/bio-explore` continues it.
+
 ## Phase 4: write down and hand off
 
 1. Write `docs/scoping/YYYY-MM-DD-<slug>.md` from `references/scoping-note.md`: the request, the chosen workflow and why, prior art found, facts, risks, open questions with owners, decisions (with ADR numbers).
-2. Draft an ADR (`Kind: scientific` or `engineering`, status `proposed`) for every decision that is scientific or hard to reverse. Update CONTEXT.md for every new or clarified term.
+2. Draft an ADR (`Kind: scientific` or `engineering`, status `proposed`) for every decision that is scientific or hard to reverse. Update GLOSSARY.md for every new or clarified term.
 3. Summarise in five to ten lines and ask the user to confirm shared understanding.
 4. Recommend the next command from the Phase 1 table. Do not run it.
 
 ## Rules
 
-- One question at a time, each with a recommended answer. Facts are looked up, never asked.
+- Ask in rounds (all questions whose parents are settled), each with a recommended answer, using the built-in question tool where available. Facts are looked up, never asked.
 - Never skip Phase 1 or the prior-art step, even for tasks that look obvious.
 - Respect `bio-data-policy` in every lookup, note and ADR.

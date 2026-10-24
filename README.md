@@ -1,6 +1,6 @@
 # Bio Skills
 
-Agent skills for bioinformatics software and analysis, adapted from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Same philosophy: small, composable skills you invoke yourself; state lives in your repo (CONTEXT.md, ADRs, GitHub Issues). Adapted for the failures that matter in bioinformatics: silently wrong results, tests that agree with a wrong implementation, and restricted data.
+Agent skills for bioinformatics software and analysis, adapted from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Same philosophy: small, composable skills you invoke yourself; state lives in your repo (GLOSSARY.md, ADRs, GitHub Issues). Adapted for the failures that matter in bioinformatics: silently wrong results, tests that agree with a wrong implementation, and restricted data.
 
 Design rationale and per-workflow guidance: [docs/design.md](docs/design.md).
 
@@ -18,13 +18,13 @@ Do not install these alongside Pocock's skills of the same purpose without decid
 
 ## Skills
 
-User-invoked (you type the command; they orchestrate):
+User-invoked (you type the command):
 
 | Skill | Purpose |
 | --- | --- |
-| `/bio-setup` | One-time repo config, data policy, labels, CONTEXT.md, ADRs |
+| `/bio-setup` | One-time repo config, data policy, labels, GLOSSARY.md, ADRs |
 | `/bio-router` | Which skill next? |
-| `/bio-grill` | Start here for any work: classifies the task into a workflow, sweeps for unknown unknowns (prior art, data surprises, cost of being wrong), then grills through the workflow checklist |
+| `/bio-grill` | Start here for any work: classifies the task into one of seven workflows (package, Rust tool, pipeline, analysis, figures, maintenance, reproduction), sweeps for unknown unknowns (prior art, data surprises, cost of being wrong), then grills through the workflow checklist |
 | `/bio-spec` | Conversation to GitHub spec issue with scientific contract |
 | `/bio-tickets` | Spec to tracer-bullet tickets with blocking edges |
 | `/bio-implement` | Ticket to tested code to three-axis review to PR |
@@ -33,7 +33,7 @@ User-invoked (you type the command; they orchestrate):
 | `/bio-figure` | Claim to publication figure with source data |
 | `/bio-handoff` | Session summary for the next session or colleague |
 
-Model-invoked (disciplines the agent applies when relevant; user-invoked skills call these):
+Model-invoked (the agent applies these when relevant; user-invoked skills call these):
 
 `bio-grilling`, `bio-data-policy`, `bio-inspect-data`, `bio-conventions`, `bio-tdd`, `bio-fixtures`, `bio-diagnose`, `bio-review`, `bio-repro`, `bio-module-design`
 
@@ -57,4 +57,4 @@ Composition rule: user-invoked skills may use any model-invoked skill, never ano
 
 ## Licence and credit
 
-MIT, see [LICENSE](LICENSE). The approach (grilling, CONTEXT.md, ADRs, tracer-bullet tickets, TDD at seams, deep modules, multi-axis review) is adapted from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills), also MIT. The text of these skills is new.
+MIT, see [LICENSE](LICENSE). The approach (grilling, GLOSSARY.md, ADRs, tracer-bullet tickets, TDD at seams, deep modules, multi-axis review) is adapted from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills), also MIT. The text of these skills is new.

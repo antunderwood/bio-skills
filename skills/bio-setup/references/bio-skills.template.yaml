@@ -24,7 +24,7 @@ reference:
   contig_style: chr                 # chr | bare
 
 paths:
-  context: CONTEXT.md
+  glossary: GLOSSARY.md
   adr_dir: docs/adr
   fixtures: tests/fixtures
   lab_log: analysis/LOG.md          # analysis projects only

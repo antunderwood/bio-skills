@@ -12,7 +12,7 @@ Three differences drive every adaptation:
 - **The oracle problem.** If the agent writes both the code and the expected test values from one misunderstanding, the tests confirm the misunderstanding. Every test needs a source of truth independent of the implementer.
 - **Data policy.** Agents read data into a model's context. Controlled-access human data must never get there, so every data-touching skill checks a per-repo `data_policy`, restricted by default.
 
-The set covers five kinds of work: Python or R packages, Rust tools (new or adapted), Nextflow or Snakemake pipelines, bespoke analyses, and publication figures. It assumes GitHub Issues for planning, uv + pytest + ruff for Python, renv + testthat + Bioconductor for R, matplotlib or ggplot2 for figures, nf-core style (not strict compliance) for Nextflow, and workflow catalog style for Snakemake, and a wider group of users, so defaults are strict and every skill explains itself.
+The set covers seven kinds of work, called workflows: Python or R packages, Rust tools (new or ported), Nextflow or Snakemake pipelines, bespoke analyses, publication figures, maintenance of existing code, and reproduction of published results. It assumes GitHub Issues for planning, uv + pytest + ruff for Python, renv + testthat + Bioconductor for R, matplotlib or ggplot2 for figures, nf-core style (not strict compliance) for Nextflow, and workflow catalog style for Snakemake, and a wider group of users, so defaults are strict and every skill explains itself.
 
 Like the original, there is no evidence base yet beyond experience. Section 10 proposes how to measure whether it helps.
 
@@ -23,7 +23,7 @@ Each skill exists to stop a specific, recurring failure. Pocock's four failure m
 | # | Failure mode | Root cause | Skills that address it |
 | --- | --- | --- | --- |
 | 1 | Agent builds the wrong thing | Scientific decisions left implicit (build, normalisation, model) | `bio-grill`, `bio-grilling`, `bio-spec` |
-| 2 | Agent and humans talk past each other | Overloaded vocabulary (sample, read, coverage, position) | `CONTEXT.md` via `bio-grill`, ADRs |
+| 2 | Agent and humans talk past each other | Overloaded vocabulary (sample, read, coverage, position) | `GLOSSARY.md` via `bio-grill`, ADRs |
 | 3 | Code does not work | No fast feedback loop; data too big to iterate on | `bio-tdd`, `bio-fixtures`, `bio-diagnose` |
 | 4 | Codebase becomes a ball of mud | Agents write faster than anyone reviews design | `bio-module-design`, `bio-review` |
 | 5 | Code works but the science is wrong | Convention mismatches, untested assumptions | `bio-conventions`, `bio-inspect-data`, scientific axis of `bio-review` |
@@ -41,13 +41,13 @@ Five rules hold across every skill:
 
 ## Skill catalogue
 
-The set has 10 user-invoked orchestrators and 17 model-invoked disciplines, of which 7 are stack skills chosen by project type and language. As in Pocock's design, a user-invoked skill may call any model-invoked skill but never another user-invoked skill; it suggests the next one instead, so the human stays in control of each step.
+The set has 10 user-invoked skills and 17 model-invoked skills, of which 7 are stack skills chosen by project type and language. As in Pocock's design, a user-invoked skill may call any model-invoked skill but never another user-invoked skill; it suggests the next one instead, so the human stays in control of each step.
 
 **User-invoked (you type the command)**
 
 | Skill | Purpose | Adapted from |
 | --- | --- | --- |
-| `/bio-setup` | One-time repo config: project type, data policy, labels, CONTEXT.md, ADRs | setup-matt-pocock-skills |
+| `/bio-setup` | One-time repo config: project type, data policy, labels, GLOSSARY.md, ADRs | setup-matt-pocock-skills |
 | `/bio-router` | Recommends the next skill for the situation | ask-matt |
 | `/bio-grill` | Entry point for any work: classifies the task into a workflow, sweeps for unknown unknowns (prior art always), runs the workflow checklist, writes a scoping note | grill-with-docs |
 | `/bio-spec` | Conversation to a GitHub spec issue with a Scientific Contract section | to-spec |
@@ -58,11 +58,11 @@ The set has 10 user-invoked orchestrators and 17 model-invoked disciplines, of w
 | `/bio-figure` | Claim to publication figure, data contract and source data | new |
 | `/bio-handoff` | Session summary for the next session or a colleague | handoff |
 
-**Model-invoked (disciplines the agent applies when relevant)**
+**Model-invoked (the agent applies these when relevant)**
 
 | Skill | Purpose | Adapted from |
 | --- | --- | --- |
-| `bio-grilling` | One question at a time, recommended answer, look facts up | grilling |
+| `bio-grilling` | Questions in rounds, recommended answer first, look facts up | grilling |
 | `bio-data-policy` | What may enter context, fixtures, issues and commits | new |
 | `bio-inspect-data` | Header- and aggregate-level inspection per format; detects build, contigs, encodings | new |
 | `bio-conventions` | Coordinates, builds, contig names, strand, IDs, units at every boundary | new |
@@ -89,7 +89,7 @@ Every workflow below rests on five repo artefacts that `/bio-setup` creates once
 | Artefact | What it holds | Maintained by |
 | --- | --- | --- |
 | `.bio-skills.yaml` | Project types, languages, `data_policy`, GitHub labels, reference assembly and release, contig style, science reviewer and backup, Bioconductor release, executors (local by default), feedback-loop time limit (60 s) | `/bio-setup`; changes recorded as ADRs |
-| `CONTEXT.md` | Glossary seeded with overloaded bio terms (sample, library, read, fragment, depth, coverage, variant, allele, genotype, count) | `/bio-grill`, `/bio-explore` |
+| `GLOSSARY.md` | Glossary seeded with overloaded bio terms (sample, library, read, fragment, depth, coverage, variant, allele, genotype, count) | `/bio-grill`, `/bio-explore` |
 | `docs/adr/` | One file per scientific, engineering or data-policy decision; doubles as the methods section | `bio-grilling` drafts; humans accept |
 | `docs/scoping/` | One scoping note per piece of work: chosen workflow, prior art, facts, risks, open questions, pre-mortem | `/bio-grill`; read by `/bio-spec`, `/bio-explore`, `/bio-figure` |
 | GitHub Issues | `bio:spec`, `bio:ticket`, `bio:decision`, `bio:needs-human`, `bio:ready-for-agent`, `bio:science-review` labels | `/bio-spec`, `/bio-tickets`, `/bio-implement` |
@@ -119,11 +119,11 @@ The cost of restricted is slower debugging: the agent cannot look at the read th
 
 ## How the workflows combine the skills
 
-Four workflows share one spine (grill, spec, tickets, implement with TDD and review); analysis replaces the front of the spine with explore and promote. The matrix shows which skills each workflow leans on.
+Seven workflows share one quality gate. Workflows 1, 2, 3 and 6 follow the spine (grill, spec, tickets, implement with TDD and review); analysis and reproduction replace its front with explore and promote; figures run a short path of their own. The matrix shows which skills each workflow leans on.
 
-![Skill flow: three entry paths, one quality gate](skill-flow.png)
+![Skill flow: seven workflows, one quality gate](skill-flow.png)
 
-Packages, tools and pipelines run the full spine; analyses enter through explore and join the spine only when promoted; figures run their own short path.
+Packages, tools, pipelines and maintenance run the full spine; analyses and reproductions enter through explore and join the spine only when promoted; figures run their own short path.
 
 ### The entry point: `/bio-grill`
 
@@ -132,25 +132,25 @@ Packages, tools and pipelines run the full spine; analyses enter through explore
 1. **Classify.** Map the task to a workflow (or an ordered pair, such as analysis then figures), recommend one with a runner-up, and have the user confirm. A workflow outside the repo's project types is flagged.
 2. **Discovery sweep.** Look for unknown unknowns before asking the checklist: prior art (always: bio.tools, nf-core, Snakemake catalog, Bioconductor, bioconda, PyPI, crates.io, papers), data surprises from the real inputs, output consumers, cost of being wrong, a pre-mortem, hidden stakeholders, real scale, history, and whether the work is needed at all. At most ten questions; everything else is recorded as a fact, risk or open question.
 3. **Workflow checklist.** The per-workflow questions, skipping what Phase 2 or existing ADRs settled. The oracle question is never skipped and must match the cost of being wrong.
-4. **Write down and hand off.** A scoping note in `docs/scoping/`, ADR drafts, CONTEXT.md updates, and the recommended next command (`/bio-spec`, `/bio-explore`, `/bio-figure` or `/bio-promote`).
+4. **Write down and hand off.** A scoping note in `docs/scoping/`, ADR drafts, GLOSSARY.md updates, and the recommended next command (`/bio-spec`, `/bio-explore`, `/bio-figure` or `/bio-promote`).
 
-| Skill | 1 Package (Python or R) | 2 Rust tool | 3 Pipeline (Nextflow or Snakemake) | 4 Analysis | 5 Figures |
-| --- | --- | --- | --- | --- | --- |
-| `/bio-grill` | Core | Core | Core | Short, inside explore | Inside `/bio-figure` |
-| `/bio-spec`, `/bio-tickets` | Core | Core | Core | Promotion only | Optional, one per figure |
-| `/bio-implement` | Core | Core | Core | Via promote | Optional |
-| `/bio-explore`, `/bio-promote` |  |  |  | Core |  |
-| `/bio-figure` |  |  |  | Often | Core |
-| `bio-inspect-data` | Core | Core | Core | Core | Often |
-| `bio-conventions` | Core | Core | Core | Core | Rare |
-| `bio-tdd` | Core | Core | Core (module or script level) | In promote | Number asserts only |
-| `bio-fixtures` | Core | Core | Core (test profile or `.test`) | In promote | Rare |
-| `bio-diagnose` | Often | Often | Often | Often | Rare |
-| `bio-review` (3 axes) | Core | Core | Core | In promote | Often |
-| `bio-repro` | At release | At release | Core | Core | Core |
-| `bio-module-design` | Core | Core | Modules, rules, scripts | In promote | Split compute and plot |
-| Stack skill | `bio-python-package` or `bio-r-package` | `bio-rust-tool` | `bio-nextflow` or `bio-snakemake`, plus the package skill for scripts | `bio-python-package` or `bio-r-package` at promotion | `bio-figure-craft` or `bio-figure-craft-r` |
-| Main oracle | Hand fixture plus reference tool | Characterisation plus hand fixture | Module fixtures plus invariants | Positive controls plus promoted tests | Numbers asserted against source |
+| Skill | 1 Package (Python or R) | 2 Rust tool | 3 Pipeline (Nextflow or Snakemake) | 4 Analysis | 5 Figures | 6 Maintenance | 7 Reproduction |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `/bio-grill` | Core | Core | Core | Short, inside explore | Inside `/bio-figure` | Core | Short, inside explore |
+| `/bio-spec`, `/bio-tickets` | Core | Core | Core | Promotion only | Optional, one per figure | Core | Promotion only |
+| `/bio-implement` | Core | Core | Core | Via promote | Optional | Core | Via promote |
+| `/bio-explore`, `/bio-promote` |  |  |  | Core |  |  | Core |
+| `/bio-figure` |  |  |  | Often | Core |  | Often |
+| `bio-inspect-data` | Core | Core | Core | Core | Often | Core | Core |
+| `bio-conventions` | Core | Core | Core | Core | Rare | Core | Core |
+| `bio-tdd` | Core | Core | Core (module or script level) | In promote | Number asserts only | Core | In promote |
+| `bio-fixtures` | Core | Core | Core (test profile or `.test`) | In promote | Rare | Core | Rare |
+| `bio-diagnose` | Often | Often | Often | Often | Rare | Core | Often |
+| `bio-review` (3 axes) | Core | Core | Core | In promote | Often | Core | In promote |
+| `bio-repro` | At release | At release | Core | Core | Core | Core | Core |
+| `bio-module-design` | Core | Core | Modules, rules, scripts | In promote | Split compute and plot | Core, survey first | In promote |
+| Stack skill | `bio-python-package` or `bio-r-package` | `bio-rust-tool` | `bio-nextflow` or `bio-snakemake`, plus the package skill for scripts | `bio-python-package` or `bio-r-package` at promotion | `bio-figure-craft` or `bio-figure-craft-r` | The stack skill of the existing code | As analysis |
+| Main oracle | Hand fixture plus reference tool | Characterisation plus hand fixture | Module fixtures plus invariants | Positive controls plus promoted tests | Numbers asserted against source | Characterisation plus hand fixture for new behaviour | The paper's numbers within a stated tolerance, plus positive controls |
 
 ## Workflow 1: a new Python or R package
 
@@ -169,9 +169,9 @@ The full spec-driven spine applies: grill, spec, tickets, then implement one tra
 
 **R variant.** The same spine with `bio-r-package` as the stack skill. The main difference is that domain types already exist: use `GRanges` with `seqinfo()` set and `SummarizedExperiment` rather than inventing classes, so build mismatches fail at construction. Ticket 2 is usually a Bioconductor round trip (import, check `seqinfo`, export). `renv.lock` pins R, CRAN and Bioconductor versions together. Property testing is weaker in R, so lean harder on hand fixtures and reference-tool comparisons. CRAN or Bioconductor submission is its own late ticket, not a default.
 
-## Workflow 2: a Rust tool, new or adapted
+## Workflow 2: a Rust tool, new or ported
 
-Same spine as Workflow 1, with one structural difference when adapting an existing tool: **characterise before you change**. The reference tool's behaviour is the first oracle, and every intentional difference from it is an ADR.
+Same spine as Workflow 1, with one structural difference when porting a tool from another language: **characterise before you change**. The reference tool's behaviour is the first oracle, and every intentional difference from it is an ADR.
 
 **New tool**
 
@@ -179,12 +179,11 @@ Same spine as Workflow 1, with one structural difference when adapting an existi
 2. `/bio-spec` and `/bio-tickets` as in Workflow 1. Ticket 1: `main.rs` reads a fixture via `lib.rs` and writes output, `assert_cmd` test, CI on `cargo test`, clippy and fmt.
 3. `/bio-implement` loads `bio-rust-tool`; `proptest` covers invariants; `criterion` benchmarks land with any hot-path ticket.
 
-**Adapted tool (port or reimplementation)**
+**Port (reimplementation of an existing tool)**
 
 1. `/bio-grill` pins the reference tool and version, and asks per behaviour: exact parity, within tolerance, or deliberate divergence.
 2. `/bio-tickets` makes ticket 1 the **characterisation harness**: run the pinned reference tool in a container on the fixtures and commit its outputs with the version.
 3. One ticket per behaviour ported, harness kept green. Each divergence ships with an ADR and a test pinning the new behaviour.
-4. When adapting an existing Rust codebase, run `bio-module-design` as a survey first and agree the seams before any edit.
 
 **Oracle mix:** level 6 (characterisation) only proves parity, so pair it with level 1 hand fixtures for anything the original might get wrong, and level 3 truth sets where they exist.
 
@@ -249,6 +248,34 @@ For a paper, `/bio-tickets` can make one ticket per figure plus one for the shar
 
 **R variant.** `bio-figure-craft-r` applies the same rules with ggplot2: `ggsave()` in mm, `theme_pub()` in a shared `style.R`, patchwork for panels, ComplexHeatmap for heatmaps, `cairo_pdf` and `ragg` for correct font embedding. All figures in one paper use one language and one style file unless an ADR says otherwise, so fonts and colours match across panels.
 
+## Workflow 6: maintaining existing code
+
+Changing code that already exists, in any stack: a bug fix, a refactor or an extension. The full spine applies, but **characterise before you change**: the code's current behaviour is the first oracle, and every intentional change to it is an ADR.
+
+1. `/bio-grill` asks what must not change, whether outputs may change numerically, and which tests already exist. `bio-inspect-data` and `bio-conventions` check the code's actual conventions against its documentation, because old code often disagrees with its own README.
+2. `bio-module-design` runs as a survey first: agree the seams before any edit.
+3. `/bio-spec` and `/bio-tickets` as in Workflow 1. Ticket 1 is always the **characterisation harness**: freeze current outputs on fixtures, with the tool and data versions recorded. A small fix can skip the spec and go straight to `/bio-implement` on a single ticket.
+4. `/bio-implement` loads the stack skill of the existing code. Each behaviour change ships with a test pinning the new behaviour and, if the old behaviour was wrong, a level 1 to 4 oracle showing why.
+5. Anything that changes numeric output gets a changelog entry; `bio-repro` checks that the lockfile and containers still match.
+
+**Oracle mix:** level 6 (characterisation) proves unchanged, so pair it with level 1 hand fixtures for any behaviour the existing code might get wrong.
+
+**Where it usually goes wrong:** a refactor that silently changes numeric output; a fix to one convention that breaks a downstream consumer; characterisation tests that freeze a bug and then defend it.
+
+## Workflow 7: reproducing a published result
+
+Re-deriving a published result from its paper and public data, to check it or to build on it. It runs like an analysis (explore under a lab log), with the paper as the stated hypothesis and its published numbers as the oracle.
+
+1. `/bio-grill` classifies the task, searches for prior art (an existing reproduction, a code or data deposit by the authors, a corrigendum), and pins the exact tables, figures and numbers to reproduce.
+2. `/bio-explore` records the tolerance that counts as reproduced, then each step in the lab log before it runs. Data accessions and tool versions come from the paper; everything it leaves unstated is logged as a choice.
+3. Where the result differs from the paper, the difference is a finding, not a failure: log it with the candidate causes (version, filter, reference, unstated parameter) and test them one at a time.
+4. Under a restricted data policy only public data enters the agent's context; the human runs anything on controlled-access data and reports aggregates.
+5. Promotion via `/bio-promote` is optional and only if the reproduction will be reused.
+
+**Oracle mix:** the paper's numbers within a stated tolerance, plus positive controls. Agreement with a paper shows the method was followed, not that the paper is right.
+
+**Where it usually goes wrong:** tuning parameters until the numbers match, which turns reproduction into curve fitting; unstated filters or annotation versions; a figure that looks the same while the underlying counts differ.
+
 ## Adoption, measurement and open questions
 
 Treat the skill set as a hypothesis to test, not a standard to impose. Neither Pocock's set nor this one has evidence beyond experience reports.
@@ -303,6 +330,7 @@ None at present. New questions from the pilot go here, then move to Decided.
 | Bioconductor release | Latest release at setup, recorded in an ADR; upgrades are deliberate tickets |
 | Pipeline executors | Local only by default; Slurm or cloud added per repo through an ADR and a profile |
 | Publication | Private repo `antunderwood/bio-skills`, MIT licence, copyright Anthony Underwood, credits Pocock |
+| Workflow taxonomy | Seven workflows; Maintenance (6) and Reproduction (7) appended so 1 to 5 keep their numbers |
 | Going public | After the pilot retrospective shows the metrics are no worse and skills are revised from use |
 
 ### Sources

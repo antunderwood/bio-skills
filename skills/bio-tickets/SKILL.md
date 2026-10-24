@@ -16,7 +16,7 @@ disable-model-invocation: true
 
 ## Steps
 
-1. Read the spec issue (`gh issue view <n>`), linked ADRs, and CONTEXT.md.
+1. Read the spec issue (`gh issue view <n>`), linked ADRs, and GLOSSARY.md.
 2. Draft the ticket list in chat as a table: number, title, slice description, oracle, blocked by.
 3. Typical shapes by project type (adapt, do not copy blindly):
    - python-package: tracer (CLI reads fixture, writes output) → core algorithm on hand fixture → property tests for invariants → edge formats (gz, CRAM, empty input) → performance on realistic size → packaging.

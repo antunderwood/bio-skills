@@ -20,7 +20,7 @@ Once there is a signal that reliably catches the bug, the rest is narrowing down
 5. **Instrument** to test the top hypothesis (logging at boundaries, assertions on invariants, comparing intermediate files with a reference tool, viewing the region in IGV for alignments).
 6. **Fix** the root cause, not the symptom.
 7. **Regression test:** turn the minimised case into a fixture and a test at the seam (`bio-tdd`). It must fail before the fix and pass after.
-8. Record in the ticket or PR: signal, minimal case, cause, fix. If the cause was a convention mismatch, add it to `bio-conventions` checks or CONTEXT.md.
+8. Record in the ticket or PR: signal, minimal case, cause, fix. If the cause was a convention mismatch, add it to `bio-conventions` checks or GLOSSARY.md.
 
 ## Performance regressions
 
