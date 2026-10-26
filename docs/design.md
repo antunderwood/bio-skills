@@ -119,7 +119,7 @@ The cost of restricted is slower debugging: the agent cannot look at the read th
 
 ## How the workflows combine the skills
 
-Seven workflows share one quality gate. Workflows 1, 2, 3 and 6 follow the spine (grill, spec, tickets, implement with TDD and review); analysis and reproduction replace its front with explore and formalise; figures run a short path of their own. The matrix shows which skills each workflow leans on.
+Seven workflows share one quality gate. The Package, Rust tool, Pipeline and Maintenance workflows follow the spine (grill, spec, tickets, implement with TDD and review); analysis and reproduction replace its front with explore and formalise; figures run a short path of their own. The matrix shows which skills each workflow leans on.
 
 ![Skill flow: seven workflows, one quality gate](skill-flow.png)
 
@@ -134,7 +134,7 @@ Packages, tools, pipelines and maintenance run the full spine; analyses and repr
 3. **Workflow checklist.** The per-workflow questions, skipping what Phase 2 or existing ADRs settled. The oracle question is never skipped and must match the cost of being wrong.
 4. **Write down and hand off.** A scoping note in `docs/scoping/`, ADR drafts, GLOSSARY.md updates, and the recommended next command (`/bio-spec`, `/bio-explore`, `/bio-figure` or `/bio-formalise`).
 
-| Skill | 1 Package (Python or R) | 2 Rust tool | 3 Pipeline (Nextflow or Snakemake) | 4 Analysis | 5 Figures | 6 Maintenance | 7 Reproduction |
+| Skill | Package (Python or R) | Rust tool | Pipeline (Nextflow or Snakemake) | Analysis | Figures | Maintenance | Reproduction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `/bio-grill` | Core | Core | Core | Short, inside explore | Inside `/bio-figure` | Core | Short, inside explore |
 | `/bio-spec`, `/bio-tickets` | Core | Core | Core | Formalisation only | Optional, one per figure | Core | Formalisation only |
@@ -152,12 +152,12 @@ Packages, tools, pipelines and maintenance run the full spine; analyses and repr
 | Stack skill | `bio-python-package` or `bio-r-package` | `bio-rust-tool` | `bio-nextflow` or `bio-snakemake`, plus the package skill for scripts | `bio-python-package` or `bio-r-package` at formalisation | `bio-figure-craft` or `bio-figure-craft-r` | The stack skill of the existing code | As analysis |
 | Main oracle | Hand fixture plus reference tool | Characterisation plus hand fixture | Module fixtures plus invariants | Positive controls plus formalised tests | Numbers asserted against source | Characterisation plus hand fixture for new behaviour | The paper's numbers within a stated tolerance, plus positive controls |
 
-## Workflow 1: a new Python or R package
+## Package workflow: a new Python or R package
 
 The full spec-driven spine applies: grill, spec, tickets, then implement one tracer-bullet slice at a time. Example used below: a package that counts reads per gene from BAM files, with a CLI and a library API.
 
 1. `/bio-setup` → project type `python-package`; policy restricted unless the target data is public.
-2. `/bio-grill` → `bio-inspect-data` reads a representative BAM header and GTF first (build, contig style, sort order, annotation release). It classifies the task as Workflow 1, searches for prior art (does an existing counter already fit?), then grills on the public API, CLI vs library, strandedness handling, multi-mapper policy, and the oracle. Decisions such as "count fragments, not reads, for paired-end" become ADRs.
+2. `/bio-grill` → `bio-inspect-data` reads a representative BAM header and GTF first (build, contig style, sort order, annotation release). It classifies the task as the Package workflow, searches for prior art (does an existing counter already fit?), then grills on the public API, CLI vs library, strandedness handling, multi-mapper policy, and the oracle. Decisions such as "count fragments, not reads, for paired-end" become ADRs.
 3. `/bio-spec` → issue with the scientific contract: inputs (coordinate-sorted BAM, GENCODE 46 GTF, 1-based closed), output columns, invariant `assigned + unassigned_by_reason = total`, oracle (hand fixture plus differential test against featureCounts at a pinned version).
 4. `/bio-tickets` → ticket 1 is the tracer: CLI reads a 20-read fixture, writes a counts table, CI runs `uv run pytest`. Later tickets: strand modes, multi-mappers, property tests, CRAM, performance on one chromosome, packaging.
 5. `/bio-implement` per ticket → loads `bio-python-package`; `bio-fixtures` builds hand-written SAM and a toy GTF with a minus-strand gene and an overlapping pair; `bio-tdd` red-green at the CLI and `count_reads()` seams; `bio-conventions` checks GTF to internal conversion; `bio-review` runs the three axes; PR closes the ticket.
@@ -169,14 +169,14 @@ The full spec-driven spine applies: grill, spec, tickets, then implement one tra
 
 **R variant.** The same spine with `bio-r-package` as the stack skill. The main difference is that domain types already exist: use `GRanges` with `seqinfo()` set and `SummarizedExperiment` rather than inventing classes, so build mismatches fail at construction. Ticket 2 is usually a Bioconductor round trip (import, check `seqinfo`, export). `renv.lock` pins R, CRAN and Bioconductor versions together. Property testing is weaker in R, so lean harder on hand fixtures and reference-tool comparisons. CRAN or Bioconductor submission is its own late ticket, not a default.
 
-## Workflow 2: a Rust tool, new or ported
+## Rust tool workflow: a Rust tool, new or ported
 
-Same spine as Workflow 1, with one structural difference when porting a tool from another language: **characterise before you change**. The reference tool's behaviour is the first oracle, and every intentional difference from it is an ADR.
+Same spine as the Package workflow, with one structural difference when porting a tool from another language: **characterise before you change**. The reference tool's behaviour is the first oracle, and every intentional difference from it is an ADR.
 
 **New tool**
 
 1. `/bio-grill` adds Rust-specific decisions: noodles vs rust-htslib (ADR), threading model, target platforms, performance target with a number (e.g. 30x WGS chr20 in under 5 min on 8 threads).
-2. `/bio-spec` and `/bio-tickets` as in Workflow 1. Ticket 1: `main.rs` reads a fixture via `lib.rs` and writes output, `assert_cmd` test, CI on `cargo test`, clippy and fmt.
+2. `/bio-spec` and `/bio-tickets` as in the Package workflow. Ticket 1: `main.rs` reads a fixture via `lib.rs` and writes output, `assert_cmd` test, CI on `cargo test`, clippy and fmt.
 3. `/bio-implement` loads `bio-rust-tool`; `proptest` covers invariants; `criterion` benchmarks land with any hot-path ticket.
 
 **Port (reimplementation of an existing tool)**
@@ -189,7 +189,7 @@ Same spine as Workflow 1, with one structural difference when porting a tool fro
 
 **Where it usually goes wrong:** silent default filters in the original (MAPQ, duplicate, secondary and supplementary flags); tie-breaking and sort stability; floating-point summation order; output that changes with thread count. The skill requires a determinism test across thread counts.
 
-## Workflow 3: a Nextflow or Snakemake pipeline
+## Pipeline workflow: a Nextflow or Snakemake pipeline
 
 Pipelines follow the spine, but the tracer bullet is the test profile: a two-sample sample sheet running one module end to end, before any second stage exists. Each later ticket extends the test profile with one stage.
 
@@ -206,7 +206,7 @@ Pipelines follow the spine, but the tracer bullet is the test profile: a two-sam
 
 **Snakemake variant.** The same spine with `bio-snakemake`, in workflow catalog layout. The tracer bullet is a `.test` config with two samples and one rule, validated by config and sample sheet schemas, run in CI with `--use-conda` and `--lint`. Wrappers are pinned by version tag; otherwise each rule gets its own pinned env. Science lives in `workflow/scripts/` as importable functions tested with pytest or testthat (loading `bio-python-package` or `bio-r-package`), which keeps the fast loop under 60 s. `--generate-unit-tests` scaffolds per-rule tests, but those are characterisation tests and need value assertions added for science-bearing rules. Choosing between the two engines is an ADR in `/bio-grill`: typically the collaborators' existing infrastructure decides.
 
-## Workflow 4: bespoke analysis
+## Analysis workflow: bespoke analysis
 
 This is where Pocock's spec-first workflow does not fit, and forcing it would lock in assumptions before the data has been seen. Analysis runs in two phases: explore under a lab log, then formalise what matters into tested code.
 
@@ -231,7 +231,7 @@ This is where Pocock's spec-first workflow does not fit, and forcing it would lo
 
 **Language.** `bio-explore` picks the language per step from the repo's `languages` setting, recommending whichever has the established method (R for DESeq2, edgeR or limma; Python for scanpy). R steps run from Quarto or scripts under `renv`, Python steps under uv. Mixed projects pass data through files with a stated schema (Parquet, h5ad, RDS), never through in-memory bridges in final code. Formalisation goes to `bio-r-package` or `bio-python-package` in the same language as the analysis, or into a pipeline script.
 
-## Workflow 5: publication figures
+## Figures workflow: publication figures
 
 A figure starts from the claim it supports, not from a plot type. Computation and plotting are separated by a written data contract, so a figure can be regenerated and audited without rerunning the analysis.
 
@@ -248,13 +248,13 @@ For a paper, `/bio-tickets` can make one ticket per figure plus one for the shar
 
 **R variant.** `bio-figure-craft-r` applies the same rules with ggplot2: `ggsave()` in mm, `theme_pub()` in a shared `style.R`, patchwork for panels, ComplexHeatmap for heatmaps, `cairo_pdf` and `ragg` for correct font embedding. All figures in one paper use one language and one style file unless an ADR says otherwise, so fonts and colours match across panels.
 
-## Workflow 6: maintaining existing code
+## Maintenance workflow: maintaining existing code
 
 Changing code that already exists, in any stack: a bug fix, a refactor or an extension. The full spine applies, but **characterise before you change**: the code's current behaviour is the first oracle, and every intentional change to it is an ADR.
 
 1. `/bio-grill` asks what must not change, whether outputs may change numerically, and which tests already exist. `bio-inspect-data` and `bio-conventions` check the code's actual conventions against its documentation, because old code often disagrees with its own README.
 2. `bio-module-design` runs as a survey first: agree the seams before any edit.
-3. `/bio-spec` and `/bio-tickets` as in Workflow 1. Ticket 1 is always the **characterisation harness**: freeze current outputs on fixtures, with the tool and data versions recorded. A small fix can skip the spec and go straight to `/bio-implement` on a single ticket.
+3. `/bio-spec` and `/bio-tickets` as in the Package workflow. Ticket 1 is always the **characterisation harness**: freeze current outputs on fixtures, with the tool and data versions recorded. A small fix can skip the spec and go straight to `/bio-implement` on a single ticket.
 4. `/bio-implement` loads the stack skill of the existing code. Each behaviour change ships with a test pinning the new behaviour and, if the old behaviour was wrong, a level 1 to 4 oracle showing why.
 5. Anything that changes numeric output gets a changelog entry; `bio-repro` checks that the lockfile and containers still match.
 
@@ -262,7 +262,7 @@ Changing code that already exists, in any stack: a bug fix, a refactor or an ext
 
 **Where it usually goes wrong:** a refactor that silently changes numeric output; a fix to one convention that breaks a downstream consumer; characterisation tests that freeze a bug and then defend it.
 
-## Workflow 7: reproducing a published result
+## Reproduction workflow: reproducing a published result
 
 Re-deriving a published result from its paper and public data, to check it or to build on it. It runs like an analysis (explore under a lab log), with the paper as the stated hypothesis and its published numbers as the oracle.
 

@@ -1,6 +1,6 @@
 ---
 name: bio-explore
-description: Exploratory or bespoke analysis loop. Frames the question, keeps a lab log of hypotheses, decisions and results, separates exploratory from confirmatory work, and marks code for later formalisation. Also runs Workflow 7, reproducing a published result. Use when the answer's shape is not yet known, or to re-derive a paper's numbers.
+description: Exploratory or bespoke analysis loop. Frames the question, keeps a lab log of hypotheses, decisions and results, separates exploratory from confirmatory work, and marks code for later formalisation. Also runs the Reproduction workflow, reproducing a published result. Use when the answer's shape is not yet known, or to re-derive a paper's numbers.
 disable-model-invocation: true
 ---
 
@@ -27,9 +27,9 @@ For each step:
 6. **Decisions** (filters, thresholds, model) go to ADRs, not just the log.
 7. Quick looks use `bio-figure-craft` (Python) or `bio-figure-craft-r` (R) defaults; publication figures go through `/bio-figure` later.
 
-## Reproduction mode (Workflow 7)
+## Reproduction mode
 
-Use when the scoping note's workflow is 7 Reproduction. The paper is the hypothesis and its published numbers are the oracle.
+Use when the scoping note's workflow is Reproduction. The paper is the hypothesis and its published numbers are the oracle.
 
 1. **Fix the target before running anything.** In LOG.md list each table, figure or number to reproduce, with the paper's PMID or DOI, and the tolerance that counts as reproduced (e.g. counts within 1%, same top 10 genes, p-values within an order of magnitude). Do not change it afterwards without logging a post hoc change.
 2. **Take inputs from the paper.** Data accessions, tool versions, reference and annotation releases. Anything the paper leaves unstated is logged as a **choice** with the alternatives considered, not assumed silently.

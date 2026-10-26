@@ -24,11 +24,11 @@ _Avoid_: Path, entry path, track
 A repo-level setting recorded by `/bio-setup` naming what the repo builds; one repo may list several and hosts tasks of any workflow.
 _Avoid_: Repo kind
 
-There are seven workflows: 1 Package, 2 Rust tool (new, or a port from another language), 3 Pipeline (Nextflow or Snakemake), 4 Analysis, 5 Figures, 6 Maintenance (changing existing code in any stack), 7 Reproduction (re-deriving a published result).
+There are seven workflows: Package, Rust tool (new, or a port from another language), Pipeline (Nextflow or Snakemake), Analysis, Figures, Maintenance (changing existing code in any stack) and Reproduction (re-deriving a published result).
 
 **Spine**:
-The shared sequence grill, spec, tickets, implement (with TDD and review) that workflows 1, 2, 3 and 6 follow in full; analysis, reproduction and figures replace its front or run shorter paths.
-_Avoid_: Pipeline (reserved for Workflow 3)
+The shared sequence grill, spec, tickets, implement (with TDD and review) that the Package, Rust tool, Pipeline and Maintenance workflows follow in full; analysis, reproduction and figures replace its front or run shorter paths.
+_Avoid_: Pipeline (reserved for the Pipeline workflow)
 
 ### Testing
 

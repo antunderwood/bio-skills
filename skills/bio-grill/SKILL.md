@@ -25,13 +25,13 @@ A repo's project type (from `/bio-setup`) is not the same as the task's workflow
 
 | The task is mainly... | Workflow | Next command after grilling |
 | --- | --- | --- |
-| Reusable library or CLI in Python or R | 1 Package | `/bio-spec` |
-| A new fast or memory-lean tool in Rust, or a port of an existing tool to Rust | 2 Rust tool | `/bio-spec` |
-| Chaining tools over many samples, rerunnable | 3 Pipeline (Nextflow or Snakemake) | `/bio-spec` |
-| Answering a question whose answer shape is unknown | 4 Analysis | `/bio-explore` |
-| Turning a result into a figure for others | 5 Figures | `/bio-figure` |
-| Changing code that already exists (bug fix, refactor, extension) in any stack | 6 Maintenance | `/bio-spec` |
-| Re-deriving a published result from its paper and public data | 7 Reproduction | `/bio-explore` |
+| Reusable library or CLI in Python or R | Package | `/bio-spec` |
+| A new fast or memory-lean tool in Rust, or a port of an existing tool to Rust | Rust tool | `/bio-spec` |
+| Chaining tools over many samples, rerunnable | Pipeline (Nextflow or Snakemake) | `/bio-spec` |
+| Answering a question whose answer shape is unknown | Analysis | `/bio-explore` |
+| Turning a result into a figure for others | Figures | `/bio-figure` |
+| Changing code that already exists (bug fix, refactor, extension) in any stack | Maintenance | `/bio-spec` |
+| Re-deriving a published result from its paper and public data | Reproduction | `/bio-explore` |
 | Making an existing exploratory result reliable | 4 then 1 or 3 | `/bio-formalise` |
 
 ## Phase 2: discovery sweep (unknown unknowns)
@@ -64,23 +64,23 @@ Grill through the checklist for the chosen workflow, skipping anything already s
 - Scale target: runtime and memory on realistic input (minutes, GB).
 - Out of scope: what we will explicitly not do.
 
-**1 Package, Python:** public API (functions and types users import); CLI or library or both; supported Python versions; heavy dependencies to avoid; distribution (PyPI, bioconda).
+**Package, Python:** public API (functions and types users import); CLI or library or both; supported Python versions; heavy dependencies to avoid; distribution (PyPI, bioconda).
 
-**1 Package, R:** exported functions and the Bioconductor classes they take and return; R and Bioconductor release; target (GitHub only, CRAN, or Bioconductor); heavy dependencies to avoid.
+**Package, R:** exported functions and the Bioconductor classes they take and return; R and Bioconductor release; target (GitHub only, CRAN, or Bioconductor); heavy dependencies to avoid.
 
-**2 Rust tool:** new tool or port; if a port, the reference tool and version whose behaviour we must match, and where we intend to differ; I/O crates (noodles, rust-htslib); threading model; target platforms. Changing an existing Rust codebase is workflow 6.
+**Rust tool:** new tool or port; if a port, the reference tool and version whose behaviour we must match, and where we intend to differ; I/O crates (noodles, rust-htslib); threading model; target platforms. Changing an existing Rust codebase is the Maintenance workflow.
 
-**3 Pipeline, Nextflow:** stages and the tools for each; which nf-core modules to reuse; sample sheet schema; executors (local is the default; anything else needs an ADR); containers (Docker, Singularity, Wave); resume behaviour; the test profile's data.
+**Pipeline, Nextflow:** stages and the tools for each; which nf-core modules to reuse; sample sheet schema; executors (local is the default; anything else needs an ADR); containers (Docker, Singularity, Wave); resume behaviour; the test profile's data.
 
-**3 Pipeline, Snakemake:** rules and the tool for each; which Snakemake wrappers to reuse; config and sample sheet schemas; execution profiles (local is the default; anything else needs an ADR); conda envs vs containers; the `.test` data. If the engine is not yet chosen, that is the first question and an ADR.
+**Pipeline, Snakemake:** rules and the tool for each; which Snakemake wrappers to reuse; config and sample sheet schemas; execution profiles (local is the default; anything else needs an ADR); conda envs vs containers; the `.test` data. If the engine is not yet chosen, that is the first question and an ADR.
 
-**4 Analysis:** language (Python, R, or both, and which steps in which); the question as a falsifiable statement; experimental design (conditions, replicates, batches, confounders); statistical model and multiple-testing correction; what result would change the conclusion; how much is exploratory vs confirmatory. Keep this short: `/bio-explore` continues it.
+**Analysis:** language (Python, R, or both, and which steps in which); the question as a falsifiable statement; experimental design (conditions, replicates, batches, confounders); statistical model and multiple-testing correction; what result would change the conclusion; how much is exploratory vs confirmatory. Keep this short: `/bio-explore` continues it.
 
-**5 Figures:** language (matplotlib or ggplot2); the single claim each figure supports; the journal and its size limits (mm) and font rules; colour-blind-safe palette; which statistics are shown and how; source data requirements. Keep this short: `/bio-figure` continues it.
+**Figures:** language (matplotlib or ggplot2); the single claim each figure supports; the journal and its size limits (mm) and font rules; colour-blind-safe palette; which statistics are shown and how; source data requirements. Keep this short: `/bio-figure` continues it.
 
-**6 Maintenance:** the change wanted (fix, refactor or extension) and the behaviour that must not change; the stack and its existing tests; whether outputs may change numerically (if so, a changelog entry and an ADR); which seams exist today (survey with `bio-module-design` before any edit); the characterisation harness to freeze current output first.
+**Maintenance:** the change wanted (fix, refactor or extension) and the behaviour that must not change; the stack and its existing tests; whether outputs may change numerically (if so, a changelog entry and an ADR); which seams exist today (survey with `bio-module-design` before any edit); the characterisation harness to freeze current output first.
 
-**7 Reproduction:** the paper (PMID or DOI) and the exact tables, figures and numbers to reproduce; the tolerance that counts as reproduced; public data accessions and tool versions the paper states, and what it leaves unstated; anything controlled-access, which the human runs under `bio-data-policy`. Keep this short: `/bio-explore` continues it.
+**Reproduction:** the paper (PMID or DOI) and the exact tables, figures and numbers to reproduce; the tolerance that counts as reproduced; public data accessions and tool versions the paper states, and what it leaves unstated; anything controlled-access, which the human runs under `bio-data-policy`. Keep this short: `/bio-explore` continues it.
 
 ## Phase 4: write down and hand off
 

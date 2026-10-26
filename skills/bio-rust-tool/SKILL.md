@@ -34,7 +34,7 @@ benches/           # criterion
 2. Choose a parity target per behaviour: exact, within tolerance, or deliberate divergence. **Every divergence is an ADR** with the reason (bug in the original, performance, correctness) and a test that pins the new behaviour.
 3. Port one behaviour per ticket (vertical slices), keeping the harness green.
 4. Watch for silent differences: sort stability, tie-breaking, floating-point summation order, default filters (MAPQ, duplicates, secondary/supplementary flags), header ordering.
-5. Changing an existing Rust codebase is Workflow 6 (maintenance): survey with `bio-module-design` and freeze current output with a characterisation harness before editing.
+5. Changing an existing Rust codebase is the Maintenance workflow: survey with `bio-module-design` and freeze current output with a characterisation harness before editing.
 
 ## Commands and checks
 
