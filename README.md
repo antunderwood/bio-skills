@@ -42,6 +42,37 @@ In each repo, run `/bio-setup` once (`/bio-skills:bio-setup` if you installed th
 
 Do not install these alongside Pocock's skills of the same purpose without deciding which to use; names are prefixed `bio-` so they do not collide, but two grilling skills in one session is noise.
 
+## How the skills fit together
+
+Every piece of work starts with `/bio-grill`, which picks one of seven workflows. Each workflow is a fixed order of user-invoked skills; the model-invoked skills (TDD, fixtures, data policy and so on) run inside them automatically.
+
+```
+/bio-setup (once per repo)
+   |
+/bio-grill  (classify, sweep, scoping note)
+   |
+   +-- Packages, Rust tools, pipelines, maintenance (workflows 1, 2, 3, 6)
+   |      /bio-spec -> /bio-tickets -> /bio-implement (per ticket)
+   |
+   +-- Analysis (4) and reproduction (7)
+   |      /bio-explore -> /bio-formalise
+   |      (first step is always explore; formalise only when a result matters;
+   |       /bio-spec and /bio-tickets only if the formalising work is large)
+   |
+   +-- Figures (5)
+          /bio-figure     (also reachable from /bio-explore for key plots)
+```
+
+`/bio-explore` and `/bio-formalise` are two stages of one analysis, run in this order:
+
+1. **`/bio-explore`**: answer an open question under a lab log (`analysis/LOG.md`). Code is scratch and results are labelled `exploratory`.
+2. **`/bio-formalise`**: once a result will be published, reused or fed into a pipeline, turn its exploratory code into a tested module or pipeline step. It freezes current outputs, adds an independent oracle, restructures, rebuilds with TDD, runs the three-axis review, and archives the scratch code. It runs the same TDD and review loop as `/bio-implement` itself, so you do not run `/bio-implement` afterwards.
+3. **Only if the formalising work is large**, ticket it: `/bio-spec` and `/bio-tickets` cover just that work. If the result never matters beyond the exploration, you stop after step 1.
+
+Each skill suggests the next command when it finishes, but never runs it, so you stay in control of every step. `/bio-router` tells you where you are. Design detail: [docs/design.md](docs/design.md).
+
+![Skill flow: seven workflows, one quality gate](docs/skill-flow.png)
+
 ## Skills
 
 User-invoked (you type the command):
@@ -54,8 +85,8 @@ User-invoked (you type the command):
 | `/bio-spec` | Conversation to GitHub spec issue with scientific contract |
 | `/bio-tickets` | Spec to tracer-bullet tickets with blocking edges |
 | `/bio-implement` | Ticket to tested code to three-axis review to PR |
-| `/bio-explore` | Exploratory analysis with a lab log |
-| `/bio-formalise` | Exploratory code to tested module or pipeline step |
+| `/bio-explore` | Step 1 of an analysis or reproduction: exploratory work under a lab log, until a result matters |
+| `/bio-formalise` | Step 2, after `/bio-explore`: turns its exploratory code into a tested module or pipeline step |
 | `/bio-figure` | Claim to publication figure with source data |
 | `/bio-handoff` | Session summary for the next session or colleague |
 
