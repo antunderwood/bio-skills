@@ -331,6 +331,7 @@ None at present. New questions from the pilot go here, then move to Decided.
 | Pipeline executors | Local only by default; Slurm or cloud added per repo through an ADR and a profile |
 | Publication | Private repo `antunderwood/bio-skills`, MIT licence, copyright Anthony Underwood, credits Pocock |
 | Workflow taxonomy | Seven workflows; Maintenance (6) and Reproduction (7) appended so 1 to 5 keep their numbers |
+| Light path | Offered by `/bio-grill` for Analysis, Figures, Reproduction and small Maintenance fixes; keeps the data policy, one oracle line and a one-paragraph note; escalates to full on surprises |
 | Going public | After a smoke test: one open dataset per kind of work run end to end (see docs/review.md), plus seeded-bug checks. Announce as v0.1 seeking feedback; state that there is no outcome evidence yet. The 4 to 6 week pilot becomes a post-announcement activity |
 
 ### Sources

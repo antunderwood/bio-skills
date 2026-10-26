@@ -50,7 +50,7 @@ Out of scope: machine-learning model development, web services and dashboards, c
 
 ## How the skills fit together
 
-Every piece of work starts with `/bio-grill`, which picks one of seven workflows. Each workflow is a fixed order of user-invoked skills; the model-invoked skills (TDD, fixtures, data policy and so on) run inside them automatically.
+Every piece of work starts with `/bio-grill`, which picks one of seven workflows and asks whether to run **light** (small, public, self-contained, low stakes: a one-paragraph note plus the data policy) or **full**. Each workflow is a fixed order of user-invoked skills; the model-invoked skills (TDD, fixtures, data policy and so on) run inside them automatically.
 
 ```
 /bio-setup (once per repo)

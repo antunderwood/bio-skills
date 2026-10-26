@@ -21,7 +21,8 @@ A repo's project type (from `/bio-setup`) is not the same as the task's workflow
 
 1. Classify the task with the table below. It may be more than one workflow; if so, order them (e.g. analysis first, then figures).
 2. State your recommendation and the runner-up with one line each on why, then ask the user to confirm.
-3. If the chosen workflow is not among the repo's `project_types`, say so and ask whether to add it (record as an ADR) or whether the work belongs in another repo.
+3. Ask whether to run **light** or **full** (one question, recommending light when all of these hold: one dataset or a few files, public or open data, one question or deliverable, no new reusable code, and nothing feeding a publication or a clinical-adjacent output). Light applies to Analysis, Figures, Reproduction and a small Maintenance fix; never to a new Package, Rust tool or Pipeline. If light, follow "Light path" below instead of Phases 2 to 4.
+4. If the chosen workflow is not among the repo's `project_types`, say so and ask whether to add it (record as an ADR) or whether the work belongs in another repo.
 
 | The task is mainly... | Workflow | Next command after grilling |
 | --- | --- | --- |
@@ -33,6 +34,18 @@ A repo's project type (from `/bio-setup`) is not the same as the task's workflow
 | Changing code that already exists (bug fix, refactor, extension) in any stack | Maintenance | `/bio-spec`, or `/bio-tickets` directly for a small fix (one file, no output-format change, under about 30 changed lines) |
 | Re-deriving a published result from its paper and public data | Reproduction | `/bio-explore` |
 | Making an existing exploratory result reliable | 4 then 1 or 3 | `/bio-formalise` |
+
+## Light path
+
+For small, self-contained, low-stakes work. It keeps the data policy and a written record, and drops the rest of the ceremony.
+
+1. **Data policy (never skipped).** Apply `bio-data-policy`. If `.bio-skills.yaml` is missing, treat the repo as `restricted`, carry on without stopping for `/bio-setup`, and say so in the note.
+2. **Premise check and prior art, one line each** (Phase 2 items 0 and 1 only).
+3. **One round of at most three questions:** the question or claim; the pass criterion or oracle in one line (never skipped); anything the data policy rules out. Skip any the request already answers.
+4. **One-paragraph note** in `docs/scoping/YYYY-MM-DD-<slug>.md`: request, workflow, data and policy, premise and prior-art lines, pass criterion, decisions. No ADRs, no glossary seeding, no pre-mortem, no spec or tickets. Analysis and Reproduction also keep the lab log (`/bio-explore`).
+5. **Hand off** to `/bio-explore`, `/bio-figure` or `/bio-tickets`.
+
+**Escalate to full** the moment any of these appears: the data contradicts the request, the result will be published or reused, controlled-access human data is involved, or the pass criterion cannot be stated in one line.
 
 ## Phase 2: discovery sweep (unknown unknowns)
 
