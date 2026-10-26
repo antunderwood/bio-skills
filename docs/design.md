@@ -214,8 +214,8 @@ This is where Pocock's spec-first workflow does not fit, and forcing it would lo
 
 1. `/bio-explore` → after bio-grill has classified the task and run the discovery sweep, a short grill (at most five questions): the question as a falsifiable statement, the design (conditions, replicates, batches, confounders), and what result would change the conclusion.
 2. Each step is written into `analysis/LOG.md` before it runs: hypothesis, method, what would support or refute it.
-3. `bio-inspect-data` checks the sample sheet against the data and cross-tabulates condition by batch before any model is fitted.
-4. Every result gets sanity checks: positive controls behave (e.g. sex genes separate by sex), the effect is not driven by batch, depth or one sample, and numbers add up.
+3. Before any model is fitted, `bio-explore` cross-tabulates condition against every technical covariate with a stop rule (a covariate aliased with condition means "not separable"), names the unit of replication, runs sample QC, and writes an analysis plan in LOG.md that freezes the contrast, filters, controls and robustness set.
+4. Every result gets diagnostics and controls (positive and negative), and a fixed robustness set (leave-one-out, alternative filter, with and without the covariate, alternative method) whose range is reported with a stability statement, not one number.
 5. Filters, thresholds and models chosen along the way become ADRs. Quick plots use `bio-figure-craft` defaults.
 6. The log counts every comparison tried, and labels any post hoc change of threshold or method.
 
@@ -225,7 +225,7 @@ This is where Pocock's spec-first workflow does not fit, and forcing it would lo
 2. A characterisation test freezes current outputs on a fixture, so restructuring cannot silently change results.
 3. At least one independent oracle is added, because characterisation proves "unchanged", not "right".
 4. `bio-module-design` splits loading, science and plotting; `bio-tdd` rebuilds slice by slice; `bio-review` runs the three axes.
-5. The result's LOG.md entry moves to `confirmed` only if the plan was fixed before looking; otherwise it stays labelled exploratory.
+5. The result's LOG.md entry moves to `pre-specified` if the plan was logged before any outcome result was viewed, and to `confirmed` only if it was also tested on data not used to form the hypothesis; otherwise it stays `exploratory`.
 
 **Where it usually goes wrong:** the garden of forking paths (many analyses, one reported); confounding of condition with batch; a result that depends on a single outlier sample; notebooks run out of order. The log and the counted comparisons are the main defence.
 
@@ -236,11 +236,12 @@ This is where Pocock's spec-first workflow does not fit, and forcing it would lo
 A figure starts from the claim it supports, not from a plot type. Computation and plotting are separated by a written data contract, so a figure can be regenerated and audited without rerunning the analysis.
 
 1. `/bio-figure` grills on: the one-sentence claim; the venue's width (roughly 85 to 90 mm single column, 170 to 180 mm double; confirm with the journal), minimum font size, and file format; what is compared to what; which statistics are shown; whether individual-level points are allowed under the data policy.
-2. Form follows the comparison, as a field expert would choose it: points plus box or violin for distributions, connected points for paired data, a clustered heatmap with stated scaling for genes by samples. The agent names the choice and the obvious alternative it rejected.
+2. Form follows the comparison, as a field expert would choose it (a volcano plot is an overview, not the claim; named genes also get effect size with a confidence interval and per-sample points): points plus box or violin for distributions, connected points for paired data, a clustered heatmap with stated scaling for genes by samples. The agent names the choice and the obvious alternative it rejected.
 3. A `data_contract.md` per figure names the tidy input table, the script that produced it, columns and units, filters, and n per group.
+3b. The panels are planned before coding (one question per panel, where legends and annotations sit).
 4. `bio-figure-craft` builds it in one deterministic script per figure using a shared `style.py`: sizes in mm, editable fonts, colour-blind-safe palettes, defined error bars.
-5. Checks: render at 100% print size and look at it; greyscale legibility; assert that key numbers in the figure match the source table.
-6. Export PDF (vector), PNG preview, `source_data.csv` and a legend draft whose title states the claim.
+5. A mandatory review loop of at most three rounds: render at final size, open the image, list defects against a QC checklist, fix; then automated checks (text overlap, clipping, font size, legend over data, colour-vision simulation, embedded fonts) and an assertion that key numbers match the source table.
+6. Export PDF (vector), PNG preview, `source_data_<panel>.csv` and a legend draft whose title states the claim, with alt text.
 
 For a paper, `/bio-tickets` can make one ticket per figure plus one for the shared style, and `/bio-implement` runs `bio-review` with the scientific axis checking that the statistics shown match the methods.
 

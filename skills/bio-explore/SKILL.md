@@ -1,63 +1,70 @@
 ---
 name: bio-explore
-description: Exploratory or bespoke analysis loop. Frames the question, keeps a lab log of hypotheses, decisions and results, separates exploratory from confirmatory work, and marks code for later formalisation. Also runs the Reproduction workflow, reproducing a published result. Use when the answer's shape is not yet known, or to re-derive a paper's numbers.
+description: Rigorous exploratory or bespoke analysis. Writes an analysis plan before the first model, keeps a lab log with counted comparisons, checks the design and controls, runs a fixed robustness set and reports effect sizes with uncertainty and a stability statement. Also runs the Reproduction workflow. Use when the answer's shape is not yet known, or to re-derive a paper's numbers.
 disable-model-invocation: true
 ---
 
 # bio-explore
 
-Spec-first does not fit work whose answer is unknown. This skill keeps exploration honest and traceable instead of forcing a spec.
+Spec-first does not fit work whose answer is unknown. This skill keeps exploration honest and traceable: exploration generates hypotheses, it does not confirm them. Checklists live in `references/`: `analysis-plan.md`, `robustness-checklist.md`, `setup.md`, `reproduction.md`.
 
-## Setup (first call in a project)
+## Status vocabulary
 
-1. Read `.bio-skills.yaml`, GLOSSARY.md, ADRs. Apply `bio-data-policy`.
-2. Create `analysis/LOG.md` if missing (template below) and `analysis/explore/` for scratch code.
-3. Pick the language per step from `.bio-skills.yaml` `languages` (with no yaml, as in the light path, take it from the request or the scoping note) (ask if both are listed and the step could go either way; recommend whichever has the established method, e.g. R for DESeq2/edgeR/limma, Python for scanpy). Environment: Python via a uv project (`uv init --bare`, `uv add` the dependencies, commit `uv.lock`, record `python -V`), R via `renv` (`bio-repro`). Record each downloaded dataset in `references.yaml` with its checksum. Raw downloads and large derived tables (over 1 MB) are gitignored and regenerated; commit only the checksums. Prefer scripts or Quarto documents (`.qmd`) run top to bottom over notebooks executed out of order. Mixed projects exchange data through files (Parquet, CSV, h5ad, RDS with a stated schema), never through in-memory bridges in final code. If the recommended language's toolchain is not installed, say so, offer the equivalent in the other language (for example pydeseq2 for DESeq2), log the substitution as a choice, and mark any numeric difference from the reference tool as a risk.
-4. If there is no scoping note in `docs/scoping/` for this question, stop and recommend `/bio-grill` first: it classifies the task and runs the discovery sweep (prior art, data surprises, cost of being wrong). Otherwise read the note and copy into LOG.md the answers it already holds; ask (`bio-grilling`, at most five questions) only about what it leaves open: the question as a falsifiable statement; the design (conditions, replicates, batches, known confounders); what result would change the conclusion; what is already decided.
+- `exploratory`: the default. Anything the data suggested, or any choice made after seeing outcome results.
+- `pre-specified`: the plan was logged before any outcome-by-condition result was viewed. Inspecting the design, metadata and sample QC first is allowed.
+- `confirmed`: pre-specified and tested on data not used to form the hypothesis. A frozen plan on the same data gives `pre-specified` at most, because prior knowledge of public data biases hypotheses and analyses.
+- Reproduction targets close as `reproduced`, `diverged` or `not reproducible` (see Reproduction).
 
-## Loop
+## Setup
 
-For each step:
+1. Read `.bio-skills.yaml`, GLOSSARY.md and ADRs, and apply `bio-data-policy`. Create `analysis/LOG.md` and `analysis/explore/`. Language, environment and download rules are in `references/setup.md`; a substituted tool is logged as a choice.
+2. No scoping note in `docs/scoping/`: stop and recommend `/bio-grill`. Otherwise copy into LOG.md the answers it holds and ask (`bio-grilling`, at most five questions) only about what it leaves open.
 
-1. **Write the intent in LOG.md first:** hypothesis, method, what result would support or refute it.
-2. **Inspect before computing** (`bio-inspect-data`). Check sample sheet against data: counts per condition, batch by condition cross-tab, missingness.
-3. **Run the analysis** in a script or notebook under `analysis/explore/`, using the environment pinned by `bio-repro`. Set seeds.
-4. **Sanity checks every time:** known positive controls behave as expected (e.g. sex genes separate by sex, housekeeping genes stable); the effect is not explained by batch, depth, or a single sample; numbers add up (inputs vs outputs). State pass criteria for controls beforehand; a control that fails is a finding to log, not a bug to patch. Check that no single sample drives the result (leave-one-out is the standard check). With no batch column, cross-tabulate each candidate technical covariate (library type, lanes, depth, date) against condition.
-5. **Log the result** with the exact command or cell, output path, and a one-line interpretation. Mark it `exploratory`.
-6. **Decisions** (filters, thresholds, model) go to ADRs, not just the log. In light mode they go in the scoping note or LOG.md.
-7. Quick looks use `bio-figure-craft` (Python) or `bio-figure-craft-r` (R) defaults; publication figures go through `/bio-figure` later.
+## Before the first model
 
-## Reproduction mode
+1. **Design check with a stop rule.** Cross-tabulate condition against every technical covariate (library type, lanes, depth, date, donor). Check the design matrix is full rank. If a covariate is aliased with condition, stop and report "not separable" instead of fitting; tools can drop columns silently.
+2. **Unit of replication and n.** Name the independent unit (donor, animal, culture) and n per group, and test at that unit, never per cell or read. For single-cell differential expression aggregate to pseudobulk per sample by default (a mixed model with a donor effect is a logged alternative; the literature disagrees). With 3 or fewer replicates per group, label results hypothesis-generating: modest effects are mostly missed.
+3. **Sample QC and identity** with exclusion rules written down first (library size, detected features, sex-gene concordance with metadata as a flag to investigate). Log each excluded sample and rerun with and without it.
+4. **Write the analysis plan** in LOG.md from `references/analysis-plan.md` before any model is fitted. In light mode keep the first six lines. Every later change is logged as post hoc.
 
-Use when the scoping note's workflow is Reproduction. The paper is the hypothesis and its published numbers are the oracle.
+## Loop (each step)
 
-1. **Fix the target before running anything.** In LOG.md list each table, figure or number to reproduce, with the paper's PMID or DOI, and the tolerance that counts as reproduced (e.g. counts within 1%, same top 10 genes, p-values within an order of magnitude; for a method-divergent reproduction, the same top genes and direction with the count within an order of magnitude). State the tolerance both ways, recall and precision (or a Jaccard index): a one-sided overlap criterion is trivially met by a permissive method. Do not change it afterwards without logging a post hoc change.
-2. **Take inputs from the paper.** Data accessions, tool versions, reference and annotation releases. Anything the paper leaves unstated is logged as a **choice** with the alternatives considered, not assumed silently. Check each published table before using it (sign convention, log base, ID type, row count against the paper's stated number). When the paper gives only symbols, join by symbol with the symbol source and date recorded, fall back to coordinates with a stated overlap rule, and report unmapped and one-to-many genes.
-3. **Public data only in context.** Under `restricted`, anything controlled-access is run by the human, who reports aggregates (`bio-data-policy`).
-4. **Differences are findings.** If a number differs beyond tolerance, log candidate causes (version, filter, reference, unstated parameter) and test them one at a time, counting each. A candidate cause may be tested only if it was listed before the run or is logged first; report all of them and never select the one that matches as the main result. Never tune parameters until the numbers match: that is curve fitting, not reproduction.
-5. **Close each target** as `reproduced`, `diverged` (with the best-supported cause) or `not reproducible` (inputs or methods unavailable). Agreement shows the method was followed, not that the paper is right.
+1. **Intent in LOG.md first:** hypothesis, method, what would support or refute it.
+2. **Inspect before computing** (`bio-inspect-data`). **Run** under `analysis/explore/` in the environment pinned by `bio-repro`, with seeds set.
+3. **Diagnostics before interpretation:** PCA or sample distances coloured by condition and by each technical covariate, a p-value histogram, dispersion and MA plots, outlier flags. State beforehand what a failure looks like.
+4. **Controls:** known positive controls with pass criteria stated beforehand, and a negative control (a label-permutation null or a within-condition split) with the number of hits it yields. A failed control is a finding to log, not a bug to patch.
+5. **Count every comparison.** A comparison is each distinct model, filter or contrast fitted to answer the question; per-gene tests inside one fit count once. Every choice not fixed in the plan (threshold, filter, default) is logged with the alternatives and who or what chose it (you, a tool default, a paper). In full mode set a post hoc run budget in the plan and ask the human when it is reached.
+6. **Log the result** (command or cell, output path, n per group, genes or samples before and after each filter, test and design formula, software versions, seed) and mark its status. Decisions go to ADRs, or to the scoping note or LOG.md in light mode. Quick looks use `bio-figure-craft` defaults; figures for others go through `/bio-figure`.
 
-## Guarding against self-deception
+## Robustness and reporting
 
-- Count and log every test or comparison tried, not just the ones that worked. Report the number when presenting results. A comparison is each distinct model, filter or contrast fitted to answer the question; per-gene tests inside one fit count once.
-- If a threshold or method is changed after seeing results, log it explicitly as a post hoc change.
-- Before calling a result confirmed, ask: was the analysis plan fixed before looking? If not, it is exploratory and must be labelled so.
-- Prefer effect sizes with intervals over p-values alone.
+- Run the fixed robustness set from the plan and report the range, not one number: leave-one-sample-out, one alternative filter, with and without the technical covariate, and (when the result matters) one alternative method. Details in `references/robustness-checklist.md`.
+- Keep the expression filter independent of the test statistic, and set the adjusted-p cutoff equal to the FDR you report. Test against a stated minimum effect rather than filtering on observed fold change afterwards. Rank and plot shrunken fold changes, and say so.
+- Do not report p-values for features chosen with the same data (genes that define a cluster, then tested between clusters).
+- Report effect sizes with intervals. Never write "no effect" from a non-significant result: write "inconclusive" unless the interval excludes effects of interest.
+- State the conclusion's stability across the robustness set, not your own confidence, and put a fragile result in the first line of the summary. A fragile headline count with the conclusion and controls intact is reported with its range, not escalated.
+- Where several contrasts or models answer one question, report the total number and adjust across them, or label the best one exploratory. List abandoned analyses and failed controls beside the surviving result.
+- Any claim about gene function, pathway or prior literature cites a source you queried this session (database, release or date, ID) or is marked "from model memory, unverified". Cite only references whose PMID or DOI you resolved.
+
+## Reproduction
+
+When the scoping note's workflow is Reproduction, follow `references/reproduction.md`: fix targets and a two-way tolerance first, take inputs from the paper, treat differences as findings, and never tune parameters until the numbers match.
 
 ## Exit
 
 When a result matters (goes in a paper, is reused, or feeds a pipeline), suggest `/bio-formalise`. When pausing, suggest `/bio-handoff`.
 
-## LOG.md template
+## LOG.md result entry
 
 ```markdown
-# Analysis log
-
 ## YYYY-MM-DD: <short title>
-- Hypothesis:
-- Method / command:
-- Result (path):
+- Plan reference / hypothesis:
+- Method / command, design formula, filters (genes or samples before and after):
+- n per group (independent units), software versions, seed:
+- Result (path), effect size with interval:
+- Robustness range and stability statement:
+- Controls (positive, negative) and outcome:
 - Interpretation:
-- Status: exploratory | confirmed | abandoned (reproduction: reproduced | diverged | not reproducible)
+- Status: exploratory | pre-specified | confirmed (reproduction: reproduced | diverged | not reproducible) | abandoned
 - Comparisons so far in this question: N planned, M post hoc
 ```

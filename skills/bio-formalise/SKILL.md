@@ -15,7 +15,7 @@ disable-model-invocation: true
 5. **Restructure** with `bio-module-design`: separate I/O and convention handling from computation; pure functions for the science.
 6. **Implement** with `bio-tdd`, one slice at a time, keeping the characterisation test green unless a deliberate fix is made (then log it and update with a stated reason).
 7. **Review** with `bio-review` (three axes).
-8. Update LOG.md: the result is now produced by `<path or command>`, status `confirmed` only if the plan was fixed before looking.
+8. Update LOG.md: the result is now produced by `<path or command>`, status `pre-specified` if the plan was logged before any outcome result was viewed, and `confirmed` only if the result was also tested on data not used to form the hypothesis.
 
 ## Rules
 
