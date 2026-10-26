@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # bio-spec
 
-Synthesise, do not re-grill. Read the scoping note from `/bio-grill` in `docs/scoping/` first: its risks feed the spec, and its blocking open questions become `bio:needs-human` tickets. If something essential is missing, ask at most three questions (one at a time) and mark the rest as open questions.
+Synthesise, do not re-grill. Read the scoping note from `/bio-grill` in `docs/scoping/` first: its risks feed the spec, and its blocking open questions become `bio:needs-human` tickets. If something essential is missing, ask at most three questions, together in one round and mark the rest as open questions.
 
 ## Spec structure
 

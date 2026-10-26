@@ -18,4 +18,4 @@ Decisions about the skill set itself (going public, adding a stack, changing def
 
 ## Going public
 
-The repo stays private until the pilot retrospective (4 to 6 weeks of use, one repo per project type) shows the metrics in `docs/design.md` are no worse than before, and the skills have been revised from that use.
+Public release is gated on a smoke test, not a long pilot: one open dataset per kind of work run end to end (candidates in `docs/review.md`) and a few seeded-bug checks. Announce as v0.1 and say plainly that there is no outcome evidence yet. The 4 to 6 week pilot against the metrics in `docs/design.md` continues after release.

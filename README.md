@@ -42,6 +42,12 @@ In each repo, run `/bio-setup` once (`/bio-skills:bio-setup` if you installed th
 
 Do not install these alongside Pocock's skills of the same purpose without deciding which to use; names are prefixed `bio-` so they do not collide, but two grilling skills in one session is noise.
 
+## Scope
+
+Bio Skills is a process layer for **authoring and verifying** bioinformatics code and analyses: how work is scoped, tested against an independent oracle, recorded and reproduced. It does not teach an agent how to run DESeq2 or Seurat, and it is not a library of domain methods.
+
+Out of scope: machine-learning model development, web services and dashboards, clinical or regulated pipeline validation, HPC and cloud operation, teaching material. There is no outcome evidence yet that the skills improve results; treat this as v0.1 and tell us what breaks.
+
 ## How the skills fit together
 
 Every piece of work starts with `/bio-grill`, which picks one of seven workflows. Each workflow is a fixed order of user-invoked skills; the model-invoked skills (TDD, fixtures, data policy and so on) run inside them automatically.
