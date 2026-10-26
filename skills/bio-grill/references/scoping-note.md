@@ -1,7 +1,7 @@
 # Scoping: <short title>
 
 - Date: YYYY-MM-DD
-- Requested by: @handle
+- Requested by: @handle (optional)
 - Workflow: Package | Rust tool | Pipeline | Analysis | Figures | Maintenance | Reproduction (and order, if several)
 - Next command: /bio-spec | /bio-explore | /bio-figure | /bio-formalise
 
@@ -12,6 +12,10 @@ One sentence in GLOSSARY.md terms.
 ## Why this workflow
 
 One or two lines, and the runner-up considered.
+
+## Premise check (Maintenance and Reproduction)
+
+Cited issue or claim re-checked against current state: date, result.
 
 ## Prior art
 
@@ -29,6 +33,11 @@ One or two lines, and the runner-up considered.
 
 | Risk | Likelihood | Impact | Mitigation |
 | --- | --- | --- | --- |
+
+### Method divergence (Reproduction)
+
+| Paper | Ours | Expected effect on the result |
+| --- | --- | --- |
 
 ### Open questions
 

@@ -18,7 +18,7 @@ Adapted from Matt Pocock's `grilling`.
 7. **Stress-test with scenarios.** When a relationship between concepts is discussed, invent a concrete edge case that probes the boundary (a read pair spanning two genes, a sample split across two batches, a minus-strand gene at a contig end) and make the human say what happens.
 8. **Cross-check the code.** When the human states how something works, check whether the code, config or data agrees, and surface any contradiction before continuing.
 9. **Update GLOSSARY.md inline.** Write each resolved term the moment it settles, not at the end: one or two sentences saying what it is, an `Avoid` list, and no implementation detail. It is a glossary, not a spec or scratch pad.
-10. **Record decisions as you go.** Each scientific or hard-to-reverse decision becomes an ADR draft in `docs/adr/` (status `proposed`), using the repo's template. This is deliberately broader than Pocock's three-part test (hard to reverse, surprising, a real trade-off), because here ADRs double as the methods section. Engineering decisions that pass none of the three are not ADRs.
+10. **Record decisions as you go.** Each scientific or hard-to-reverse decision becomes an ADR draft in `docs/adr/` (status `proposed`), using the repo's template. This is deliberately broader than Pocock's three-part test (hard to reverse, surprising, a real trade-off), because here ADRs double as the methods section. Engineering decisions that pass none of the three are not ADRs. The human accepts an ADR (status `accepted`) when the work it supports is approved.
 11. **Stop condition.** Do not act until the human confirms shared understanding. Summarise the decisions in five to ten lines and ask for confirmation.
 
 ## Question style

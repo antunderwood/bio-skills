@@ -26,6 +26,8 @@ Write the issue body with exactly these sections:
 7. **Open questions.** Each with an owner, labelled `bio:needs-human` if blocking.
 8. **Data policy note.** Which policy applies and anything it rules out.
 
+**Maintenance variant.** In place of section 3, write: current behaviour (with evidence from running it), wanted behaviour, explicitly unchanged behaviour, and intentional output changes (each with an ADR). Keep the oracle and invariants.
+
 ## Publish
 
 1. Show the draft in chat and ask for approval (publishing changes the remote repo).

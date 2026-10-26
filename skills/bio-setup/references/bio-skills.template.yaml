@@ -7,7 +7,7 @@ languages: [python]                 # python | r ; used by analysis and figures
 data_policy: restricted             # restricted | open  (see docs/adr/0001-data-policy.md)
 
 github:
-  repo: owner/name
+  repo: owner/name                # or `none` if the repo has no remote
   labels:
     spec: "bio:spec"
     ticket: "bio:ticket"
@@ -16,7 +16,7 @@ github:
     ready_for_agent: "bio:ready-for-agent"
     science_review: "bio:science-review"
 
-reference:
+reference:                        # or `reference: none` for organism-agnostic tools; a list of entries with `role: paper | input` for Reproduction
   organism: Homo sapiens
   assembly: GRCh38                  # exact assembly name
   source: GENCODE                   # GENCODE | Ensembl | RefSeq | UCSC | other
@@ -30,7 +30,7 @@ paths:
   lab_log: analysis/LOG.md          # analysis projects only
   figures: figures
 
-science_reviewer: "@handle"         # set per repo by bio-setup; "none" only if the user says so explicitly
+science_reviewer: "@handle"         # set per repo by bio-setup; "none" is the recommendation for solo or scratch repos (with a warning)
 science_reviewer_backup: "@handle"  # used when the primary reviewer is away
 
 r:

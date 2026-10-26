@@ -10,7 +10,7 @@ Pocock's `code-review` reviews coding standards and faithfulness to the spec in 
 ## Run
 
 1. Gather: the diff (`git diff main...HEAD`), the ticket and spec issues, linked ADRs, GLOSSARY.md, test output.
-2. Launch three sub-agents **in parallel**, each with only the material it needs and the checklist in `references/checklists.md`. They must not see each other's findings.
+2. Launch three sub-agents **in parallel**, each with only the material it needs and the checklist in `references/checklists.md`. Include the before-and-after test evidence (the red run, then green), and tell reviewers to run tests only with the repo's `addopts` overridden and to check `git status` afterwards. They must not see each other's findings.
    - **Engineering:** readability, module depth (`bio-module-design`), tests at the seam, error handling, performance, smells.
    - **Spec faithfulness:** does the diff do what the ticket and spec say, no more and no less; scientific contract fields honoured; out-of-scope respected.
    - **Scientific validity:** conventions (`bio-conventions` checklist), oracle strength (`bio-tdd` hierarchy), statistical assumptions, edge cases in biology (minus strand, multi-mappers, multi-allelics, sex chromosomes, MT, alt contigs), whether the code does what a methods section would claim.

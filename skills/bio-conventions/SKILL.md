@@ -13,7 +13,7 @@ Most wrong-but-plausible bioinformatics results come from a convention crossing 
 2. **Build is data, not an assumption.** Carry assembly name through the program; refuse to join or compare inputs whose builds differ. Check contig lengths, not only names.
 3. **Contig names are normalised in one place** with an explicit mapping, never by ad hoc string stripping of `chr` (it breaks `chrM` vs `MT`, and alt/decoy contigs).
 4. **Strand is an enum** (`+`, `-`, `.` / unknown), never a boolean. Reverse complement applies only where strand says so.
-5. **IDs:** join on stable IDs, not symbols. Decide whether versions (`.12`) are kept or stripped and do it in one place.
+5. **IDs:** join on stable IDs, not symbols. When the only key is a symbol (a published table, for example), record the symbol source and date, fall back to coordinates with a stated overlap rule, report unmapped and one-to-many genes, and exclude the unmapped from denominators. Decide whether versions (`.12`) are kept or stripped and do it in one place.
 6. **Quantities carry units** in names or types: `depth`, `fraction`, `phred`, `log2fc`, `tpm`, `bp`.
 7. **Every conversion has a round-trip test** and a hand-checked example at the edges (position 1, last base of a contig, zero-length interval, minus strand).
 

@@ -30,7 +30,7 @@ A repo's project type (from `/bio-setup`) is not the same as the task's workflow
 | Chaining tools over many samples, rerunnable | Pipeline (Nextflow or Snakemake) | `/bio-spec` |
 | Answering a question whose answer shape is unknown | Analysis | `/bio-explore` |
 | Turning a result into a figure for others | Figures | `/bio-figure` |
-| Changing code that already exists (bug fix, refactor, extension) in any stack | Maintenance | `/bio-spec` |
+| Changing code that already exists (bug fix, refactor, extension) in any stack | Maintenance | `/bio-spec`, or `/bio-tickets` directly for a small fix (one file, no output-format change, under about 30 changed lines) |
 | Re-deriving a published result from its paper and public data | Reproduction | `/bio-explore` |
 | Making an existing exploratory result reliable | 4 then 1 or 3 | `/bio-formalise` |
 
@@ -38,14 +38,15 @@ A repo's project type (from `/bio-setup`) is not the same as the task's workflow
 
 Checklists only find what someone anticipated. This phase looks for what nobody has thought of. Do the lookups yourself first, then ask only about what remains. Aim for at most ten questions in this phase; record everything else as a finding.
 
-1. **Prior art (always).** Search before anything is built: bio.tools, nf-core pipelines and modules, the Snakemake workflow catalog, Bioconductor, bioconda, PyPI, crates.io, and recent papers. Report the closest two or three with version, licence, maintenance status and fit. "Use or extend an existing tool" is a valid outcome; recommend it when it fits.
+0. **Premise check.** If the request cites an issue, bug or claim, re-run it against the current code and read the issue's current state and last comments. If it is closed, declined, already fixed or no longer reproduces, say so and re-scope before anything else.
+1. **Prior art (always, proportionate).** Search the registries that fit the task before anything is built, and record which you skipped and why. For Maintenance this means: is it already fixed or tracked upstream, and which established tool could be a differential oracle (and is it valid at the edge case?). For Reproduction: the authors' code and data deposits, corrigenda, existing re-analyses, processed-data packages and supplementary files. Otherwise: bio.tools, nf-core pipelines and modules, the Snakemake workflow catalog, Bioconductor, bioconda, PyPI, crates.io, and recent papers. Report the closest two or three with version, licence, maintenance status and fit. "Use or extend an existing tool" is a valid outcome; recommend it when it fits.
 2. **Data surprises.** Run `bio-inspect-data` on the real inputs (within the data policy). Report anything that contradicts the request or config: build, contig naming, encodings, sample sheet against files, batch by condition.
 3. **Consumers.** Who or what uses the output, and what breaks for them if the format, units or conventions are off? Downstream tools, collaborators, a paper, a clinical-adjacent report?
 4. **Cost of being wrong.** If the result is wrong and nobody notices, what happens? This sets how strong the oracle must be and whether a human scientific reviewer is required.
 5. **Pre-mortem.** "It is six months from now and this failed or a result was retracted. What most likely happened?" Ask the user, and offer your own top three from the findings so far.
 6. **Hidden stakeholders and constraints.** Data custodian or access agreement terms, ethics, the repo's science reviewer, compute limits, deadlines, journal or funder requirements.
 7. **Scale reality.** The real input size today and in a year (samples, GB), and where it will run (local by default).
-8. **History.** Similar past work in this repo or group (closed issues, ADRs, old scripts) and what went wrong then.
+8. **History.** Similar past work in this repo or group (closed issues, ADRs, old scripts) and what went wrong then. If history is unavailable (a shallow clone), run `git fetch --deepen` or record that as a risk.
 9. **Make it unnecessary.** Is there a smaller change, a parameter of an existing tool, or a decision not to do this, that meets the need?
 
 Record each finding in the scoping note as one of: **fact** (with source), **risk** (with what would mitigate it), or **open question** (with an owner; blocking ones become `bio:needs-human` when the spec is filed).
@@ -74,13 +75,13 @@ Grill through the checklist for the chosen workflow, skipping anything already s
 
 **Pipeline, Snakemake:** rules and the tool for each; which Snakemake wrappers to reuse; config and sample sheet schemas; execution profiles (local is the default; anything else needs an ADR); conda envs vs containers; the `.test` data. If the engine is not yet chosen, that is the first question and an ADR.
 
-**Analysis:** language (Python, R, or both, and which steps in which); the question as a falsifiable statement; experimental design (conditions, replicates, batches, confounders); statistical model and multiple-testing correction; what result would change the conclusion; how much is exploratory vs confirmatory. Keep this short: `/bio-explore` continues it.
+**Analysis:** language (Python, R, or both, and which steps in which); the question as a falsifiable statement; experimental design (conditions, replicates, batches, confounders); statistical model and multiple-testing correction; what result would change the conclusion; how much is exploratory vs confirmatory; replicates per group and whether the design can detect the expected effect; for machine-learning questions, how train and test are split (leakage by homology, chromosome or patient). Keep this short: `/bio-explore` continues it.
 
 **Figures:** language (matplotlib or ggplot2); the single claim each figure supports; the journal and its size limits (mm) and font rules; colour-blind-safe palette; which statistics are shown and how; source data requirements. Keep this short: `/bio-figure` continues it.
 
-**Maintenance:** the change wanted (fix, refactor or extension) and the behaviour that must not change; the stack and its existing tests; whether outputs may change numerically (if so, a changelog entry and an ADR); which seams exist today (survey with `bio-module-design` before any edit); the characterisation harness to freeze current output first.
+**Maintenance:** the change wanted (fix, refactor or extension) and the behaviour that must not change; the stack and its existing tests; whether outputs may change numerically (if so, a changelog entry and an ADR); which seams exist today (survey with `bio-module-design` before any edit); the characterisation harness to freeze current output first. Follow the existing repo's layout and tools; do not plan a migration to this set's stack.
 
-**Reproduction:** the paper (PMID or DOI) and the exact tables, figures and numbers to reproduce; the tolerance that counts as reproduced; public data accessions and tool versions the paper states, and what it leaves unstated; anything controlled-access, which the human runs under `bio-data-policy`. Keep this short: `/bio-explore` continues it.
+**Reproduction:** the paper (PMID or DOI) and the exact tables, figures and numbers to reproduce; the tolerance that counts as reproduced; public data accessions and tool versions the paper states, and what it leaves unstated; the tolerance stated both ways (recall and precision), since a one-sided overlap criterion is trivially met by a permissive method; where your method or data will differ from the paper's (a divergence table in the scoping note); anything controlled-access, which the human runs under `bio-data-policy`. Keep this short: `/bio-explore` continues it.
 
 ## Phase 4: write down and hand off
 
@@ -94,4 +95,5 @@ Grill through the checklist for the chosen workflow, skipping anything already s
 - Ask in rounds (all questions whose parents are settled), each with a recommended answer, using the built-in question tool where available. Facts are looked up, never asked.
 - Never skip Phase 1 or the prior-art step, even for tasks that look obvious.
 - Respect `bio-data-policy` in every lookup, note and ADR.
+- If the request already answers a checklist question, state the answer as a fact and do not ask it. A small, public, self-contained task needs a few questions, not the full sweep.
 - Update GLOSSARY.md the moment a term settles, not in a batch at the end.

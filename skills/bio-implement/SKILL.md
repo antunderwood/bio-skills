@@ -9,15 +9,15 @@ disable-model-invocation: true
 ## Steps
 
 1. **Load context.** `gh issue view <n>` for the ticket and its spec; GLOSSARY.md; relevant ADRs; `.bio-skills.yaml`. Confirm blockers are closed.
-2. **Load the stack skill** for the project type and language: `bio-python-package`, `bio-r-package`, `bio-rust-tool`, `bio-nextflow`, `bio-snakemake`, `bio-figure-craft` (Python) or `bio-figure-craft-r` (R). Follow its conventions. A pipeline's scripts also load the package skill for their language.
+2. **Load the stack skill** for the project type and language: `bio-python-package`, `bio-r-package`, `bio-rust-tool`, `bio-nextflow`, `bio-snakemake`, `bio-figure-craft` (Python) or `bio-figure-craft-r` (R). Follow its conventions. A pipeline's scripts also load the package skill for their language. In Maintenance of an existing repo, follow that repo's layout and tools instead; do not migrate it to this stack, and record divergences as notes.
 3. **Agree the seam.** State in two or three lines which public interface the tests will exercise (a function, CLI, or Nextflow process). Ask the human to confirm if the ticket does not already say. Testing at the seam, not internals, keeps tests stable through refactors.
 4. **Confirm the oracle.** From the ticket. If the expected values would come only from your own reasoning, stop and either get them from the human, build them with `bio-fixtures` (simulation with known truth), or compare to a reference tool.
-5. **Red-green-refactor** with `bio-tdd`, one vertical slice at a time. Run the feedback-loop command after each green.
+5. **Red-green-refactor** with `bio-tdd`, one vertical slice at a time. Run the feedback-loop command after each green, and check `git status` after test runs for side-effect files.
 6. **Convention guard.** Before finishing, run through `bio-conventions` for every boundary the change touches.
 7. **Hard bug?** Switch to `bio-diagnose`; do not guess-and-patch.
-8. **Review.** Run `bio-review` on the diff. Fix findings or record why not.
+8. **Review.** Run `bio-review` on the diff. Fix findings or record why not. A finding that widens the ticket's scope becomes a follow-up ticket comment, not a fix; list it in the PR.
 9. **Reproducibility.** Run `bio-repro` checks if dependencies, references, or containers changed.
-10. **Commit and PR.** Ask before pushing. Branch `ticket/<n>-<slug>`. PR body: what changed, the oracle and evidence it passes, review findings, `Closes #<n>`.
+10. **Commit and PR.** Ask before pushing. Branch `ticket/<n>-<slug>`. PR body: what changed (with a changelog entry, or draft release-note text if the changelog lives outside the repo), the oracle and evidence it passes, review findings, `Closes #<n>`.
 
 ## Rules
 

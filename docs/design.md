@@ -123,7 +123,7 @@ Seven workflows share one quality gate. The Package, Rust tool, Pipeline and Mai
 
 ![Skill flow: seven workflows, one quality gate](skill-flow.png)
 
-Packages, tools, pipelines and maintenance run the full spine; analyses and reproductions enter through explore and join the spine only when formalised; figures run their own short path.
+A short `/bio-grill` pass always runs first (classify, sweep, scoping note); `/bio-explore` and `/bio-figure` then ask only about what the note leaves open. Packages, tools, pipelines and maintenance run the full spine; analyses and reproductions enter through explore and join the spine only when formalised; figures run their own short path.
 
 ### The entry point: `/bio-grill`
 
@@ -136,7 +136,7 @@ Packages, tools, pipelines and maintenance run the full spine; analyses and repr
 
 | Skill | Package (Python or R) | Rust tool | Pipeline (Nextflow or Snakemake) | Analysis | Figures | Maintenance | Reproduction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/bio-grill` | Core | Core | Core | Short, inside explore | Inside `/bio-figure` | Core | Short, inside explore |
+| `/bio-grill` | Core | Core | Core | Short, first | Short, first | Core | Short, first |
 | `/bio-spec`, `/bio-tickets` | Core | Core | Core | Formalisation only | Optional, one per figure | Core | Formalisation only |
 | `/bio-implement` | Core | Core | Core | Via formalise | Optional | Core | Via formalise |
 | `/bio-explore`, `/bio-formalise` |  |  |  | Core |  |  | Core |

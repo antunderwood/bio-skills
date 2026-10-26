@@ -23,6 +23,7 @@ Most tools and analyses decompose into three layers. Keep them separate:
 ## Heuristics
 
 - A function that takes `(chrom, start, end, strand, is_zero_based)` wants to be a type.
+- Falsy zeros: grep for `if not start` or `if start and end` on coordinates. A zero must not mean "absent"; use `is None`.
 - Prefer streaming iterators over loading whole files; make memory behaviour part of the interface contract.
 - Configuration (thresholds, references) enters at the top and is passed down explicitly; no reading config deep inside science code.
 - In Nextflow, a module is a process or subworkflow: one tool, one responsibility, inputs and outputs as typed channels with `meta` maps.

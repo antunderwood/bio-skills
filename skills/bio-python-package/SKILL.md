@@ -5,6 +5,8 @@ description: Conventions for bioinformatics Python packages using uv, pytest, hy
 
 # bio-python-package
 
+In Maintenance of an existing repo, follow its layout and tools instead of the stack below; record divergences as notes, not tickets.
+
 ## Layout
 
 ```

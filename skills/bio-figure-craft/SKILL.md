@@ -15,7 +15,7 @@ description: Matplotlib conventions for scientific figures: sizes in mm, fonts, 
 
 ## Colour
 
-- Categorical: a colour-blind-safe palette (e.g. Okabe-Ito, or Paul Tol's qualitative sets); at most about 7 categories; same category = same colour in every figure of the paper.
+- Categorical: a colour-blind-safe palette (e.g. Okabe-Ito, or Paul Tol's qualitative sets); at most about 7 categories; same category = same colour in every figure of the paper. If the project or user states a brand palette, use it after checking colour-blind safety and greyscale legibility; otherwise Okabe-Ito.
 - Sequential (expression, depth): perceptually uniform (viridis family). Diverging (log2FC, z-scores): centred on zero with symmetric limits, a colour-blind-safe diverging map.
 - Never encode meaning by red vs green alone; check in greyscale.
 
@@ -24,13 +24,13 @@ description: Matplotlib conventions for scientific figures: sizes in mm, fonts, 
 - Show data points when n is small (under about 30 per group); box or violin with points beyond that.
 - No bar-of-means for continuous data without points.
 - Error bars defined (SD, SEM, 95% CI) in the legend; n per group shown or stated.
-- Volcano: thresholds drawn and stated; label only a chosen, justified set of genes.
+- Volcano: thresholds drawn and stated; label only a chosen, justified set of genes; state how many genes were plotted against tested (genes with an undefined adjusted p are omitted) and consider a y-axis cap for extreme values.
 - Heatmaps: state scaling (row z-score, log), clustering distance and linkage.
 
 ## Determinism and output
 
-- Script reads the tidy table from the data contract (`bio-figure`), no computation beyond aggregation for display.
+- Script reads the tidy table from the data contract (`bio-figure`), no computation beyond display transforms (log10, binning, medians, counts).
 - Fixed seeds for jitter, layouts, embeddings.
 - Assert key numbers shown in the figure against the source table.
-- Save `fig.savefig(path.pdf)` (vector) plus `path.png` at 300 dpi for preview; `source_data.csv` beside it.
+- Save `fig.savefig(path.pdf)` (vector) plus `path.png` at 300 dpi for preview; `source_data_<panel>.csv` beside it.
 - Rasterise only dense layers (`rasterized=True` on scatter with many points) to keep PDFs small.

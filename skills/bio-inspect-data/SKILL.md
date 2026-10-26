@@ -18,8 +18,9 @@ Facts come from the files, not from the human's memory or your assumptions. Appl
 | BED | 0-based half-open; column count; contig style; sorted; zero-length intervals; header/track lines | `cut -f1 \| sort -u`; `awk '$3<=$2'` count |
 | GTF/GFF3 | 1-based closed; source (GENCODE, Ensembl, RefSeq) and release from header; feature types tally; gene ID versioning (`ENSG...\.N`) | `grep '^#!'`; feature-type tally |
 | FASTA | Contig names and lengths match other inputs; `.fai` present; soft-masking | `samtools faidx`; `cut -f1,2 f.fa.fai` |
-| Count matrix / tables | Dimensions, ID type (stable ID vs symbol, versioned or not), integer vs float (raw vs normalised), duplicate IDs, all-zero rows | pandas/polars `.shape`, `.dtypes`, aggregate checks |
-| Sample sheet | Every sample has data and vice versa; conditions × batches cross-tab; replicate counts | join counts only |
+| Count matrix / tables | Dimensions, ID type (stable ID vs symbol, versioned or not), integer vs float (raw vs normalised), duplicate IDs, all-zero rows, totals reconcile with any other count file or annotation column | pandas/polars `.shape`, `.dtypes`, aggregate checks |
+| Sample sheet | Every sample has data and vice versa; conditions × batches cross-tab; replicate counts. With no batch column, cross-tabulate each candidate technical covariate (library type, lanes, depth, date) | join counts only |
+| Public dataset or paper table | Stated accession range and n against the repository record; for a supplementary table, sign convention, log base, ID type and row count against the paper's text | read the record or table; compare counts; recompute one fold change from the printed values |
 
 ## Always report
 
