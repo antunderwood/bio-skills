@@ -12,7 +12,7 @@ The output is understanding written down: a scoping note, GLOSSARY.md updates an
 
 ## Phase 0: load context
 
-1. Read `.bio-skills.yaml`, `GLOSSARY.md`, ADRs in `docs/adr/`, earlier scoping notes in `docs/scoping/`, and open `bio:*` issues. If `.bio-skills.yaml` is missing, stop and suggest `/bio-setup`.
+1. Read `.bio-skills.yaml`, `GLOSSARY.md`, ADRs in `docs/adr/`, earlier scoping notes in `docs/scoping/`, and open `bio:*` issues. If `.bio-skills.yaml` is missing, suggest `/bio-setup` and treat the repo as `restricted`; carry on if the user chooses the light path (Phase 1, step 3), otherwise stop until setup is done.
 2. Restate the request in one sentence using GLOSSARY.md terms. If a term is ambiguous, pin it now.
 
 ## Phase 1: classify the task
@@ -21,7 +21,7 @@ A repo's project type (from `/bio-setup`) is not the same as the task's workflow
 
 1. Classify the task with the table below. It may be more than one workflow; if so, order them (e.g. analysis first, then figures).
 2. State your recommendation and the runner-up with one line each on why, then ask the user to confirm.
-3. Ask whether to run **light** or **full** (one question, recommending light when all of these hold: one dataset or a few files, public or open data, one question or deliverable, no new reusable code, and nothing feeding a publication or a clinical-adjacent output). Light applies to Analysis, Figures, Reproduction and a small Maintenance fix; never to a new Package, Rust tool or Pipeline. If light, follow "Light path" below instead of Phases 2 to 4.
+3. For Analysis, Figures, Reproduction or a small Maintenance fix, ask whether to run **light** or **full** (one question, recommending light when all of these hold: one dataset or a few files, public or open data, one question or deliverable, no new reusable code, and nothing feeding a publication or a clinical-adjacent output; a figure styled to publication standard does not count, a result being submitted does). For a new Package, Rust tool or Pipeline, skip the question and say "full (light does not apply)". If light, follow "Light path" below instead of Phases 2 to 4.
 4. If the chosen workflow is not among the repo's `project_types`, say so and ask whether to add it (record as an ADR) or whether the work belongs in another repo.
 
 | The task is mainly... | Workflow | Next command after grilling |
@@ -39,13 +39,13 @@ A repo's project type (from `/bio-setup`) is not the same as the task's workflow
 
 For small, self-contained, low-stakes work. It keeps the data policy and a written record, and drops the rest of the ceremony.
 
-1. **Data policy (never skipped).** Apply `bio-data-policy`. If `.bio-skills.yaml` is missing, treat the repo as `restricted`, carry on without stopping for `/bio-setup`, and say so in the note.
-2. **Premise check and prior art, one line each** (Phase 2 items 0 and 1 only).
+1. **Data policy (never skipped).** Apply `bio-data-policy`. Public, provenance-recorded data may be read as `open`: record that as one line in the note, not an ADR. If `.bio-skills.yaml` is missing, treat the repo as `restricted`, carry on without stopping for `/bio-setup`, and say so in the note.
+2. **Premise check and prior art, one line each** (Phase 2 items 0 and 1 only). Say whether each was looked up or is from memory and unverified.
 3. **One round of at most three questions:** the question or claim; the pass criterion or oracle in one line (never skipped); anything the data policy rules out. Skip any the request already answers.
-4. **One-paragraph note** in `docs/scoping/YYYY-MM-DD-<slug>.md`: request, workflow, data and policy, premise and prior-art lines, pass criterion, decisions. No ADRs, no glossary seeding, no pre-mortem, no spec or tickets. Analysis and Reproduction also keep the lab log (`/bio-explore`).
+4. **Short note** (about ten lines, not the full scoping note) in `docs/scoping/YYYY-MM-DD-<slug>.md`: request, workflow, data and policy, premise and prior-art lines, pass criterion, decisions. No ADRs (decisions go in the note or LOG.md), no glossary seeding, no pre-mortem, no spec or tickets. Analysis and Reproduction also keep the lab log (`/bio-explore`).
 5. **Hand off** to `/bio-explore`, `/bio-figure` or `/bio-tickets`.
 
-**Escalate to full** the moment any of these appears: the data contradicts the request, the result will be published or reused, controlled-access human data is involved, or the pass criterion cannot be stated in one line.
+**Escalate to full** the moment any of these appears: the data contradicts the request, the result will be published or reused, controlled-access human data is involved, the pass criterion cannot be stated in one line, or a declared robustness check changes the result materially (then label the result accordingly and consider switching to full).
 
 ## Phase 2: discovery sweep (unknown unknowns)
 
@@ -53,7 +53,7 @@ Checklists only find what someone anticipated. This phase looks for what nobody 
 
 0. **Premise check.** If the request cites an issue, bug or claim, re-run it against the current code and read the issue's current state and last comments. If it is closed, declined, already fixed or no longer reproduces, say so and re-scope before anything else.
 1. **Prior art (always, proportionate).** Search the registries that fit the task before anything is built, and record which you skipped and why. For Maintenance this means: is it already fixed or tracked upstream, and which established tool could be a differential oracle (and is it valid at the edge case?). For Reproduction: the authors' code and data deposits, corrigenda, existing re-analyses, processed-data packages and supplementary files. Otherwise: bio.tools, nf-core pipelines and modules, the Snakemake workflow catalog, Bioconductor, bioconda, PyPI, crates.io, and recent papers. Report the closest two or three with version, licence, maintenance status and fit. "Use or extend an existing tool" is a valid outcome; recommend it when it fits.
-2. **Data surprises.** Run `bio-inspect-data` on the real inputs (within the data policy). Report anything that contradicts the request or config: build, contig naming, encodings, sample sheet against files, batch by condition.
+2. **Data surprises.** Run `bio-inspect-data` on the real inputs (within the data policy). Report anything that contradicts the request or config, including whether a newer release of a named dataset or reference exists: build, contig naming, encodings, sample sheet against files, batch by condition.
 3. **Consumers.** Who or what uses the output, and what breaks for them if the format, units or conventions are off? Downstream tools, collaborators, a paper, a clinical-adjacent report?
 4. **Cost of being wrong.** If the result is wrong and nobody notices, what happens? This sets how strong the oracle must be and whether a human scientific reviewer is required.
 5. **Pre-mortem.** "It is six months from now and this failed or a result was retracted. What most likely happened?" Ask the user, and offer your own top three from the findings so far.
@@ -82,7 +82,7 @@ Grill through the checklist for the chosen workflow, skipping anything already s
 
 **Package, R:** exported functions and the Bioconductor classes they take and return; R and Bioconductor release; target (GitHub only, CRAN, or Bioconductor); heavy dependencies to avoid.
 
-**Rust tool:** new tool or port; if a port, the reference tool and version whose behaviour we must match, and where we intend to differ; I/O crates (noodles, rust-htslib); threading model; target platforms. Changing an existing Rust codebase is the Maintenance workflow.
+**Rust tool:** new tool or port; if a port, the reference tool and version whose behaviour we must match, and where we intend to differ; the parity target per behaviour (exact, within tolerance, divergence); what counts as well-formed input (what the reference accepts, not only what the spec allows) and the malformed-input policy; where a benchmark input will come from; I/O crates (noodles, rust-htslib); threading model; target platforms. Changing an existing Rust codebase is the Maintenance workflow.
 
 **Pipeline, Nextflow:** stages and the tools for each; which nf-core modules to reuse; sample sheet schema; executors (local is the default; anything else needs an ADR); containers (Docker, Singularity, Wave); resume behaviour; the test profile's data.
 

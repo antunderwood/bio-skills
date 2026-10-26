@@ -23,6 +23,17 @@ Three kinds of work were run end to end in scratch directories by subagents that
 - 15 to 25 simulated questions per task, with the same tolerance, claim or venue asked up to three times.
 - About a third of the process (human-genomics glossary seeding, GitHub labels for scratch repos, competitor searches) had no bearing on the result.
 
+## Second round: Package, Pipeline, Rust tool and the light path
+
+| Kind | Task | Result |
+| --- | --- | --- |
+| Package | VCF vs GIAB HG002 v4.2.1 chr20 slice, precision and recall CLI | SNV counts 2,655/60/100 matched the simulator's expected values exactly; bedtools agreed on region membership; two mutations turned the suite red. Indels, genotype matching and a hap.py comparison not run. Review found FILTER, duplicates, silent contig mismatch and sample handling |
+| Pipeline | Nextflow, nf-core sarscov2 reads, per-sample mapped counts | Runs in 11 to 13 s warm; nf-test about 40 s. A distinct-truth synthetic fixture caught a sample-ID swap and flagstat double-counting a chimeric read. Resume and Singularity not tested |
+| Rust tool | samtools flagstat port (noodles), reference samtools 1.21 by digest | Lines 1 to 8 byte-identical on 24 fixtures and a 4,096-flag sweep; differential test found single-precision percentages and a noodles `@HD VN:1` rejection. Lines 9 to 16, benchmark and thread checks not run |
+| Light path | pasilla Analysis then Figures | 7 questions and 22 files against about 25 and 51 for the full run, with the same result and caveat. It works only because `/bio-explore` keeps the controls |
+
+Across all seven kinds the agents put the overhead at roughly 5 to 8 times a direct build. The verification parts paid for themselves; the ceremony (glossary seed, labels, unaccepted ADR drafts, the setup interview) did not.
+
 ## Fixes applied (text changes to the skills)
 
 - `bio-grill`: premise check, proportionate prior art per kind, skip questions the request already answers, small-fix routing, design power and split leakage.
@@ -34,6 +45,6 @@ Three kinds of work were run end to end in scratch directories by subagents that
 
 ## Open
 
-- **Light path** for small, public, self-contained tasks: a design decision, still to do.
-- **Not smoke-tested:** Package, Pipeline, Rust tool, and the R stack. The `gh` steps were printed, not run.
+- **Second-round fixes** (light path start and data-policy rules, no-remote mode, review isolation and blockers, benchmarking and port checklists, nextflow skill refresh) are applied but untested.
+- **Not smoke-tested:** the R stack, Singularity, resume after failure, and the later tickets of each build kind. The remote-repository commands were printed, not run.
 - **Weak oracle:** the pyfaidx fix's expected values were signed off only by the agent, and its follow-ups are unresolved. This was a test of the skills, not a contribution to pyfaidx.

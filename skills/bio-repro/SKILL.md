@@ -26,6 +26,7 @@ description: Reproducibility discipline for bioinformatics: pinned environments,
 - Set and record seeds for anything stochastic (subsampling, UMAP/t-SNE, permutation tests, simulations).
 - Every output directory gets a `provenance.json` (or Nextflow's `pipeline_info/`): git commit, dirty flag, command, environment lock hash, reference checksums, date.
 - Results must be regenerable from a clean clone with one documented command.
+- A reference tool used as an oracle is pinned by image digest, with its platform (an emulated platform is slower and worth a note), and the fixture sources are recorded with their upstream hashes.
 
 ## Check before sharing a result
 

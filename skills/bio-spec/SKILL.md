@@ -17,7 +17,8 @@ Write the issue body with exactly these sections:
 3. **Scientific contract.**
    - Inputs: formats, reference assembly and annotation (exact versions), coordinate convention, expected sizes.
    - Outputs: format and fields, coordinate convention, units.
-   - Invariants that must always hold (e.g. read counts conserved through filtering: kept + discarded = input).
+   - Invariants that must always hold (e.g. read counts conserved through filtering: kept + discarded = input). State each as a testable predicate and check it against the oracle.
+   - Scoring or matching rules and metric definitions (for a benchmarking tool: what counts as TP, FP and FN, and the denominators).
    - Oracle: how correctness is established (hand fixture, simulation, truth set, reference tool + version + tolerance).
    - Assumptions and their ADR numbers.
 4. **Engineering contract.** Public interfaces (function signatures, CLI, Nextflow params), performance target, platforms.
@@ -27,6 +28,8 @@ Write the issue body with exactly these sections:
 8. **Data policy note.** Which policy applies and anything it rules out.
 
 **Maintenance variant.** In place of section 3, write: current behaviour (with evidence from running it), wanted behaviour, explicitly unchanged behaviour, and intentional output changes (each with an ADR). Keep the oracle and invariants.
+
+**No remote.** If `github: none`, write the spec to `docs/spec.md` instead of an issue, skip the `gh` steps, and print what you would have run.
 
 ## Publish
 

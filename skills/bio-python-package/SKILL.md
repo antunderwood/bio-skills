@@ -26,7 +26,7 @@ tests/
 
 ## Commands
 
-- Create: `uv init --package --lib <name>`; Python version from the grill (default: the oldest still supported that the deps allow).
+- Create: `uv init --package --lib <name>`; Python version from the grill (default: the oldest still supported that the deps allow; check the end-of-life dates, for example on endoflife.date). Delete the generated `hello()` stub.
 - Add deps: `uv add pysam` (or `polars`, `numpy`); dev: `uv add --dev pytest hypothesis ruff pyright pytest-cov`.
 - Feedback loop: `uv run pytest -x -q` (keep under 60 s); add `uv run ruff check && uv run ruff format --check && uv run pyright`.
 - CI: GitHub Actions running the same commands with `uv sync --locked` on Linux and macOS for each supported Python.
@@ -35,7 +35,7 @@ tests/
 
 - Type hints everywhere; pyright in `standard` or `strict` mode on `src/`.
 - Domain types as frozen dataclasses (or attrs) validating in `__post_init__`; enums for strand and convention.
-- Library code raises specific exceptions with context (file, record number, contig); only `cli.py` exits.
+- Library code raises specific exceptions with context (file, record number, contig); only `cli.py` exits, and it turns expected errors (missing file, unknown sample) into one-line messages with exit code 2, not raw tracebacks.
 - Logging via `logging`, never `print` in library code.
 - Heavy optional deps (e.g. plotting) behind extras: `[project.optional-dependencies]`.
 - pysam objects stay inside `io/`; convert to domain types at the edge (pysam is 0-based half-open internally).

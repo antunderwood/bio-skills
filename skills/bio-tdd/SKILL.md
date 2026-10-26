@@ -16,7 +16,11 @@ Adapted from Matt Pocock's `tdd`, with one addition that matters most in bioinfo
 5. **Invariant / property tests** (hypothesis, proptest): properties that must hold for all inputs. See `references/invariants.md`.
 6. **Characterisation (snapshot) tests.** Prove "unchanged", never "correct". Use only to protect behaviour during refactors or ports, alongside at least one of 1 to 4.
 
-State which levels each slice uses. A slice tested only at level 6 is not done. The exception is the characterisation-harness ticket in Maintenance: it is done when it is green on the unmodified code and a deliberate mutation turns it red; the change tickets that follow need levels 1 to 4. State who signed off any hand-computed expected values; if nobody has, label the PR "oracle unsigned".
+When a hand fixture and the reference tool disagree, investigate: do not pick one. State which levels each slice uses. A slice tested only at level 6 is not done. The exception is the characterisation-harness ticket in Maintenance or a port (while parity is partial, compare only the part ported so far): it is done when it is green on the unmodified code and a deliberate mutation turns it red; the change tickets that follow need levels 1 to 4. State who signed off any hand-computed expected values; if nobody has, label the PR "oracle unsigned".
+
+## Benchmarking against a truth set
+
+When the code compares calls with a truth set, settle these before building: confident regions applied to both sides (and how many truth records fall outside them); FILTER policy; duplicate records; representation and normalisation (exact match or haplotype-aware); allele-level or genotype-level matching; sample handling; and stratified denominators. A comparison derived from the truth itself checks bookkeeping, not accuracy; an established comparer (hap.py, vcfeval) is the real oracle.
 
 ## Loop
 
@@ -29,6 +33,7 @@ State which levels each slice uses. A slice tested only at level 6 is not done. 
 
 ## Anti-patterns (from Pocock, plus bio)
 
+- A simulator or generator that imports the code under test, or computes its expectations the same way. Use a different algorithm (for example brute-force sets), and say that a simulation derived from the truth checks bookkeeping, not accuracy.
 - Tests coupled to internals (mock-heavy, asserting private calls). Test behaviour at the seam.
 - Expected values copied from the current output without verification.
 - Fixtures subsampled from restricted data. Never.

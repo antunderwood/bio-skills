@@ -24,7 +24,7 @@ For each step:
 3. **Run the analysis** in a script or notebook under `analysis/explore/`, using the environment pinned by `bio-repro`. Set seeds.
 4. **Sanity checks every time:** known positive controls behave as expected (e.g. sex genes separate by sex, housekeeping genes stable); the effect is not explained by batch, depth, or a single sample; numbers add up (inputs vs outputs). State pass criteria for controls beforehand; a control that fails is a finding to log, not a bug to patch. Check that no single sample drives the result (leave-one-out is the standard check). With no batch column, cross-tabulate each candidate technical covariate (library type, lanes, depth, date) against condition.
 5. **Log the result** with the exact command or cell, output path, and a one-line interpretation. Mark it `exploratory`.
-6. **Decisions** (filters, thresholds, model) go to ADRs, not just the log.
+6. **Decisions** (filters, thresholds, model) go to ADRs, not just the log. In light mode they go in the scoping note or LOG.md.
 7. Quick looks use `bio-figure-craft` (Python) or `bio-figure-craft-r` (R) defaults; publication figures go through `/bio-figure` later.
 
 ## Reproduction mode

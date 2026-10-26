@@ -15,7 +15,7 @@ description: Matplotlib conventions for scientific figures: sizes in mm, fonts, 
 
 ## Colour
 
-- Categorical: a colour-blind-safe palette (e.g. Okabe-Ito, or Paul Tol's qualitative sets); at most about 7 categories; same category = same colour in every figure of the paper. If the project or user states a brand palette, use it after checking colour-blind safety and greyscale legibility; otherwise Okabe-Ito.
+- Categorical: a colour-blind-safe palette (e.g. Okabe-Ito, or Paul Tol's qualitative sets); at most about 7 categories; same category = same colour in every figure of the paper. If the project or user states a brand palette, use it after checking colour-blind safety and greyscale legibility; otherwise Okabe-Ito. The stock Okabe-Ito blue and vermillion differ by only about 0.12 in luminance: darken the blue, or encode the category by position as well.
 - Sequential (expression, depth): perceptually uniform (viridis family). Diverging (log2FC, z-scores): centred on zero with symmetric limits, a colour-blind-safe diverging map.
 - Never encode meaning by red vs green alone; check in greyscale.
 

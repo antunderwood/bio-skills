@@ -7,6 +7,8 @@ description: Conventions for bioinformatics command-line tools in Rust, new or a
 
 ## Layout
 
+Start flat for a small tool (one `lib.rs`); split into the layout below when a file passes about 300 lines.
+
 ```
 Cargo.toml / Cargo.lock / rust-toolchain.toml
 src/
@@ -34,7 +36,12 @@ benches/           # criterion
 2. Choose a parity target per behaviour: exact, within tolerance, or deliberate divergence. **Every divergence is an ADR** with the reason (bug in the original, performance, correctness) and a test that pins the new behaviour.
 3. Port one behaviour per ticket (vertical slices), keeping the harness green.
 4. Watch for silent differences: sort stability, tie-breaking, floating-point summation order, default filters (MAPQ, duplicates, secondary/supplementary flags), header ordering.
-5. Changing an existing Rust codebase is the Maintenance workflow: survey with `bio-module-design` and freeze current output with a characterisation harness before editing.
+5. Pin the reference by image digest and platform (note an emulated platform) and commit fixture source hashes.
+6. Define well-formed input as what the reference accepts. Probe it (a malformed file, a spec-forbidden flag, a missing EOF block) and record the malformed-input policy as an ADR early.
+7. Probe the reference's arithmetic and output formatting (rounding, integer width, single versus double precision, trailing whitespace) and compare bytes, not lines.
+8. Where the input space is small (for example 12 flag bits), sweep it exhaustively. Run several deliberate mutations on the implementation, not only the harness: a mutation that survives the hand tests means a missing fixture.
+9. Prefer the I/O library that shares no code with the reference, so the differential test stays independent.
+10. Changing an existing Rust codebase is the Maintenance workflow: survey with `bio-module-design` and freeze current output with a characterisation harness before editing.
 
 ## Commands and checks
 
@@ -42,7 +49,7 @@ benches/           # criterion
 - Property tests with `proptest` for invariants (`bio-tdd`).
 - Benchmarks with `criterion` on a realistic fixture; record results in PRs that touch hot paths.
 - Errors: `thiserror` in lib, `anyhow` in main, messages naming file and record.
-- Parallelism: `rayon` or bgzf multithreaded readers; output must be deterministic regardless of thread count (test it).
+- Parallelism: `rayon` or bgzf multithreaded readers; output must be deterministic regardless of thread count (test it; if the tool is single-threaded, say so in the spec and skip this).
 
 ## Release
 

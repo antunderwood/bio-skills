@@ -28,3 +28,5 @@ A figure is an argument. Start from the claim, not the plot type.
    - Numbers in the figure match the source table (assert in code).
 6. **Export** vector plus PNG preview, and `source_data_<panel>.csv`, one per panel (many journals require it). Under `restricted` policy, source data is aggregate only unless the human confirms the journal's controlled-access route.
 7. **Legend draft** in `figures/<fig_id>/legend.md`: title as the claim, then panels, statistics, n.
+
+**Light mode.** If the scoping note is a light note, collapse steps 3 to 7: one tidy table per panel is still required, but the data contract and legend may share one file, and `prepare.py` may be inline in `plot.py`.

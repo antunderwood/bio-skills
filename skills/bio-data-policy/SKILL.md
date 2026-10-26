@@ -43,6 +43,6 @@ How to work:
 ## Always
 
 - No personal data about people in any output, whatever the policy.
-- Fixtures from public benchmark suites and published datasets count as open data even in a `restricted` repo, if provenance and licence are recorded. A small public dataset (cell lines, a GEO series) may be set `open` for the whole repo; record the ADR.
+- Fixtures from public benchmark suites and published datasets count as open data even in a `restricted` repo, if provenance and licence are recorded. A small public dataset (cell lines, a GEO series) may be set `open` for the whole repo; record the ADR (in light mode, one line in the scoping note instead). Reading such data is then allowed as under `open`.
 - If you are unsure whether something is allowed, treat it as restricted and ask.
 - If you notice restricted data already in the repo or an issue, stop and tell the human; do not copy it further.

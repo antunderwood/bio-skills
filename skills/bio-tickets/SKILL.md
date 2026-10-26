@@ -8,11 +8,14 @@ disable-model-invocation: true
 
 ## Principles
 
-- **Ticket 1 is always the tracer bullet:** the thinnest path from real input format to real output format, on the tiny fixture, with the feedback-loop command wired into CI. Everything else deepens it. For the Maintenance workflow the tracer is the characterisation harness: current outputs frozen on fixtures, with tool and data versions recorded, before any change.
+- **Ticket 1 is the tracer bullet** (for a port, ticket 1 is the characterisation harness and the tracer is ticket 2): the thinnest path from real input format to real output format, on the tiny fixture, with the feedback-loop command wired into CI. Everything else deepens it. For the Maintenance workflow the tracer is the characterisation harness: current outputs frozen on fixtures, with tool and data versions recorded, before any change.
 - **Vertical, not horizontal.** "Count reads per gene on the fixture, end to end" is a slice. "Write the BAM parser" is a layer and is not a ticket.
 - **Each ticket names its oracle** and the test that will go red first.
 - **Each ticket fits one agent session**: a reviewer can read the diff in 15 minutes.
 - **Scientific decisions are tickets of their own** when unresolved (`bio:needs-human`), and block the slices that depend on them.
+
+- **Define the final output schema in ticket 1**, or mark transitional columns, so later tickets do not rewrite earlier tests.
+- **No remote:** write tickets to `docs/issues/` and treat "closed" as merged to main.
 
 ## Steps
 

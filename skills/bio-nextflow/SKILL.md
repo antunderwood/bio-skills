@@ -28,12 +28,16 @@ tests/                     # nf-test: pipeline-level tests
 ## Rules
 
 - **Tracer bullet first:** sample sheet with two samples, one module, test profile, nf-test snapshot, wired into CI. Each new stage extends the test profile in the same ticket.
-- **Reuse nf-core modules** where they exist; patch with `nf-core modules patch` rather than copying. Local modules follow the same shape: one tool per process, `tuple val(meta), path(...)` inputs, `versions.yml` output.
+- **Reuse nf-core modules** where they exist; patch with `nf-core modules patch` rather than copying. If the `nf-core` CLI is not installed, fetch the module files by raw URL at a pinned commit of nf-core/modules (it has no release tags) and write `modules.json` to match. Local modules follow the same shape: one tool per process, `tuple val(meta), path(...)` inputs, and versions emitted the way the pinned module version does it (the `topic: versions` channel in current nf-core modules, or `versions.yml`).
 - **meta map** carries sample ID and attributes (single_end, strandedness); never parse sample IDs from filenames downstream.
-- **Containers pinned** by tag (digest preferred) for every process; Docker and Singularity both supported unless an ADR says otherwise.
+- **Containers pinned** by tag (digest preferred) for every process; Docker and Singularity both supported unless an ADR says otherwise. nf-core module containers are tag-only and baked into the module, so a digest pin goes in a config override for the Docker profile. `manifest.nextflowVersion = '!>=x'` is a floor, not a pin.
 - **Reference handling:** genome files and indexes are params with checksums (`bio-repro`); assembly checked in the first process that reads them (`bio-conventions`).
 - **Executors:** local with Docker is the supported default (`-profile test,docker`). Slurm, cloud batch or other executors are added only through an ADR and a matching profile, and the human runs them.
-- **Resources** by labels in `base.config`; retry with escalating memory for known memory-hungry steps.
+- **Resources** by labels in `base.config`; retry with escalating memory for known memory-hungry steps. Module resource heuristics can be absurd at test scale (for example memory proportional to a tiny FASTA), so override them in the test profile.
+- **Sample sheets:** nf-schema resolves relative paths against the launch directory and nf-test changes it, so fixture sheets use URLs or generated absolute paths, and the test must exercise the real test-profile sheet.
+- **Parameters:** pin the nf-schema plugin version, and call `validateParameters()` or the schema is dead. Reference guards (FASTA, index) may run on the head node or in a tiny process; say which.
+- **nf-test:** current Nextflow sends error messages to stdout, so assert on `workflow.stdout`, not `workflow.stderr`; add `.nf-test/` and `.nf-test.log` to `.gitignore`.
+- **Provenance:** `pipeline_info/` holds only a timeline and trace by default; also record the git commit, command, lock hash and tool versions (the versions topic, aggregated).
 - **Determinism:** same inputs give the same outputs; nf-test snapshots catch drift. Strip timestamps or non-deterministic headers before snapshotting, and note it.
 - **Resume:** avoid changing process inputs in ways that bust the cache unnecessarily; test `-resume` after a forced failure.
 - **Data policy:** test profile uses public or synthetic data only (nf-core test-datasets pinned by commit, or `bio-fixtures`). Real data runs are done by the human on their infrastructure; the agent reads only `pipeline_info/` and aggregate reports under `restricted`.
