@@ -1,7 +1,7 @@
 digraph G {
   rankdir=LR; nodesep=0.45; ranksep=0.5; bgcolor="white";
   fontname="Helvetica"; labelloc=t; labeljust=l; fontsize=20;
-  label=<<B>Every workflow ends in tested, reviewed code or a checked figure</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="13" COLOR="#555555">/bio-grill classifies every task into one of seven workflows; the shaded box is where TDD and review run</FONT><BR ALIGN="LEFT"/><BR/>>;
+  label=<<B>Every kind of work ends in tested, reviewed code or a checked figure</B><BR ALIGN="LEFT"/><FONT POINT-SIZE="13" COLOR="#555555">/bio-grill sorts every task by what you are trying to do; the shaded box is where TDD and review run</FONT><BR ALIGN="LEFT"/><BR/>>;
   node [shape=box, style="rounded", fontname="Helvetica-Bold", fontsize=14, color="#c8c8bd", penwidth=1.5, margin="0.25,0.15"];
   edge [color="#c8c8bd", penwidth=1.5, fontname="Helvetica", fontsize=12, fontcolor="#555555"];
 
@@ -11,12 +11,12 @@ digraph G {
   figure [label="/bio-figure"]; pdf [label="PDF + source data", fontname="Helvetica"];
 
   setup -> grill;
-  grill -> spec [label="Workflows 1, 2, 3, 6:\npackage, Rust tool,\npipeline, maintenance"];
+  grill -> spec [label="Build new or change existing code:\npackage, Rust tool,\npipeline, maintenance"];
   spec -> tickets -> impl;
-  grill -> explore [label="Workflows 4, 7:\nanalysis, reproduction"];
+  grill -> explore [label="Answer a question or\nreproduce a paper:\nanalysis, reproduction"];
   explore -> formalise;
   formalise -> impl [label="when a result matters"];
-  grill -> figure [label="Workflow 5"];
+  grill -> figure [label="Make a paper figure"];
   explore -> figure [style=dashed, label="key plots"];
   figure -> pdf;
 

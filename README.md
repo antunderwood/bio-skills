@@ -51,17 +51,35 @@ Every piece of work starts with `/bio-grill`, which picks one of seven workflows
    |
 /bio-grill  (classify, sweep, scoping note)
    |
-   +-- Packages, Rust tools, pipelines, maintenance (workflows 1, 2, 3, 6)
+   +-- BUILD NEW or CHANGE EXISTING CODE
+   |   (package, Rust tool, pipeline, maintenance)
    |      /bio-spec -> /bio-tickets -> /bio-implement (per ticket)
    |
-   +-- Analysis (4) and reproduction (7)
+   +-- ANSWER A QUESTION or REPRODUCE A PAPER
+   |   (analysis, reproduction)
    |      /bio-explore -> /bio-formalise
    |      (first step is always explore; formalise only when a result matters;
    |       /bio-spec and /bio-tickets only if the formalising work is large)
    |
-   +-- Figures (5)
+   +-- MAKE A PAPER FIGURE
           /bio-figure     (also reachable from /bio-explore for key plots)
 ```
+
+### The seven kinds of work, with examples
+
+`/bio-grill` sorts each task into one of these. The name is what you will see in the scoping note.
+
+| Kind of work | Use it when | Example | Skills in order |
+| --- | --- | --- | --- |
+| **Package** (Python or R) | You are building a reusable library or CLI | A package that counts reads per gene from BAM files, with a CLI and a library API | `/bio-grill`, `/bio-spec`, `/bio-tickets`, `/bio-implement` |
+| **Rust tool** | You need a fast or memory-lean tool, or a port of an existing one | A Rust reimplementation of a Python BAM filter that must match it exactly on chr20 | `/bio-grill`, `/bio-spec`, `/bio-tickets`, `/bio-implement` |
+| **Pipeline** (Nextflow or Snakemake) | You chain tools over many samples and need reruns | FASTQ to counts for 200 samples, tested first on a two-sample profile | `/bio-grill`, `/bio-spec`, `/bio-tickets`, `/bio-implement` |
+| **Analysis** | You have a question and do not yet know the shape of the answer | Is gene X differentially expressed between treated and control, once batch is accounted for? | `/bio-grill`, `/bio-explore`, then `/bio-formalise` if the result matters |
+| **Figures** | You are turning a claim into a publication figure | A figure showing DSB counts per condition, with source data | `/bio-grill`, `/bio-figure` |
+| **Maintenance** | You are changing code that already exists | Fix a strandedness bug in an existing counter without changing any other output | `/bio-grill`, `/bio-spec`, `/bio-tickets` (first ticket freezes current output), `/bio-implement` |
+| **Reproduction** | You are re-deriving a published result from its public data | Reproduce a table from a published off-target study and log where your numbers differ | `/bio-grill`, `/bio-explore` |
+
+Some work is two kinds in order: for example an analysis whose key result then needs a figure (**Analysis**, then **Figures**), or an exploratory result that must become a reusable tool (**Analysis**, then **Package**).
 
 `/bio-explore` and `/bio-formalise` are two stages of one analysis, run in this order:
 
@@ -71,7 +89,7 @@ Every piece of work starts with `/bio-grill`, which picks one of seven workflows
 
 Each skill suggests the next command when it finishes, but never runs it, so you stay in control of every step. `/bio-router` tells you where you are. Design detail: [docs/design.md](docs/design.md).
 
-![Skill flow: seven workflows, one quality gate](docs/skill-flow.png)
+![Skill flow: from /bio-grill to tested code or a checked figure](docs/skill-flow.png)
 
 ## Skills
 
