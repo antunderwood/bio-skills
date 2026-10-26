@@ -6,13 +6,39 @@ Design rationale and per-workflow guidance: [docs/design.md](docs/design.md).
 
 ## Install
 
-Copy or symlink `skills/*` into your agent's skills directory:
+The repo is private, so you need GitHub access first (`gh auth login`, or an SSH key on your account). Pick one method per agent: installing both a plugin and copied skills gives you every skill twice.
 
-- Claude Code, per project: `.claude/skills/`
-- Claude Code, per user: `~/.claude/skills/`
-- Other agents: wherever they load `SKILL.md` folders
+### Claude Code (plugin, updates itself)
 
-Then, in each repo: `/bio-setup`.
+```bash
+claude plugin install bio-skills --marketplace antunderwood/bio-skills
+```
+
+This adds the marketplace and installs the plugin in one step (Claude Code 2.1.275 or later). From inside a session, the equivalent is `/plugin install bio-skills --marketplace antunderwood/bio-skills`. On older versions, run `claude plugin marketplace add antunderwood/bio-skills` and then `claude plugin install bio-skills@bio-skills`.
+
+Plugin skills are namespaced, so the commands appear as `/bio-skills:bio-grill`, `/bio-skills:bio-setup` and so on. The shorter `/bio-grill` form used elsewhere in these docs works only with the copied-skills method below. To update, run `claude plugin marketplace update bio-skills` and then `claude plugin update bio-skills`.
+
+### Other agents (Cursor, Codex, OpenCode and others)
+
+```bash
+npx skills@latest add antunderwood/bio-skills -a <agent>   # omit -a to choose interactively
+```
+
+When asked which skills to take, include all of them, since many call each other, and in particular include `bio-setup`. To update, run `npx skills@latest update`; re-run `add` to pick up new skills. See the [skills CLI](https://github.com/vercel-labs/skills) for the supported agents and flags such as `-g` (global) and `--copy`.
+
+### Manual copy or symlink (any agent, short command names)
+
+```bash
+git clone git@github.com:antunderwood/bio-skills.git
+ln -s "$PWD"/bio-skills/skills/* ~/.claude/skills/      # per user
+ln -s "$PWD"/bio-skills/skills/* <project>/.claude/skills/   # or per project
+```
+
+Other agents: link or copy `skills/*` to wherever they load `SKILL.md` folders. Restart the agent so it picks the skills up.
+
+### After installing
+
+In each repo, run `/bio-setup` once (`/bio-skills:bio-setup` if you installed the plugin), then start any piece of work with `/bio-grill`.
 
 Do not install these alongside Pocock's skills of the same purpose without deciding which to use; names are prefixed `bio-` so they do not collide, but two grilling skills in one session is noise.
 

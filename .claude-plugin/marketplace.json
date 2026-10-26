@@ -1,0 +1,17 @@
+{
+  "name": "bio-skills",
+  "owner": {
+    "name": "Anthony Underwood"
+  },
+  "description": "Bio Skills as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "bio-skills",
+      "source": "./",
+      "description": "Agent skills for bioinformatics development: grilling, specs, tickets, TDD with independent oracles, data policy, and review for scientific validity.",
+      "version": "0.1.0",
+      "category": "engineering",
+      "keywords": ["bioinformatics", "tdd", "nextflow", "snakemake", "reproducibility"]
+    }
+  ]
+}
