@@ -6,8 +6,8 @@ languages: [python]                 # python | r ; used by analysis and figures
 
 data_policy: restricted             # restricted | open  (see docs/adr/0001-data-policy.md)
 
-github:
-  repo: owner/name                # or `none` if the repo has no remote
+github:                           # write `github: none` (the bare value) if the repo has no remote
+  repo: owner/name
   labels:
     spec: "bio:spec"
     ticket: "bio:ticket"
@@ -21,7 +21,7 @@ reference:                        # or `reference: none` for organism-agnostic t
   assembly: GRCh38                  # exact assembly name
   source: GENCODE                   # GENCODE | Ensembl | RefSeq | UCSC | other
   release: "46"
-  contig_style: chr                 # chr | bare
+  contig_style: chr                 # chr | bare | other (for example a single accession-named contig)
 
 paths:
   glossary: GLOSSARY.md

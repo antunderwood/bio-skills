@@ -29,7 +29,7 @@ Write the issue body with exactly these sections:
 
 **Maintenance variant.** In place of section 3, write: current behaviour (with evidence from running it), wanted behaviour, explicitly unchanged behaviour, and intentional output changes (each with an ADR). Keep the oracle and invariants.
 
-**No remote.** If `github: none`, write the spec to `docs/spec.md` instead of an issue, skip the `gh` steps, and print what you would have run.
+**No remote.** If `github: none`, write the spec to `docs/spec.md` instead of an issue, commit on main (no spec branch), skip the `gh` steps, and print what you would have run.
 
 ## Publish
 

@@ -34,6 +34,10 @@ Three kinds of work were run end to end in scratch directories by subagents that
 
 Across all seven kinds the agents put the overhead at roughly 5 to 8 times a direct build. The verification parts paid for themselves; the ceremony (glossary seed, labels, unaccepted ADR drafts, the setup interview) did not.
 
+## Third round: re-test of the light path and the Pipeline kind
+
+Both re-tests, run by agents that had not seen the earlier output, found every earlier problem resolved as written. The light path (airway, no `/bio-setup`) took 3 questions and about 11 required files and still ran the design check, positive controls and leave-one-out, because `/bio-explore` and `/bio-figure` enforce them. The Pipeline run followed all the revised text, including no-remote mode, and its hand fixtures and independent recounts caught a parser bug and a `-resume` cache bust. Remaining friction was small and has been fixed: a combined light-or-full question, a reference line in light, an explicit "report, do not escalate" rule for a fragile count with intact controls, nf-test stdout and stderr, `ps` in local images, sorted channels, sample-sheet snippets, and no-remote file formats.
+
 ## Fixes applied (text changes to the skills)
 
 - `bio-grill`: premise check, proportionate prior art per kind, skip questions the request already answers, small-fix routing, design power and split leakage.

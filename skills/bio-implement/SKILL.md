@@ -17,7 +17,7 @@ disable-model-invocation: true
 7. **Hard bug?** Switch to `bio-diagnose`; do not guess-and-patch.
 8. **Review.** Run `bio-review` on the diff. Fix findings or record why not. A finding that widens the ticket's scope becomes a follow-up ticket comment, not a fix; list it in the PR.
 9. **Reproducibility.** Run `bio-repro` checks if dependencies, references, or containers changed.
-10. **Commit and PR.** Ask before pushing, and follow the user's commit-identity rule if they have one. Branch `ticket/<n>-<slug>`. PR body: what changed (with a changelog entry, or draft release-note text if the changelog lives outside the repo), the oracle and evidence it passes, review findings, `Closes #<n>`.
+10. **Commit and PR.** With no remote there is no PR: merge to main locally and skip `Closes #<n>`. Ask before pushing, and follow the user's commit-identity rule if they have one. Branch `ticket/<n>-<slug>`. PR body: what changed (with a changelog entry, or draft release-note text if the changelog lives outside the repo), the oracle and evidence it passes, review findings, `Closes #<n>`.
 
 ## Rules
 

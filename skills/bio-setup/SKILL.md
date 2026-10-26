@@ -30,7 +30,7 @@ Configure this repository so every other `bio-*` skill knows what kind of projec
 3. **Write `.bio-skills.yaml`** at repo root from `references/bio-skills.template.yaml`.
 4. **Seed `GLOSSARY.md`** from `references/GLOSSARY.seed.md` if none exists, keeping only the term groups relevant to the declared project types. If one exists, append only the missing glossary terms, never overwrite.
 5. **Create `docs/adr/`** with `0000-template.md` from `references/adr-template.md` and `0001-data-policy.md` recording the data-policy decision and why.
-6. **Create GitHub labels** with `gh label create` (skip existing): `bio:spec`, `bio:ticket`, `bio:decision`, `bio:needs-human`, `bio:ready-for-agent`, `bio:science-review`. Ask before running, since this changes the remote repository. If there is no git remote, skip this step and record `github: none`.
+6. **Create GitHub labels** with `gh label create` (skip existing): `bio:spec`, `bio:ticket`, `bio:decision`, `bio:needs-human`, `bio:ready-for-agent`, `bio:science-review`. Ask before running, since this changes the remote repository. If there is no git remote, skip this step and record `github: none` (the bare value, in the yaml and in the other skills).
 7. **Gitignore guard.** Add patterns for raw data (`*.bam`, `*.cram`, `*.fastq.gz`, `*.vcf.gz`, `data/raw/`), each followed by a negation for fixtures (for example `!tests/**/*.bam`) unless the user objects.
 8. Summarise what was written. Setup is repo-level and does not choose a workflow: suggest `/bio-grill` for the first piece of work, which classifies the task into a workflow and scopes it.
 

@@ -15,7 +15,7 @@ disable-model-invocation: true
 - **Scientific decisions are tickets of their own** when unresolved (`bio:needs-human`), and block the slices that depend on them.
 
 - **Define the final output schema in ticket 1**, or mark transitional columns, so later tickets do not rewrite earlier tests.
-- **No remote:** write tickets to `docs/issues/` and treat "closed" as merged to main.
+- **No remote:** write tickets as `docs/issues/NN-slug.md` with header lines `Part of:`, `Blocked by:` and `Labels:`, and treat "closed" as merged to main. Work pulled forward from a later ticket is recorded in the ticket, not only in the commit.
 
 ## Steps
 

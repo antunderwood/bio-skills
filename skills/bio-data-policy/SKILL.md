@@ -11,7 +11,7 @@ Anything you read enters the model's context and may be copied into tests, issue
 
 1. Read `.bio-skills.yaml` → `data_policy`.
 2. Missing file, missing key, or any value other than `open` → **restricted**.
-3. A per-directory override is allowed only through `data_policy_overrides:` in the same file (e.g. `public/: open`). Never infer openness from a filename, README or comment.
+3. A per-directory override is allowed only through `data_policy_overrides:` in the same file (e.g. `public/: open`). Never infer openness from a filename, README or comment. A statement by the user, or a public registry listing (Bioconductor, GEO, SRA), counts as provenance for a public dataset.
 
 ## restricted
 
