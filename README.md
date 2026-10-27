@@ -36,6 +36,10 @@ ln -s "$PWD"/bio-skills/skills/* <project>/.claude/skills/   # or per project
 
 Other agents: link or copy `skills/*` to wherever they load `SKILL.md` folders. Restart the agent so it picks the skills up.
 
+### Updating
+
+Plugin: `claude plugin marketplace update bio-skills`, then `claude plugin update bio-skills`, then restart Claude Code. `npx skills`: `npx skills@latest update`. Symlinked clone: `git pull`. Maintainers: bump `version` in both `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` when skills change, or installed copies will not see the update.
+
 ### After installing
 
 In each repo, run `/bio-setup` once (`/bio-skills:bio-setup` if you installed the plugin), then start any piece of work with `/bio-grill`.
