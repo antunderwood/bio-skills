@@ -20,7 +20,7 @@ Configure this repository so every other `bio-*` skill knows what kind of projec
    - `figures/` with plotting scripts only → figures
    - `git remote -v` → GitHub owner/repo
    - existing `GLOSSARY.md`, `docs/adr/`, `.bio-skills.yaml`
-2. **Interview** using the `bio-grilling` skill, in rounds, each question with your recommended answer:
+2. **Interview** using the `bio-grilling` skill, in rounds, each question with your recommended answer (for analysis-only or figures-only repos ask just the data policy and the reference, and default the rest):
    1. Project type (one of: `python-package`, `r-package`, `rust-tool`, `nextflow-pipeline`, `snakemake-pipeline`, `analysis`, `figures`). A repo may list more than one. For `analysis` and `figures`, also the language: `python`, `r`, or both.
    2. Data policy: `restricted` or `open`. Explain both (see `bio-data-policy`). **Recommend `restricted` unless the user confirms all data in scope is public or non-human.** If the request already says the data are public, or they are a small public dataset (for example a GEO series of under 20 samples), recommend `open` and record the ADR. For a Pipeline or Package repo that will later run real data, recommend `restricted` with `data_policy_overrides: tests/: open` instead. If unsure, choose `restricted`.
    3. Default organism and genome build, if any (e.g. `GRCh38`, `GRCm39`). Record the exact assembly name and source (GENCODE, Ensembl, RefSeq, UCSC) and release. For an organism-agnostic tool or a gene-ID-only analysis, write `reference: none`. For a Reproduction, record both the paper's reference and the input's (`role: paper` and `role: input`).

@@ -25,7 +25,7 @@ Spec-first does not fit work whose answer is unknown. This skill keeps explorati
 1. **Design check with a stop rule.** Cross-tabulate condition against every technical covariate (library type, lanes, depth, date, donor). Check the design matrix is full rank. If a covariate is aliased with condition, stop and report "not separable" instead of fitting; tools can drop columns silently.
 2. **Unit of replication and n.** Name the independent unit (donor, animal, culture) and n per group, and test at that unit, never per cell or read. For single-cell differential expression aggregate to pseudobulk per sample by default (a mixed model with a donor effect is a logged alternative; the literature disagrees). With 3 or fewer replicates per group, label results hypothesis-generating: modest effects are mostly missed.
 3. **Sample QC and identity** with exclusion rules written down first (library size, detected features, sex-gene concordance with metadata as a flag to investigate). Log each excluded sample and rerun with and without it.
-4. **Write the analysis plan** in LOG.md from `references/analysis-plan.md` before any model is fitted. In light mode keep the first six lines. Every later change is logged as post hoc.
+4. **Write the analysis plan** in LOG.md from `references/analysis-plan.md` before any model is fitted. In light mode keep the first seven lines and still do sample QC and diagnostics in one line each. Every later change is logged as post hoc.
 
 ## Loop (each step)
 
@@ -38,13 +38,13 @@ Spec-first does not fit work whose answer is unknown. This skill keeps explorati
 
 ## Robustness and reporting
 
-- Run the fixed robustness set from the plan and report the range, not one number: leave-one-sample-out, one alternative filter, with and without the technical covariate, and (when the result matters) one alternative method. Details in `references/robustness-checklist.md`.
-- Keep the expression filter independent of the test statistic, and set the adjusted-p cutoff equal to the FDR you report. Test against a stated minimum effect rather than filtering on observed fold change afterwards. Rank and plot shrunken fold changes, and say so.
+- Run the fixed robustness set from the plan and report the range, not one number: leave-one-unit-out (drop the independent unit: a donor or cell line in a paired design, a sample otherwise), one alternative filter, with and without the technical covariate, and (when the result matters) one alternative method. Details in `references/robustness-checklist.md`.
+- Keep the expression filter independent of the test statistic, and set the adjusted-p cutoff equal to the FDR you report. Test against a stated minimum effect rather than filtering on observed fold change afterwards. Rank and plot shrunken fold changes, and say so (and state that the p-value is from the unshrunken test); give any gene set chosen for display a minimum mean count, since low-count genes shrink unpredictably.
 - Do not report p-values for features chosen with the same data (genes that define a cluster, then tested between clusters).
 - Report effect sizes with intervals. Never write "no effect" from a non-significant result: write "inconclusive" unless the interval excludes effects of interest.
 - State the conclusion's stability across the robustness set, not your own confidence, and put a fragile result in the first line of the summary. A fragile headline count with the conclusion and controls intact is reported with its range, not escalated.
 - Where several contrasts or models answer one question, report the total number and adjust across them, or label the best one exploratory. List abandoned analyses and failed controls beside the surviving result.
-- Any claim about gene function, pathway or prior literature cites a source you queried this session (database, release or date, ID) or is marked "from model memory, unverified". Cite only references whose PMID or DOI you resolved.
+- Never assert a gene symbol for an ID from memory: take symbols from the annotation file or a query and record the source. Any claim about gene function, pathway or prior literature cites a source you queried this session (database, release or date, ID) or is marked "from model memory, unverified". Cite only references whose PMID or DOI you resolved.
 
 ## Reproduction
 

@@ -15,7 +15,7 @@ Run and report the range: leave-one-sample-out; one alternative expression filte
 ## Statistical practice (core unless marked)
 
 - Filtering: independent filtering helps only if the filter is independent of the test statistic under the null (Bourgon 2010, S, https://pmc.ncbi.nlm.nih.gov/articles/PMC2906865). Defaults differ between tools (DESeq2 vignette, the Love workflow, edgeR `filterByExpr`), so log the filter as a choice.
-- Effect sizes: shrunken fold changes are for ranking and display; p-values come from the unshrunken test (DESeq2 vignette, O, https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html). Test against a stated minimum effect (`lfcThreshold` or TREAT; usage details UNVERIFIED).
+- Effect sizes: shrunken fold changes are for ranking and display; p-values come from the unshrunken test (DESeq2 vignette, O, https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html). Test against a stated minimum effect (`lfcThreshold` or TREAT; in pydeseq2, `lfc_null` with `alt_hypothesis="greaterAbs"` ran in testing, but check the argument names in your version).
 - P-values: a p-value does not measure effect size or importance (ASA statement, S); non-significance is not evidence of no effect (Amrhein 2019, S).
 - Large cohorts: one study found DESeq2 and edgeR false discovery rates above nominal in permutation analyses with large n (Li 2022, S, preprint) and recommended Wilcoxon; this is contested.
 - Diagnostics: a p-value histogram, dispersion and MA plots, PCA and sample distances coloured by condition and by each technical covariate (Leek 2010; Breheny 2018, S).

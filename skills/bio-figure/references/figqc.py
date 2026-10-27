@@ -1,8 +1,11 @@
 """Post-render figure checks. Usage: report = check(fig, min_pt=6)"""
 import itertools
+import warnings
 import numpy as np
 from matplotlib.text import Text
-from colorspacious import cspace_convert
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore")
+    from colorspacious import cspace_convert
 
 def _texts(fig):
     skip = set()
@@ -21,7 +24,7 @@ def check(fig, min_pt=6.0, scatter_pts=True):
     r = fig.canvas.get_renderer()
     issues = []
     ts = _texts(fig)
-    boxes = [(t, t.get_window_extent(r)) for t in ts]
+    boxes = [(t, Text.get_window_extent(t, r)) for t in ts]   # text only: an Annotation's own extent includes its arrow
     fb = fig.bbox
     for t, b in boxes:                                   # font size, clipping
         if t.get_fontsize() < min_pt:
@@ -35,13 +38,22 @@ def check(fig, min_pt=6.0, scatter_pts=True):
         for ax in fig.axes:
             for col in ax.collections:
                 off = col.get_offsets()
-                if len(off) == 0 or len(off) > 5000:
-                    continue                             # dense layer: not checked
+                if len(off) == 0:
+                    continue
+                if len(off) > 5000:                      # dense layer: label-over-marker not checked, say so
+                    issues.append(f"note: scatter with {len(off)} points skipped for label-over-marker; check by eye")
+                    continue
                 xy = col.get_offset_transform().transform(off)
                 for t, b in boxes:
                     if t.axes is ax and t.get_text() and ((xy[:, 0] > b.x0) & (xy[:, 0] < b.x1)
                             & (xy[:, 1] > b.y0) & (xy[:, 1] < b.y1)).any():
                         issues.append(f"label covers a marker: {t.get_text()[:20]!r}")
+    for ax in fig.axes:                                  # text placed in an axes that overhangs it
+        ab = ax.get_window_extent(r)
+        for t in ax.texts:
+            b = Text.get_window_extent(t, r)
+            if t.get_visible() and t.get_text().strip() and (b.x1 > ab.x1 + 1 or b.x0 < ab.x0 - 1):
+                issues.append(f"note: text overhangs the axes horizontally (intended?): {t.get_text()[:20]!r}")
     for ax in fig.axes:                                  # legend over data
         lg = ax.get_legend()
         if lg:
