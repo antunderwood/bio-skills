@@ -36,6 +36,7 @@ tests/
 - Dev dependencies: `vite @vitejs/plugin-react typescript vitest @playwright/test`; runtime: `react react-dom`.
 - Scripts: `build` (`tsc && vite build`, output in `dist/`), `test` (Vitest), `e2e` (Playwright). Set `base: "./"` so the folder works under any path, including GitHub Pages project sites; see Deploy for `BASE_PATH`.
 - Playwright `webServer` runs `vite preview` on a fixed port with `--strictPort`. Install browsers with `npx playwright install chromium` (about 100 MB; needs network once). In CI use `--with-deps`.
+- Tracer bullet first: before deepening anything, get one fixture file through to one rendered value, end to end (file input, parse, score, displayed number) in under 60 seconds of test time. That is the egress test below at its thinnest; add formats, views and styling only after it is green.
 - Feedback loop: `npm test`, then `npm run build`, then `npm run e2e`. Verified end to end on a scratch scaffold: the build took about 1 s and the Playwright test about 2 s.
 
 ## Egress test (the single seam)
@@ -63,6 +64,10 @@ One Playwright test runs against the built app (`vite preview`), loads a fixture
 - Expected values for parsers and scores come from an independent oracle: hand calculation, or a Python or Rust reference tool run on the same fixture. Never recompute the value with the code under test. Write boundary cases by hand: first base, last base, strand flips, empty file, malformed line.
 - Shipped precomputed data files carry provenance (tool, version, reference build, date, checksum), shown in the app (`bio-repro`). See Shipped data provenance below.
 - Unit tests only where an oracle exists; no tests of React components alone.
+
+## Data contract
+
+Write one contract per table or view before building it: its columns, units, filters and n (what is counted, and per what). The fixture and its expected values trace to that contract, and a change to a column or filter changes the contract first. Keep contracts in the spec or a `docs/` file the fixture README links to, not only in code.
 
 ## Shipped data provenance
 
