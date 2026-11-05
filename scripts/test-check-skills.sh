@@ -129,6 +129,21 @@ expect_fail "bio-webapp loses its coordinates verification record in the Coordin
   "skills/bio-webapp/SKILL.md: section '## Coordinates' lacks 'Verified on a scratch app \(coordinates\)'" 1
 
 fresh
+drop_line skills/bio-webapp/SKILL.md '^ +- run: npm run verify:dist$'
+expect_fail "bio-webapp deploy workflow loses the built-copy provenance step" \
+  "skills/bio-webapp/SKILL.md: missing the built-copy provenance step between the build and the upload" 1
+
+fresh
+replace_in skills/bio-webapp/SKILL.md 'Built copy:' 'Dist:'
+expect_fail "bio-webapp provenance section no longer checks the built copy" \
+  "skills/bio-webapp/SKILL.md: section '## Shipped data provenance' lacks 'built copy'" 1
+
+fresh
+replace_in skills/bio-webapp/SKILL.md 'does not prove' 'proves'
+expect_fail "bio-webapp provenance section no longer says what the check does not prove" \
+  "skills/bio-webapp/SKILL.md: section '## Shipped data provenance' lacks 'does not prove'" 1
+
+fresh
 mkdir "$w/.claude"
 printf 'There are seven workflows. a %s b\n' "$em" > "$w/.claude/note.md"
 expect_pass "planted content under .claude is ignored"

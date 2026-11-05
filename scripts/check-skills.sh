@@ -227,6 +227,15 @@ in_section $W_ '## Deploy' 'one source'
 in_section $W_ '## Deploy' 'only as a meta tag'
 in_section $W_ '## Deploy' 'primary proof'
 in_section $W_ '## Deploy' 'Verified on a scratch app (deploy)'
+in_section $W_ '## Shipped data provenance' 'built copy'
+in_section $W_ '## Shipped data provenance' 'does not prove'
+# The workflow runs the built-copy check after the build and before the upload.
+body_of $W_ '## Deploy' && { printf '%s\n' "$BODY" | awk '
+  /run: npm run build$/ { b = NR }
+  /run: npm run verify:dist$/ { v = NR }
+  /upload-pages-artifact/ { u = NR }
+  END { exit !(b && v > b && u > v) }
+' || fail "$W_: missing the built-copy provenance step between the build and the upload"; }
 in_section $W_ '## Deploy' 'not linted'
 in_section $W_ '-' 'bio-review'
 

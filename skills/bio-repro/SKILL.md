@@ -28,7 +28,7 @@ Any data file shipped inside an app or package (a gene list, an annotation subse
 
 - The record carries tool, tool version, reference build, date and a SHA-256 checksum of the file. For a hand-written file, the tool is "hand-written" and the version is the file's own revision.
 - Show the same values where the user sees the data (in a web app, next to the results; `bio-webapp`), so a result can be traced to a file and build.
-- One test fails if the recorded checksum differs from the file on disk. A second test asserts the displayed values, with the expected checksum computed from the file in the test, not read back from the record. Editing the file without updating the record must turn both red.
+- One test fails if the recorded checksum differs from the file on disk. A second test asserts the displayed values, with the expected checksum computed from the file in the test, not read back from the record. Editing the file without updating the record must turn both red. If a build copies the file, check the built copy too before release (`bio-webapp`).
 - Never ship a file derived from restricted records (`bio-data-policy`).
 
 ## Runs and outputs
