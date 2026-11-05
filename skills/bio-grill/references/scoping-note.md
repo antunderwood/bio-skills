@@ -2,8 +2,8 @@
 
 - Date: YYYY-MM-DD
 - Requested by: @handle (optional)
-- Workflow: Package | Rust tool | Pipeline | Analysis | Figures | Maintenance | Reproduction (and order, if several)
-- Next command: /bio-spec | /bio-explore | /bio-figure | /bio-formalise
+- Workflow: Package | Rust tool | Pipeline | Analysis | Figures | Maintenance | Reproduction | Web app (and order, if several)
+- Next command: /bio-spec (Package, Rust tool, Pipeline, Maintenance, Web app) | /bio-explore | /bio-figure | /bio-formalise
 
 ## Request
 
