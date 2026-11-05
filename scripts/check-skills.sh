@@ -58,7 +58,7 @@ in_section() {
 
 # absent_in FILE TEXT: the whole file must not contain TEXT.
 absent_in() {
-  if grep -qF -e "$2" "$1"; then fail "$1: still contains '$2'"; fi
+  if grep -qF -e "$2" "$1" 2>/dev/null; then fail "$1: still contains '$2'"; fi
 }
 
 # line_in_section FILE SPEC ERE DESC: some line in the section matches ERE.
@@ -167,21 +167,26 @@ in_section $G '## Phase 3' 'record this as an ADR during the grill'
 line_in_section $G '## Phase 3' 'no `docs/adr` yet.*skills/bio-setup/references/adr-template[.]md' "the ADR template pointer for a repo with no docs/adr"
 in_section docs/design.md '## Web app workflow' 'ADR written during the grill'
 
-# 6. bio-webapp: required sections, then what each must say.
+# 6. bio-webapp: the body keeps the core. Deploy, Accessibility and theming and Shipped data
+# provenance live in references/, with one pointer line each in the body's References section.
+# Scratch-app run logs live in docs/smoke-test.md, not in the skill.
 W_=skills/bio-webapp/SKILL.md
+R_=skills/bio-webapp/references
+S_=docs/smoke-test.md
 has_heading $W_ '## Layout'
 has_heading $W_ '## Commands'
 has_heading $W_ '## Egress test'
 has_heading $W_ '## Privacy controls'
 has_heading $W_ '## Fixtures and oracles'
 has_heading $W_ '## Data contract'
-has_heading $W_ '## Shipped data provenance'
 has_heading $W_ '## Differential tests'
 has_heading $W_ '## Rust and WebAssembly'
 has_heading $W_ '## Coordinates'
 has_heading $W_ '## Genome views and theming'
-has_heading $W_ '## Accessibility and theming'
-has_heading $W_ '## Deploy'
+has_heading $W_ '## References'
+line_in_section $W_ '## References' 'references/deploy[.]md' "the pointer to references/deploy.md"
+line_in_section $W_ '## References' 'references/accessibility-theming[.]md' "the pointer to references/accessibility-theming.md"
+line_in_section $W_ '## References' 'references/provenance[.]md' "the pointer to references/provenance.md"
 line_in_section $W_ '## Layout' '^[.]nvmrc ' "the .nvmrc entry in the layout"
 in_section $W_ '## Commands' 'lock file'
 in_section $W_ '## Commands' 'Commit a `.nvmrc`'
@@ -197,47 +202,78 @@ in_section $W_ '## Egress test' 'with the CSP present and absent'
 in_section $W_ '## Privacy controls' 'Content-Security-Policy'
 in_section $W_ '## Privacy controls' 'privacy statement'
 in_section $W_ '## Privacy controls' "script-src 'self' 'wasm-unsafe-eval'"
+in_section $W_ '## Privacy controls' 'csp-header.txt'
 in_section $W_ '## Data contract' 'columns, units, filters'
-in_section $W_ '## Differential tests' 'Verified on a scratch app (differential)'
 in_section $W_ '## Rust and WebAssembly' 'median of at least 5 runs'
 in_section $W_ '## Rust and WebAssembly' 'main thread over 200 ms'
 in_section $W_ '## Rust and WebAssembly' 'bio-rust-tool'
-in_section $W_ '## Coordinates' 'Verified on a scratch app (coordinates)'
+in_section $W_ '## Fixtures and oracles' 'bio-tdd'
+in_section $W_ '## Coordinates' 'bio-conventions'
 in_section $W_ '## Genome views and theming' 'single position-to-pixel'
-in_section $W_ '## Accessibility and theming' 'theme.css'
-in_section $W_ '## Accessibility and theming' 'theme.bsb.css'
-absent_in $W_ 'theme.ts'
-in_section $W_ '## Accessibility and theming' 'WCAG'
-in_section $W_ '## Accessibility and theming' '4.5:1'
-in_section $W_ '## Accessibility and theming' '3:1'
-in_section $W_ '## Accessibility and theming' 'computed, not eyeballed'
-in_section $W_ '## Accessibility and theming' 'non-colour'
-in_section $W_ '## Accessibility and theming' 'Swap test'
-in_section $W_ '## Accessibility and theming' 'keyboard'
-in_section $W_ '## Accessibility and theming' 'naming line and column'
-in_section $W_ '## Accessibility and theming' 'Before you upload'
-in_section $W_ '## Accessibility and theming' 'Verified on a scratch app (accessibility)'
-in_section $W_ '## Deploy' 'upload-pages-artifact'
-in_section $W_ '## Deploy' 'deploy-pages'
-in_section $W_ '## Deploy' 'npm ci'
-in_section $W_ '## Deploy' 'before publishing'
-in_section $W_ '## Deploy' 'csp-header.txt'
-in_section $W_ '## Deploy' 'BASE_PATH'
-in_section $W_ '## Deploy' 'one source'
-in_section $W_ '## Deploy' 'only as a meta tag'
-in_section $W_ '## Deploy' 'primary proof'
-in_section $W_ '## Deploy' 'Verified on a scratch app (deploy)'
-in_section $W_ '## Shipped data provenance' 'built copy'
-in_section $W_ '## Shipped data provenance' 'does not prove'
+# Stated once: the CSP policy lives in the body, the Pages meta-tag weakness in deploy.md.
+absent_in $W_ 'cannot cover framing'
+absent_in $R_/deploy.md "default-src"
+absent_in $R_/accessibility-theming.md "default-src"
+absent_in $R_/provenance.md "default-src"
+# Dropped: the speculative package manager option and the headers-file variant. No run logs in the skill.
+for f in $W_ $R_/deploy.md $R_/accessibility-theming.md $R_/provenance.md; do
+  absent_in $f 'pnpm'
+  absent_in $f '_headers'
+  absent_in $f 'scratch'
+  absent_in $f 'theme.ts'
+done
+
+# The moved topics, guarded where they now live.
+has_heading $R_/deploy.md '# Deploy'
+in_section $R_/deploy.md '-' 'upload-pages-artifact'
+in_section $R_/deploy.md '-' 'deploy-pages'
+in_section $R_/deploy.md '-' 'npm ci'
+in_section $R_/deploy.md '-' 'before publishing'
+in_section $R_/deploy.md '-' 'csp-header.txt'
+in_section $R_/deploy.md '-' 'BASE_PATH'
+in_section $R_/deploy.md '-' 'one source'
+in_section $R_/deploy.md '-' 'only as a meta tag'
+in_section $R_/deploy.md '-' 'primary proof'
+in_section $R_/deploy.md '-' 'Privacy controls'
 # The workflow runs the built-copy check after the build and before the upload.
-body_of $W_ '## Deploy' && { printf '%s\n' "$BODY" | awk '
+body_of $R_/deploy.md '-' && { printf '%s\n' "$BODY" | awk '
   /run: npm run build$/ { b = NR }
   /run: npm run verify:dist$/ { v = NR }
   /upload-pages-artifact/ { u = NR }
   END { exit !(b && v > b && u > v) }
-' || fail "$W_: missing the built-copy provenance step between the build and the upload"; }
-in_section $W_ '## Deploy' 'not linted'
-in_section $W_ '-' 'bio-review'
+' || fail "$R_/deploy.md: missing the built-copy provenance step between the build and the upload"; }
+
+has_heading $R_/accessibility-theming.md '# Accessibility and theming'
+in_section $R_/accessibility-theming.md '-' 'theme.css'
+in_section $R_/accessibility-theming.md '-' 'theme.bsb.css'
+in_section $R_/accessibility-theming.md '-' 'WCAG'
+in_section $R_/accessibility-theming.md '-' '4.5:1'
+in_section $R_/accessibility-theming.md '-' '3:1'
+in_section $R_/accessibility-theming.md '-' 'computed, not eyeballed'
+in_section $R_/accessibility-theming.md '-' 'non-colour'
+in_section $R_/accessibility-theming.md '-' 'Swap test'
+in_section $R_/accessibility-theming.md '-' 'keyboard'
+in_section $R_/accessibility-theming.md '-' 'naming line and column'
+in_section $R_/accessibility-theming.md '-' 'Before you upload'
+
+has_heading $R_/provenance.md '# Shipped data provenance'
+in_section $R_/provenance.md '-' 'sha256'
+in_section $R_/provenance.md '-' 'built copy'
+in_section $R_/provenance.md '-' 'does not prove'
+in_section $R_/provenance.md '-' 'bio-review'
+
+# Run logs, in the dated verification section of the smoke-test document.
+V_='## Scratch-app verification notes for bio-webapp'
+has_heading $S_ "$V_"
+in_section $S_ "$V_" 'Verified on a scratch app (provenance)'
+in_section $S_ "$V_" 'Verified on a scratch app (differential)'
+in_section $S_ "$V_" 'Verified on a scratch app (coordinates)'
+in_section $S_ "$V_" 'Verified on a scratch app (accessibility)'
+in_section $S_ "$V_" 'Verified on a scratch app (deploy)'
+in_section $S_ "$V_" 'Verified on the scratch app (WASM)'
+in_section $S_ "$V_" 'Measured on the scratch app'
+in_section $S_ "$V_" 'not linted'
+in_section $S_ "$V_" 'Not run: a screen reader'
 
 # 7. Other skills and docs that cover the Web app workflow.
 has_heading skills/bio-conventions/SKILL.md '## Browser boundary'
