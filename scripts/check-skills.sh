@@ -20,4 +20,9 @@ grep -q '^## Layout' skills/bio-webapp/SKILL.md && grep -q 'lock file' skills/bi
 for s in 'Content-Security-Policy' 'provenance' 'oracle' 'privacy statement'; do
   grep -qi "$s" skills/bio-webapp/SKILL.md || { echo "bio-webapp does not mention: $s"; fail=1; }
 done
+grep -q 'setOffline' skills/bio-webapp/SKILL.md || { echo "bio-webapp egress test does not exercise the offline check"; fail=1; }
+grep -q 'privacy statement.*toBeVisible' skills/bio-webapp/SKILL.md || { echo "bio-webapp egress test does not assert the visible privacy statement"; fail=1; }
+grep -q "script-src 'self' 'wasm-unsafe-eval'" skills/bio-webapp/SKILL.md || { echo "bio-webapp has no CSP variant for Rust/WASM"; fail=1; }
+grep -q 'with the CSP present and absent' skills/bio-webapp/SKILL.md || { echo "bio-webapp mutation check does not cover CSP present and absent"; fail=1; }
+grep -qi 'request-only' skills/bio-webapp/SKILL.md || { echo "bio-webapp does not record the request-only listener gap"; fail=1; }
 exit $fail

@@ -40,12 +40,15 @@ tests/
 One Playwright test runs against the built app (`vite preview`), loads a fixture through the file input, asserts the rendered expected value, and fails on any egress. It must finish in under 60 s.
 
 - Record every `request` and `requestfailed` event whose URL is not the app's own origin (data URLs excepted).
-- Also fail on console messages that mention Content Security Policy. With a strict CSP in place, a blocked third-party request may not appear as a `request` event at all, so a test listening only for `request` can pass while the app is trying to send data out. This was observed when a deliberate third-party fetch was added.
-- Prove the test can fail: add a deliberate third-party request, see the test go red, then remove it. Record that you did.
+- Also fail on console messages that mention Content Security Policy. With a strict CSP in place a blocked third-party fetch produced only console messages and no `request` event, and a request-only listener passed while the app was trying to send data out (observed on a scratch scaffold, Chromium via Playwright). With the CSP absent the same fetch does appear as a request.
+- Privacy statement: the test also asserts the privacy statement is visible (`toBeVisible` on its text) before any file is loaded, so removing or hiding it fails the build.
+- Offline check, in the same test: after the page loads, call `context.setOffline(true)`, then load the fixture and assert the same expected value. This proves processing needs no network once loaded. A cold reload while offline is not promised without a service worker; do not add one unless the spec asks for it.
+- Prove the test can fail, with the CSP present and absent: add a deliberate third-party fetch of user-derived data, see the test red in both cases (console message when blocked, request event when not), then remove it. Also confirm it is green on the clean scaffold in both cases. Record that you did, and which cases.
 
 ## Privacy controls
 
-- Content-Security-Policy: `default-src 'self'; connect-src 'self'; img-src 'self' data:`, with no third-party origins. Add `'wasm-unsafe-eval'` to `script-src` only if the app uses Rust compiled to WebAssembly. Ship it as a meta tag in `index.html` and as a header snippet for hosts that support headers.
+- Content-Security-Policy, default: `default-src 'self'; connect-src 'self'; img-src 'self' data:`, with no third-party origins. Only if the app uses Rust compiled to WebAssembly, use `default-src 'self'; connect-src 'self'; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'`; never add it otherwise. Generate the policy once and emit it both as a meta tag in `index.html` and as a header snippet (for example the `Content-Security-Policy` value in a host headers file, or `preview.headers` in `vite.config.ts` to test it locally).
+- Verified on a scratch scaffold: the same policy delivered as a header (meta tag removed) lets the app work and blocks a deliberate third-party fetch, and the egress test goes red on it via the console message.
 - GitHub Pages cannot set headers, so a meta tag is all it allows (weaker: it cannot cover framing and starts only after the document parses). Hosts with a headers file give a stronger result. On Pages the egress test is the primary proof. Do not prescribe a host.
 - Forbidden at runtime: analytics, CDN scripts, runtime web fonts (bundle fonts into the build if needed), and any `fetch` of user data.
 - Show a visible privacy statement in the app that matches the actual data flow, and state the accepted formats, size limit (about 50 MB, parsed in memory) and genome build before upload.
