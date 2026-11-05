@@ -24,10 +24,14 @@ _Avoid_: Path, entry path, track
 A repo-level setting recorded by `/bio-setup` naming what the repo builds; one repo may list several and hosts tasks of any workflow.
 _Avoid_: Repo kind
 
-There are seven workflows: Package, Rust tool (new, or a port from another language), Pipeline (Nextflow or Snakemake), Analysis, Figures, Maintenance (changing existing code in any stack) and Reproduction (re-deriving a published result).
+There are eight workflows: Package, Rust tool (new, or a port from another language), Pipeline (Nextflow or Snakemake), Analysis, Figures, Maintenance (changing existing code in any stack), Reproduction (re-deriving a published result) and Web app (a static, client-side page for biological data, with no backend).
+
+**Web app**:
+A static, client-side page that shows or computes on biological data in the browser, either a results explorer (shipped, precomputed public data) or a public calculator (a small user file processed locally); it has no backend, and user data never leaves the browser, which a network-egress test proves.
+_Avoid_: Dashboard, web service
 
 **Spine**:
-The shared sequence grill, spec, tickets, implement (with TDD and review) that the Package, Rust tool, Pipeline and Maintenance workflows follow in full; analysis, reproduction and figures replace its front or run shorter paths.
+The shared sequence grill, spec, tickets, implement (with TDD and review) that the Package, Rust tool, Pipeline, Maintenance and Web app workflows follow in full; analysis, reproduction and figures replace its front or run shorter paths.
 _Avoid_: Pipeline (reserved for the Pipeline workflow)
 
 ### Testing

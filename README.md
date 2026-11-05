@@ -50,11 +50,11 @@ Do not install these alongside Pocock's skills of the same purpose without decid
 
 Bio Skills is a process layer for **authoring and verifying** bioinformatics code and analyses: how work is scoped, tested against an independent oracle, recorded and reproduced. It does not teach an agent how to run DESeq2 or Seurat, and it is not a library of domain methods.
 
-Out of scope: machine-learning model development, web services and dashboards, clinical or regulated pipeline validation, HPC and cloud operation, teaching material. There is no outcome evidence yet that the skills improve results; treat this as v0.1 and tell us what breaks.
+Out of scope: machine-learning model development, web services with a backend, dashboards that need a server, clinical or regulated pipeline validation, HPC and cloud operation, teaching material. There is no outcome evidence yet that the skills improve results; treat this as v0.1 and tell us what breaks.
 
 ## How the skills fit together
 
-Every piece of work starts with `/bio-grill`, which picks one of seven workflows and asks whether to run **light** (small, public, self-contained, low stakes: a one-paragraph note plus the data policy) or **full**. Each workflow is a fixed order of user-invoked skills; the model-invoked skills (TDD, fixtures, data policy and so on) run inside them automatically.
+Every piece of work starts with `/bio-grill`, which picks one of eight workflows (28 skills in all) and asks whether to run **light** (small, public, self-contained, low stakes: a one-paragraph note plus the data policy) or **full**. Each workflow is a fixed order of user-invoked skills; the model-invoked skills (TDD, fixtures, data policy and so on) run inside them automatically.
 
 ```
 /bio-setup (once per repo)
@@ -72,10 +72,13 @@ Every piece of work starts with `/bio-grill`, which picks one of seven workflows
    |       /bio-spec and /bio-tickets only if the formalising work is large)
    |
    +-- MAKE A PAPER FIGURE
-          /bio-figure     (also reachable from /bio-explore for key plots)
+   |      /bio-figure     (also reachable from /bio-explore for key plots)
+   |
+   +-- BUILD A STATIC, CLIENT-SIDE WEB APP
+          /bio-spec -> /bio-tickets -> /bio-implement (per ticket)
 ```
 
-### The seven kinds of work, with examples
+### The eight kinds of work, with examples
 
 `/bio-grill` sorts each task into one of these. The name is what you will see in the scoping note.
 
@@ -88,6 +91,7 @@ Every piece of work starts with `/bio-grill`, which picks one of seven workflows
 | **Figures** | You are turning a claim into a publication figure | A figure showing DSB counts per condition, with source data | `/bio-grill`, `/bio-figure` |
 | **Maintenance** | You are changing code that already exists | Fix a strandedness bug in an existing counter without changing any other output | `/bio-grill`, `/bio-spec`, `/bio-tickets` (first ticket freezes current output), `/bio-implement` |
 | **Reproduction** | You are re-deriving a published result from its public data | Reproduce a table from a published off-target study and log where your numbers differ | `/bio-grill`, `/bio-explore` |
+| **Web app** | You are building a static, client-side page that shows or computes on biological data in the browser, with no backend | A results explorer for a public off-target table, or a calculator that scores a small BED file the user drops in, with the file never leaving the browser | `/bio-grill`, `/bio-spec`, `/bio-tickets`, `/bio-implement` |
 
 Some work is two kinds in order: for example an analysis whose key result then needs a figure (**Analysis**, then **Figures**), or an exploratory result that must become a reusable tool (**Analysis**, then **Package**).
 
@@ -109,7 +113,7 @@ User-invoked (you type the command):
 | --- | --- |
 | `/bio-setup` | One-time repo config, data policy, labels, GLOSSARY.md, ADRs |
 | `/bio-router` | Which skill next? |
-| `/bio-grill` | Start here for any work: classifies the task into one of seven workflows (package, Rust tool, pipeline, analysis, figures, maintenance, reproduction), sweeps for unknown unknowns (prior art, data surprises, cost of being wrong), then grills through the workflow checklist |
+| `/bio-grill` | Start here for any work: classifies the task into one of eight workflows (package, Rust tool, pipeline, analysis, figures, maintenance, reproduction, web app), sweeps for unknown unknowns (prior art, data surprises, cost of being wrong), then grills through the workflow checklist |
 | `/bio-spec` | Conversation to GitHub spec issue with scientific contract |
 | `/bio-tickets` | Spec to tracer-bullet tickets with blocking edges |
 | `/bio-implement` | Ticket to tested code to three-axis review to PR |
@@ -133,6 +137,7 @@ Stack skills (model-invoked, chosen by project type and language):
 | Snakemake pipeline (workflow catalog style) | `bio-snakemake` |
 | Figures in Python (matplotlib) | `bio-figure-craft` |
 | Figures in R (ggplot2, ComplexHeatmap) | `bio-figure-craft-r` |
+| Static, client-side web app (Vite, React, TypeScript, Vitest, Playwright, GitHub Pages) | `bio-webapp` |
 
 Composition rule: user-invoked skills may use any model-invoked skill, never another user-invoked skill directly (they suggest it as the next step instead).
 

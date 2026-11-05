@@ -1,10 +1,10 @@
 # Bio Skills: Agent Skills for Bioinformatics Development
 
-Last updated 24 Oct 2026
+Last updated 5 Nov 2026
 
 ## Purpose and scope
 
-Bio Skills is a set of 27 small, composable agent skills for building bioinformatics software and analyses, adapted from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills). It keeps his core moves (grill before building, a shared glossary, tight feedback loops, vertical slices, deep modules, review against the spec) and changes them where bioinformatics differs.
+Bio Skills is a set of 28 small, composable agent skills for building bioinformatics software and analyses, adapted from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills). It keeps his core moves (grill before building, a shared glossary, tight feedback loops, vertical slices, deep modules, review against the spec) and changes them where bioinformatics differs.
 
 Three differences drive every adaptation:
 
@@ -12,7 +12,7 @@ Three differences drive every adaptation:
 - **The oracle problem.** If the agent writes both the code and the expected test values from one misunderstanding, the tests confirm the misunderstanding. Every test needs a source of truth independent of the implementer.
 - **Data policy.** Agents read data into a model's context. Controlled-access human data must never get there, so every data-touching skill checks a per-repo `data_policy`, restricted by default.
 
-The set covers seven kinds of work, called workflows: Python or R packages, Rust tools (new or ported), Nextflow or Snakemake pipelines, bespoke analyses, publication figures, maintenance of existing code, and reproduction of published results. It assumes GitHub Issues for planning, uv + pytest + ruff for Python, renv + testthat + Bioconductor for R, matplotlib or ggplot2 for figures, nf-core style (not strict compliance) for Nextflow, and workflow catalog style for Snakemake, and a wider group of users, so defaults are strict and every skill explains itself.
+The set covers eight kinds of work, called workflows: Python or R packages, Rust tools (new or ported), Nextflow or Snakemake pipelines, bespoke analyses, publication figures, maintenance of existing code, reproduction of published results, and static client-side web apps for biological data. It assumes GitHub Issues for planning, uv + pytest + ruff for Python, renv + testthat + Bioconductor for R, matplotlib or ggplot2 for figures, nf-core style (not strict compliance) for Nextflow, and workflow catalog style for Snakemake, and a wider group of users, so defaults are strict and every skill explains itself.
 
 Like the original, there is no evidence base yet beyond experience. Section 10 proposes how to measure whether it helps.
 
@@ -41,7 +41,7 @@ Five rules hold across every skill:
 
 ## Skill catalogue
 
-The set has 10 user-invoked skills and 17 model-invoked skills, of which 7 are stack skills chosen by project type and language. As in Pocock's design, a user-invoked skill may call any model-invoked skill but never another user-invoked skill; it suggests the next one instead, so the human stays in control of each step.
+The set has 10 user-invoked skills and 18 model-invoked skills, of which 8 are stack skills chosen by project type and language. As in Pocock's design, a user-invoked skill may call any model-invoked skill but never another user-invoked skill; it suggests the next one instead, so the human stays in control of each step.
 
 **User-invoked (you type the command)**
 
@@ -79,6 +79,7 @@ The set has 10 user-invoked skills and 17 model-invoked skills, of which 7 are s
 | `bio-snakemake` | Stack: workflow catalog layout, schemas, pinned wrappers and envs, `.test` config | new |
 | `bio-figure-craft` | Stack: matplotlib at mm sizes, colour-blind palettes, statistics display | new |
 | `bio-figure-craft-r` | Stack: ggplot2, patchwork, ComplexHeatmap with the same rules | new |
+| `bio-webapp` | Stack: static client-side web apps (Vite, React, TypeScript, Vitest, Playwright), a network-egress test, shipped data provenance, GitHub Pages deploy | new |
 
 Deliberately left out: Pocock's `triage`, `wayfinder`, `prototype` and `resolving-merge-conflicts`. They are domain-neutral and can be installed from his repo unchanged if wanted.
 
@@ -119,9 +120,9 @@ The cost of restricted is slower debugging: the agent cannot look at the read th
 
 ## How the workflows combine the skills
 
-Seven workflows share one quality gate. The Package, Rust tool, Pipeline and Maintenance workflows follow the spine (grill, spec, tickets, implement with TDD and review); analysis and reproduction replace its front with explore and formalise; figures run a short path of their own. The matrix shows which skills each workflow leans on.
+Eight workflows share one quality gate. The Package, Rust tool, Pipeline, Maintenance and Web app workflows follow the spine (grill, spec, tickets, implement with TDD and review); analysis and reproduction replace its front with explore and formalise; figures run a short path of their own. The matrix shows which skills each workflow leans on.
 
-![Skill flow: seven workflows, one quality gate](skill-flow.png)
+![Skill flow: eight workflows, one quality gate](skill-flow.png)
 
 A short `/bio-grill` pass always runs first (classify, sweep, scoping note); `/bio-explore` and `/bio-figure` then ask only about what the note leaves open. Packages, tools, pipelines and maintenance run the full spine; analyses and reproductions enter through explore and join the spine only when formalised; figures run their own short path.
 
@@ -134,23 +135,23 @@ A short `/bio-grill` pass always runs first (classify, sweep, scoping note); `/b
 3. **Workflow checklist.** The per-workflow questions, skipping what Phase 2 or existing ADRs settled. The oracle question is never skipped and must match the cost of being wrong.
 4. **Write down and hand off.** A scoping note in `docs/scoping/`, ADR drafts, GLOSSARY.md updates, and the recommended next command (`/bio-spec`, `/bio-explore`, `/bio-figure` or `/bio-formalise`).
 
-| Skill | Package (Python or R) | Rust tool | Pipeline (Nextflow or Snakemake) | Analysis | Figures | Maintenance | Reproduction |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `/bio-grill` | Core | Core | Core | Short, first | Short, first | Core | Short, first |
-| `/bio-spec`, `/bio-tickets` | Core | Core | Core | Formalisation only | Optional, one per figure | Core | Formalisation only |
-| `/bio-implement` | Core | Core | Core | Via formalise | Optional | Core | Via formalise |
-| `/bio-explore`, `/bio-formalise` |  |  |  | Core |  |  | Core |
-| `/bio-figure` |  |  |  | Often | Core |  | Often |
-| `bio-inspect-data` | Core | Core | Core | Core | Often | Core | Core |
-| `bio-conventions` | Core | Core | Core | Core | Rare | Core | Core |
-| `bio-tdd` | Core | Core | Core (module or script level) | In formalise | Number asserts only | Core | In formalise |
-| `bio-fixtures` | Core | Core | Core (test profile or `.test`) | In formalise | Rare | Core | Rare |
-| `bio-diagnose` | Often | Often | Often | Often | Rare | Core | Often |
-| `bio-review` (3 axes) | Core | Core | Core | In formalise | Often | Core | In formalise |
-| `bio-repro` | At release | At release | Core | Core | Core | Core | Core |
-| `bio-module-design` | Core | Core | Modules, rules, scripts | In formalise | Split compute and plot | Core, survey first | In formalise |
-| Stack skill | `bio-python-package` or `bio-r-package` | `bio-rust-tool` | `bio-nextflow` or `bio-snakemake`, plus the package skill for scripts | `bio-python-package` or `bio-r-package` at formalisation | `bio-figure-craft` or `bio-figure-craft-r` | The stack skill of the existing code | As analysis |
-| Main oracle | Hand fixture plus reference tool | Characterisation plus hand fixture | Module fixtures plus invariants | Positive controls plus formalised tests | Numbers asserted against source | Characterisation plus hand fixture for new behaviour | The paper's numbers within a stated tolerance, plus positive controls |
+| Skill | Package (Python or R) | Rust tool | Pipeline (Nextflow or Snakemake) | Analysis | Figures | Maintenance | Reproduction | Web app |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/bio-grill` | Core | Core | Core | Short, first | Short, first | Core | Short, first | Core |
+| `/bio-spec`, `/bio-tickets` | Core | Core | Core | Formalisation only | Optional, one per figure | Core | Formalisation only | Core |
+| `/bio-implement` | Core | Core | Core | Via formalise | Optional | Core | Via formalise | Core |
+| `/bio-explore`, `/bio-formalise` |  |  |  | Core |  |  | Core |  |
+| `/bio-figure` |  |  |  | Often | Core |  | Often |  |
+| `bio-inspect-data` | Core | Core | Core | Core | Often | Core | Core | Core |
+| `bio-conventions` | Core | Core | Core | Core | Rare | Core | Core | Core (browser boundaries) |
+| `bio-tdd` | Core | Core | Core (module or script level) | In formalise | Number asserts only | Core | In formalise | Core (browser seam) |
+| `bio-fixtures` | Core | Core | Core (test profile or `.test`) | In formalise | Rare | Core | Rare | Core |
+| `bio-diagnose` | Often | Often | Often | Often | Rare | Core | Often | Often |
+| `bio-review` (3 axes) | Core | Core | Core | In formalise | Often | Core | In formalise | Core (web app items) |
+| `bio-repro` | At release | At release | Core | Core | Core | Core | Core | Core (lock file, data provenance) |
+| `bio-module-design` | Core | Core | Modules, rules, scripts | In formalise | Split compute and plot | Core, survey first | In formalise | Core (parse and score apart from the view) |
+| Stack skill | `bio-python-package` or `bio-r-package` | `bio-rust-tool` | `bio-nextflow` or `bio-snakemake`, plus the package skill for scripts | `bio-python-package` or `bio-r-package` at formalisation | `bio-figure-craft` or `bio-figure-craft-r` | The stack skill of the existing code | As analysis | `bio-webapp` (plus `bio-rust-tool` only if WebAssembly is justified) |
+| Main oracle | Hand fixture plus reference tool | Characterisation plus hand fixture | Module fixtures plus invariants | Positive controls plus formalised tests | Numbers asserted against source | Characterisation plus hand fixture for new behaviour | The paper's numbers within a stated tolerance, plus positive controls | Hand-verified positions on screen, a reference-tool differential test, and the network-egress test |
 
 ## Package workflow: a new Python or R package
 
@@ -277,6 +278,19 @@ Re-deriving a published result from its paper and public data, to check it or to
 
 **Where it usually goes wrong:** tuning parameters until the numbers match, which turns reproduction into curve fitting; unstated filters or annotation versions; a figure that looks the same while the underlying counts differ.
 
+## Web app workflow: a static, client-side web app
+
+A page that shows or computes on biological data in the browser, with no backend. Two kinds: a results explorer (shipped, precomputed public data) or a public calculator (a small file or typed input that is processed locally). The spine applies, with `bio-webapp` as the stack skill. Example: a calculator that scores a small BED file against shipped regions.
+
+1. `/bio-grill` classifies the task as the Web app workflow. The first decision is the privacy one: no backend, and user data never leaves the browser (an ADR if a backend is ever proposed). It also fixes the genome build, the coordinate display convention, the size limit and the accessibility target.
+2. `/bio-spec` and `/bio-tickets` write the scientific contract and a tracer-bullet first ticket: scaffold, one fixture file, one rendered number.
+3. `/bio-implement` loads `bio-webapp`. The single seam is a Playwright test against the built app that loads a hand-verified fixture, asserts the rendered positions and totals, fails on any request outside the app's own origin (and on Content Security Policy console messages), and repeats the check offline.
+4. Shipped data carries a provenance record with a checksum; parsers and scorers get a differential test against a reference tool; colour tokens get a computed contrast check; the Pages workflow runs `npm ci`, the unit tests and the egress test before publishing.
+
+**Oracle mix:** hand-verified fixture (level 1) for positions on screen, a reference tool such as bedtools (level 4) for scorers, and the egress test as the privacy proof.
+
+**Where it usually goes wrong:** a request-only listener that misses requests blocked by the Content Security Policy; coordinates converted in two places so the view and the numbers disagree; a Pages project site served from a path the build did not expect.
+
 ## Adoption, measurement and open questions
 
 Treat the skill set as a hypothesis to test, not a standard to impose. Neither Pocock's set nor this one has evidence beyond experience reports.
@@ -331,7 +345,7 @@ None at present. New questions from the pilot go here, then move to Decided.
 | Bioconductor release | Latest release at setup, recorded in an ADR; upgrades are deliberate tickets |
 | Pipeline executors | Local only by default; Slurm or cloud added per repo through an ADR and a profile |
 | Publication | Private repo `antunderwood/bio-skills`, MIT licence, copyright Anthony Underwood, credits Pocock |
-| Workflow taxonomy | Seven workflows; Maintenance (6) and Reproduction (7) appended so 1 to 5 keep their numbers |
+| Workflow taxonomy | Eight workflows; Maintenance (6), Reproduction (7) and Web app (8) appended so 1 to 5 keep their numbers |
 | Light path | Offered by `/bio-grill` for Analysis, Figures, Reproduction and small Maintenance fixes; keeps the data policy, one oracle line and a one-paragraph note; escalates to full on surprises |
 | Going public | After a smoke test: one open dataset per kind of work run end to end (see docs/review.md), plus seeded-bug checks. Announce as v0.1 seeking feedback; state that there is no outcome evidence yet. The 4 to 6 week pilot becomes a post-announcement activity |
 

@@ -16,7 +16,7 @@ Bio Skills is a process layer for authoring and verifying code and analyses. It 
 | Container building, data submission (SRA, GEO), benchmarking against truth sets | Missing |
 | Clinical or regulated pipelines | Declared out of scope |
 
-The seven kinds mix artefacts (package, pipeline, figure) with activities (analysis, maintenance, reproduction). `/bio-formalise` carries the Analysis to Package handoff.
+The kinds reviewed here (all but Web app, added later) mix artefacts (package, pipeline, figure) with activities (analysis, maintenance, reproduction). `/bio-formalise` carries the Analysis to Package handoff.
 
 ## Gaps against published guidance
 

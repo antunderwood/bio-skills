@@ -13,6 +13,7 @@ Parsing and scoring are typed modules with no React or DOM imports; the UI only 
 
 ```
 package.json / package-lock.json (or pnpm-lock.yaml)   # one package manager, chosen in the grill
+.nvmrc                      # Node version; the Pages workflow reads it
 index.html                  # no third-party origins; the CSP meta tag is injected at build
 csp.ts                      # the one source of the CSP string (see Deploy)
 public/theme.css            # the one tokens file: colour, type, spacing
@@ -31,7 +32,7 @@ tests/
 
 ## Commands
 
-- Scaffold by hand or with `npm create vite` (react-ts template), then delete the demo. Commit the lock file; CI uses `npm ci`, never `npm install`. Use `engines` or `.nvmrc` to pin Node.
+- Scaffold by hand or with `npm create vite` (react-ts template), then delete the demo. Commit the lock file; CI uses `npm ci`, never `npm install`. Commit a `.nvmrc` holding the Node version (for example `22`): the Pages workflow reads it with `node-version-file`, so it is the one place Node is pinned and local runs, CI and the deploy agree.
 - Dev dependencies: `vite @vitejs/plugin-react typescript vitest @playwright/test`; runtime: `react react-dom`.
 - Scripts: `build` (`tsc && vite build`, output in `dist/`), `test` (Vitest), `e2e` (Playwright). Set `base: "./"` so the folder works under any path, including GitHub Pages project sites; see Deploy for `BASE_PATH`.
 - Playwright `webServer` runs `vite preview` on a fixed port with `--strictPort`. Install browsers with `npx playwright install chromium` (about 100 MB; needs network once). In CI use `--with-deps`.

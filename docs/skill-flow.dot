@@ -11,7 +11,7 @@ digraph G {
   figure [label="/bio-figure"]; pdf [label="PDF + source data", fontname="Helvetica"];
 
   setup -> grill;
-  grill -> spec [label="Build new or change existing code:\npackage, Rust tool,\npipeline, maintenance"];
+  grill -> spec [label="Build new or change existing code:\npackage, Rust tool, pipeline,\nmaintenance, web app"];
   spec -> tickets -> impl;
   grill -> explore [label="Answer a question or\nreproduce a paper:\nanalysis, reproduction"];
   explore -> formalise;
@@ -21,6 +21,6 @@ digraph G {
   figure -> pdf;
 
   {rank=same; spec; explore; figure}
-  note [shape=box, style="rounded,filled", fillcolor="#ececea", fontname="Helvetica", fontsize=13, label="Applied throughout: bio-data-policy, bio-inspect-data, bio-conventions, bio-fixtures,\nbio-diagnose, bio-repro, bio-module-design, and the stack skill for the project type"];
+  note [shape=box, style="rounded,filled", fillcolor="#ececea", fontname="Helvetica", fontsize=13, label="Applied throughout: bio-data-policy, bio-inspect-data, bio-conventions, bio-fixtures,\nbio-diagnose, bio-repro, bio-module-design, and the stack skill for the project type\n(for a web app: bio-webapp, whose egress test proves user data never leaves the browser)"];
   pdf -> note [style=invis];
 }
