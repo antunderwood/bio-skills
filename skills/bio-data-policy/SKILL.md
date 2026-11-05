@@ -40,6 +40,15 @@ How to work:
 - Record provenance for every fixture: accession, URL, licence, command used to subsample.
 - Still never commit files over 1 MB without the user's approval.
 
+## Runtime (client-side web apps)
+
+The policy above governs the agent. A shipped web app has its own runtime rule, and the two do not trade off.
+
+- A client-side app may never transmit user data: no upload, no analytics, no third-party request carrying anything derived from a loaded file. Processing stays in the browser (`bio-webapp` egress test).
+- The agent still never reads real restricted records, even to test the app. A user's file is handled by the app in the user's browser, not by the agent.
+- Fixtures for the app are hand-written, simulated or public with provenance recorded (`bio-fixtures`), whatever the policy.
+- Shipped reference or precomputed data files are public or derived from public data, carry provenance (`bio-repro`), and are never subsets of restricted records.
+
 ## Always
 
 - No personal data about people in any output, whatever the policy.

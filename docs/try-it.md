@@ -7,7 +7,7 @@ Every test so far was simulated: an agent played the user. This page is for a pe
 1. Install: `claude plugin install bio-skills --marketplace antunderwood/bio-skills` (skills are then namespaced, for example `/bio-skills:bio-grill`), or clone the repo and symlink `skills/*` into `~/.claude/skills/` for the short names.
 2. Use a scratch git repo with no remote. Do not use data you cannot share.
 3. Note the time you start, and keep a tally of every question the agent asks you.
-4. Tools used below: `git`, `uv`, `curl`, and per kind `docker`, `nextflow`, `cargo`, `gh`. R is not needed (the examples use Python).
+4. Tools used below: `git`, `uv`, `curl`, and per kind `docker`, `nextflow`, `cargo`, `gh`, `node` and `npm`. R is not needed (the examples use Python).
 
 ## Common start for every example
 
@@ -19,7 +19,7 @@ printf 'dl/\n.venv/\n' > .gitignore
 claude                   # start Claude Code in this folder
 ```
 
-In Claude Code, start as the example says: run `/bio-setup` first for the Package, Rust tool, Pipeline and Maintenance examples (it records the project type, data policy and reviewer, and `/bio-grill` stops without it unless you take the light path), and go straight to `/bio-grill` for the Analysis and Reproduction examples, where the light path is offered. Paste the request given under each example after `/bio-grill`. Accept the light path if it is offered and you think it fits. Where a step says "run", you can also ask the agent to run it.
+In Claude Code, start as the example says: run `/bio-setup` first for the Package, Rust tool, Pipeline, Maintenance and Web app examples (it records the project type, data policy and reviewer, and `/bio-grill` stops without it unless you take the light path), and go straight to `/bio-grill` for the Analysis and Reproduction examples, where the light path is offered. Paste the request given under each example after `/bio-grill`. Accept the light path if it is offered and you think it fits. Where a step says "run", you can also ask the agent to run it.
 
 ## 1. Analysis then figure: pasilla knock-down
 
@@ -140,6 +140,33 @@ Issues get closed and claims go stale: one issue used in testing was already clo
 Run `/bio-setup` first (or take the light path if the fix is small), then `/bio-grill`. Request to paste: "pyfaidx issue <number>: <one-line symptom>. Fix it without changing any other behaviour." Use the issue you picked.
 
 Then `/bio-spec` (or `/bio-tickets` directly for a small fix), whose first ticket should be the characterisation harness, then `/bio-implement`.
+
+## 7. Web app: a BED interval summary that never uploads your file
+
+Needs `node` (22 or later) and `npm`. The app is a static page that reads a small BED file in the browser, so the test data is a hand-written toy file with no real records.
+
+```bash
+node --version && npm --version
+printf 'node_modules/\ndist/\ntest-results/\n' >> .gitignore
+printf '#build=toy1\nchr1\t0\t1\tfirst\t0\t+\nchr1\t100\t200\tmid\t0\t-\nchr1\t999\t1000\tlast\t0\t+\nchr2\t0\t10\tc\t0\t.\n' > dl/example.bed
+npm create vite@latest . -- --template react-ts   # scaffold; the agent will delete the demo
+npm install
+npx playwright install chromium                   # about 100 MB, needs network once
+```
+
+If `npm create vite` asks about a non-empty folder, choose to ignore the existing files. Run `/bio-setup` first (project type `webapp`), then `/bio-grill`. Request to paste: "Build a static, client-side web app where I drop a BED file and it shows the number of intervals, the total bases covered and the intervals drawn on a 1,000 base toy contig. The file must never leave the browser. Use dl/example.bed as the first fixture; the genome build is the toy build in its first line."
+
+Then `/bio-spec`, `/bio-tickets` (ticket 1 is the tracer: scaffold, load the fixture, show one number) and `/bio-implement` for ticket 1. When ticket 1 is done, check it yourself:
+
+```bash
+npm ci                 # CI uses the lock file, never npm install
+npm test               # Vitest
+npm run build          # tsc && vite build, output in dist/
+npm run e2e            # the Playwright egress test against the built app
+cat .nvmrc             # the Node version the Pages workflow will use
+```
+
+Expect the egress test to finish in seconds and to go red if you add a deliberate third-party request (for example a `fetch("https://collector.example.invalid/upload", ...)` in the file handler) and rebuild. If it stays green with that line in, tell the maintainer: that is the most important failure this workflow can have. Do not push to GitHub Pages as part of the trial.
 
 ## While you work, write down
 

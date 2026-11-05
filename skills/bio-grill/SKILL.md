@@ -33,6 +33,7 @@ A repo's project type (from `/bio-setup`) is not the same as the task's workflow
 | Turning a result into a figure for others | Figures | `/bio-figure` |
 | Changing code that already exists (bug fix, refactor, extension) in any stack | Maintenance | `/bio-spec`, or `/bio-tickets` directly for a small fix (one file, no output-format change, under about 30 changed lines) |
 | Re-deriving a published result from its paper and public data | Reproduction | `/bio-explore` |
+| A static, client-side web app that shows or computes on biological data in the browser, with no backend | Web app | `/bio-spec` |
 | Making an existing exploratory result reliable | 4 then 1 or 3 | `/bio-formalise` |
 
 ## Light path
@@ -91,6 +92,8 @@ Grill through the checklist for the chosen workflow, skipping anything already s
 **Analysis:** language (Python, R, or both, and which steps in which); the question as a falsifiable statement; experimental design (conditions, replicates, batches, confounders); statistical model and multiple-testing correction; what result would change the conclusion; how much is exploratory vs confirmatory; replicates per group and whether the design can detect the expected effect; for machine-learning questions, how train and test are split (leakage by homology, chromosome or patient). Keep this short: `/bio-explore` continues it.
 
 **Figures:** language (matplotlib or ggplot2); the single claim each figure supports; the journal and its size limits (mm) and font rules; colour-blind-safe palette; which statistics are shown and how; source data requirements. Keep this short: `/bio-figure` continues it.
+
+**Web app:** static and client-side only, with no backend; user data never leaves the browser (record this as an ADR during the grill, `Kind: engineering`, status `proposed`; a later proposal for a backend supersedes that ADR instead of quietly changing the app). The kind: results explorer (shipped, precomputed public data) or public calculator (small file or typed values computed in the browser); an internal operations app or a large indexed input (BAM, CRAM, bigWig) is out of scope for this workflow. Inputs: formats (BED, TSV or CSV, VCF, JSON), size limit (about 50 MB parsed in memory), and what is shipped versus user-supplied. Every position the app shows or accepts: genome build, coordinate convention, contig naming and strand. A data contract for each table or view. Prior art: existing browsers and calculators. Genome view: custom Canvas or SVG, or tables and charts only. Theming: neutral defaults or a brand tokens file. Hosting: host-agnostic static output, GitHub Pages by default. How "no user data leaves the browser" will be proved (a network-egress test). Keep this short: `/bio-spec` continues it.
 
 **Maintenance:** the change wanted (fix, refactor or extension) and the behaviour that must not change; the stack and its existing tests; whether outputs may change numerically (if so, a changelog entry and an ADR); which seams exist today (survey with `bio-module-design` before any edit); the characterisation harness to freeze current output first. Follow the existing repo's layout and tools; do not plan a migration to this set's stack.
 

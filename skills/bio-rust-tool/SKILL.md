@@ -51,6 +51,10 @@ benches/           # criterion
 - Errors: `thiserror` in lib, `anyhow` in main, messages naming file and record.
 - Parallelism: `rayon` or bgzf multithreaded readers; output must be deterministic regardless of thread count (test it; if the tool is single-threaded, say so in the spec and skip this).
 
+## Compiling for the browser (WebAssembly)
+
+Only when `bio-webapp` has measured the need (its Rust and WebAssembly section sets the trigger). Keep the core a plain library crate with no file or thread use, build it for the `wasm32-unknown-unknown` target (`rustup target add` once), and expose a thin `cdylib` or `wasm-bindgen` layer. Run the same differential test against the reference tool on the same fixture as the TypeScript version, natively with `cargo test` and again through the built module in the browser seam. The page needs the `wasm-unsafe-eval` CSP variant from `bio-webapp`. Rayon threads and file I/O do not carry over to this target; say so in the spec.
+
 ## Release
 
 - `cargo dist` or GitHub Actions building static Linux (musl) and macOS binaries; bioconda recipe; `--version` reports git commit.
