@@ -9,4 +9,9 @@ for d in skills/*/; do
 done
 if grep -rnI -e '—' -e '–' --exclude-dir=.git --exclude=check-skills.sh . ; then echo "em or en dash found"; fail=1; fi
 if grep -rnI -e 'CONTEXT\.md' -e 'bio-promote' --exclude-dir=.git --exclude=check-skills.sh . ; then echo "stale name found"; fail=1; fi
+grep -q '^| .* | Web app | ' skills/bio-grill/SKILL.md || { echo "bio-grill workflow table has no Web app row"; fail=1; }
+grep -q '^\*\*Web app:\*\*' skills/bio-grill/SKILL.md || { echo "bio-grill Phase 3 has no Web app checklist"; fail=1; }
+grep -q '`webapp`' skills/bio-setup/SKILL.md || { echo "bio-setup does not list the webapp project type"; fail=1; }
+grep -q 'webapp' skills/bio-setup/references/bio-skills.template.yaml || { echo "setup template does not mention webapp"; fail=1; }
+grep -qi '^| .*web app.* | `/bio-grill`' skills/bio-router/SKILL.md || { echo "bio-router has no web app row"; fail=1; }
 exit $fail

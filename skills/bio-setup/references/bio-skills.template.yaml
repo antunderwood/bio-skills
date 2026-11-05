@@ -1,7 +1,7 @@
 # .bio-skills.yaml : read by every bio-* skill. Missing file = restricted.
 version: 1
 
-project_types: [python-package]     # python-package | r-package | rust-tool | nextflow-pipeline | snakemake-pipeline | analysis | figures
+project_types: [python-package]     # python-package | r-package | rust-tool | nextflow-pipeline | snakemake-pipeline | analysis | figures | webapp
 languages: [python]                 # python | r ; used by analysis and figures
 
 data_policy: restricted             # restricted | open  (see docs/adr/0001-data-policy.md)
