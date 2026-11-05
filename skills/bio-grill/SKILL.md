@@ -23,6 +23,7 @@ A repo's project type (from `/bio-setup`) is not the same as the task's workflow
 2. State your recommendation and the runner-up with one line each on why, then ask the user to confirm.
 3. For Analysis, Figures, Reproduction or a small Maintenance fix, fold the light-or-full question into the step 2 confirmation (one combined question), asking whether to run **light** or **full** (one question, recommending light when all of these hold: one dataset or a few files, public or open data, one question or deliverable, no new reusable code, and nothing feeding a publication or a clinical-adjacent output; a figure styled to publication standard does not count, a result being submitted does). For a new Package, Rust tool, Pipeline or Web app, skip the question and say "full (light does not apply)". If light, follow "Light path" below instead of Phases 2 to 4.
 4. If the chosen workflow is not among the repo's `project_types`, say so and ask whether to add it (record as an ADR) or whether the work belongs in another repo.
+5. If the request fits the Web app row but hits its exclusions (it needs a backend or accounts, holds customer data on a server, or takes a large indexed input such as BAM, CRAM or bigWig), say so and name the closest workflow or workflows (Pipeline, Analysis, Package, Rust tool, and a small Web app results explorer for a small derived output). Ask whether to re-scope. If nothing fits, record it as uncovered and stop rather than force a fit.
 
 | The task is mainly... | Workflow | Next command after grilling |
 | --- | --- | --- |
