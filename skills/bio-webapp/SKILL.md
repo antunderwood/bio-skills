@@ -13,7 +13,8 @@ Parsing and scoring are typed modules with no React or DOM imports; the UI only 
 
 ```
 package.json / package-lock.json (or pnpm-lock.yaml)   # one package manager, chosen in the grill
-index.html                  # strict CSP meta tag, no third-party origins
+index.html                  # no third-party origins; the CSP meta tag is injected at build
+csp.ts                      # the one source of the CSP string (see Deploy)
 public/theme.css            # the one tokens file: colour, type, spacing
 vite.config.ts / tsconfig.json (strict) / playwright.config.ts
 src/
@@ -32,7 +33,7 @@ tests/
 
 - Scaffold by hand or with `npm create vite` (react-ts template), then delete the demo. Commit the lock file; CI uses `npm ci`, never `npm install`. Use `engines` or `.nvmrc` to pin Node.
 - Dev dependencies: `vite @vitejs/plugin-react typescript vitest @playwright/test`; runtime: `react react-dom`.
-- Scripts: `build` (`tsc && vite build`, output in `dist/`), `test` (Vitest), `e2e` (Playwright). Set `base: "./"` so the folder works under any path, including GitHub Pages project sites.
+- Scripts: `build` (`tsc && vite build`, output in `dist/`), `test` (Vitest), `e2e` (Playwright). Set `base: "./"` so the folder works under any path, including GitHub Pages project sites; see Deploy for `BASE_PATH`.
 - Playwright `webServer` runs `vite preview` on a fixed port with `--strictPort`. Install browsers with `npx playwright install chromium` (about 100 MB; needs network once). In CI use `--with-deps`.
 - Feedback loop: `npm test`, then `npm run build`, then `npm run e2e`. Verified end to end on a scratch scaffold: the build took about 1 s and the Playwright test about 2 s.
 
@@ -48,7 +49,7 @@ One Playwright test runs against the built app (`vite preview`), loads a fixture
 
 ## Privacy controls
 
-- Content-Security-Policy, default: `default-src 'self'; connect-src 'self'; img-src 'self' data:`, with no third-party origins. Only if the app uses Rust compiled to WebAssembly, use `default-src 'self'; connect-src 'self'; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'`; never add it otherwise. Generate the policy once and emit it both as a meta tag in `index.html` and as a header snippet (for example the `Content-Security-Policy` value in a host headers file, or `preview.headers` in `vite.config.ts` to test it locally).
+- Content-Security-Policy, default: `default-src 'self'; connect-src 'self'; img-src 'self' data:`, with no third-party origins. Only if the app uses Rust compiled to WebAssembly, use `default-src 'self'; connect-src 'self'; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'`; never add it otherwise. Generate the policy once and emit it both as a meta tag in the built `index.html` and as a header snippet (`csp-header.txt`, or `preview.headers` in `vite.config.ts` to test it locally); see Deploy.
 - Verified on a scratch scaffold: the same policy delivered as a header (meta tag removed) lets the app work and blocks a deliberate third-party fetch, and the egress test goes red on it via the console message.
 - GitHub Pages cannot set headers, so a meta tag is all it allows (weaker: it cannot cover framing and starts only after the document parses). Hosts with a headers file give a stronger result. On Pages the egress test is the primary proof. Do not prescribe a host.
 - Forbidden at runtime: analytics, CDN scripts, runtime web fonts (bundle fonts into the build if needed), and any `fetch` of user data.
@@ -131,4 +132,43 @@ Verified on a scratch app (accessibility), Chromium via Playwright, copied from 
 
 ## Deploy
 
-Default: a GitHub Actions workflow running `npm ci`, tests, build and e2e, then publishing `dist/` to GitHub Pages. Otherwise any static host serves `dist/` plus the CSP header snippet.
+Default: a GitHub Actions workflow that publishes `dist/` to GitHub Pages. Otherwise any static host serves `dist/` plus the CSP header snippet. Do not prescribe a host beyond this default.
+
+The workflow has two jobs. The `build` job runs `npm ci` (never `npm install`), Vitest, the build, installs Chromium and runs the Playwright egress test against the built app. Publishing is a separate `deploy` job with `needs: build`, so a red egress test stops the release before publishing. Shape (pin action versions that are current when you write it):
+
+```yaml
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env: { BASE_PATH: "/${{ github.event.repository.name }}/" }
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+        env: { BASE_PATH: "/${{ github.event.repository.name }}/" }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.deployment.outputs.page_url }}" }
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+```
+
+**Build outputs.** The build emits the static folder plus `dist/csp-header.txt`, one line `Content-Security-Policy: <value>` for any host with a headers file or server config. Keep the policy in one source (a small `csp.ts` exporting the string) that a small Vite plugin uses three ways: `transformIndexHtml` injects the meta tag, `generateBundle` emits `csp-header.txt`, and `preview.headers` can serve it locally. Do not also hand-write the meta tag in `index.html`, or the two copies drift. The snippet is deployed with the site and is harmless there.
+
+**Base path.** A project site lives at `/<repo>/`, not `/`. The default `base: "./"` already works under any path; `BASE_PATH` (`/` or `/<repo>/`, with leading and trailing slash) overrides it for a host that wants an absolute base, and the workflow sets it from the repository name. The Playwright config reads the same `BASE_PATH` for `baseURL` and the `vite preview --base` argument, and tests navigate with `goto("./")` and relative file names, never a leading slash, so the egress test exercises the app under the path it will be published at. Fetches in the app use relative URLs (`./file.json`).
+
+**Pages and CSP.** GitHub Pages cannot set response headers, so on Pages the policy applies only as a meta tag. That is weaker: it cannot cover framing and starts only after the document parses. The egress test is therefore the primary proof there, which is why it gates the deploy job. A host with a headers file (for example `_headers` on Netlify or Cloudflare Pages, built from `csp-header.txt`) delivers a real header and is the stronger option; the egress test still runs.
+
+Verified on a scratch app (deploy), copied from the accessibility scratch app, Chromium via Playwright: `npm ci`, 38 Vitest cases and a build with `BASE_PATH=/myrepo/` passed, and the build contained `csp-header.txt` and the meta tag. All 10 Playwright tests (egress test included) passed against `vite preview --base /myrepo/`, and also with the default relative base served at `/` and at `/other/`. A build made for `/myrepo/` but tested at `/` failed 8 of 10 tests, so a base path mistake turns the suite red. The workflow YAML was parsed (two jobs, steps in the order above) but was not linted: `actionlint` was not installed. The workflow was not run, nothing was pushed, and no real GitHub Pages deploy, `actions/*` action behaviour or Pages meta-tag behaviour on the live site was tested. The meta-tag-only weakness is from the platform's lack of header support, not measured here. The header form was verified earlier (see Privacy controls).
