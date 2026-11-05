@@ -6,3 +6,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: scripts/check-skills.sh
+      - run: scripts/test-check-skills.sh
