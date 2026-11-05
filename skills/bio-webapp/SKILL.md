@@ -65,9 +65,22 @@ One Playwright test runs against the built app (`vite preview`), loads a fixture
 
 Use TypeScript first. Move parsing or scoring to Rust compiled to WebAssembly only when a measurement on a realistic fixture shows the TypeScript path too slow (state the threshold in the spec). Follow `bio-rust-tool` for the crate, including differential tests against a reference tool.
 
+## Coordinates
+
+`coords.ts` is the only module that knows about external conventions (`bio-conventions`). It owns four things:
+
+- **Base convention:** parse and format 0-based half-open and 1-based closed here only. Internal types carry one convention, and the genome view and scoring never see the other.
+- **Declared build and contig set:** a constant naming the accepted build (for example GRCh38) and its contigs with lengths, shown in the app before upload. The boundary rejects input that declares another build, uses another naming style (`chr1` against `1`, `chrM` against `MT`), names an unknown contig, or has a position beyond the contig length. The error is one line stating what was expected and what was found, and the app never guesses a mapping or strips `chr` silently.
+- **Strand:** an enum (`+`, `-`, unknown). Flips happen here, once.
+- **Display text:** positions on screen are formatted here, in the convention the user expects (usually 1-based), so what is shown can be compared directly with the fixture README.
+
+Boundary tests (Vitest, expected values worked out by hand in the fixture README, never recomputed by the code): first base, last base of a contig, a zero-length interval, a minus-strand flip, wrong build, wrong contig style, and an out-of-range position. Add one Playwright assertion that the rendered position text equals the hand-verified expected string.
+
+Verified on a scratch app (coordinates): 19 Vitest cases and 2 Playwright tests passed against a toy build with hand-worked expected values (first base at 0 px, last base at 499.5 px on a 500 px view of a 1000 base contig, flipped view mirrored). Breaking the 1-based shift and the flip together turned 7 tests red (applied together, not separately). A toy build keeps the fixture free of unverified real coordinates; a real app takes contig lengths from the reference's chrom.sizes and records the source.
+
 ## Genome views and theming
 
-Draw custom Canvas or SVG from one module owning the coordinate-to-pixel mapping; test it on hand-checked positions at boundaries. Take colours and type from `theme.ts` with a colour-blind-safe default; a brand is a tokens swap, not a component change.
+Draw custom Canvas or SVG from one view module with a single position-to-pixel function, and have every mark, axis tick and hit test go through it, so there is no second mapping to drift. A minus-strand feature flips by drawing from the same function, not by a separate formula. The function takes internal positions only and never converts conventions. Test it on hand-checked pixels at the first base, the last base and a strand flip. Take colours and type from `theme.ts` with a colour-blind-safe default; a brand is a tokens swap, not a component change.
 
 ## Deploy
 

@@ -25,4 +25,8 @@ grep -q 'privacy statement.*toBeVisible' skills/bio-webapp/SKILL.md || { echo "b
 grep -q "script-src 'self' 'wasm-unsafe-eval'" skills/bio-webapp/SKILL.md || { echo "bio-webapp has no CSP variant for Rust/WASM"; fail=1; }
 grep -q 'with the CSP present and absent' skills/bio-webapp/SKILL.md || { echo "bio-webapp mutation check does not cover CSP present and absent"; fail=1; }
 grep -qi 'request-only' skills/bio-webapp/SKILL.md || { echo "bio-webapp does not record the request-only listener gap"; fail=1; }
+grep -q '^## Coordinates' skills/bio-webapp/SKILL.md || { echo "bio-webapp has no Coordinates section"; fail=1; }
+grep -qi '^## .*browser' skills/bio-conventions/SKILL.md || { echo "bio-conventions has no browser boundary examples section"; fail=1; }
+grep -q 'single position-to-pixel' skills/bio-webapp/SKILL.md || { echo "bio-webapp does not require a single position-to-pixel mapping"; fail=1; }
+grep -q 'Verified on a scratch app (coordinates)' skills/bio-webapp/SKILL.md || { echo "bio-webapp does not record the coordinates verification"; fail=1; }
 exit $fail

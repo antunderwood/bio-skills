@@ -23,6 +23,16 @@ Most wrong-but-plausible bioinformatics results come from a convention crossing 
 - Primary means neither 0x100 nor 0x800. QC-fail is usually a separate column, not a filter. Duplicate counts may include secondary and supplementary records.
 - Established tools define behaviour for flag combinations the spec forbids, so for a port "well-formed" means what the reference accepts. Counters are 64-bit; percentages may be computed in single precision (htslib flagstat does), so match the reference's arithmetic and compare bytes.
 
+## Browser boundary examples
+
+In a client-side app (`bio-webapp`) the same rules apply, with one boundary module (`coords.ts`) between files and the UI.
+
+- **Typed internal interval:** a record with contig, `start0`, `end` (half-open) and a strand enum. The parser builds it from BED (0-based) or VCF/GFF (1-based) text; the view and scoring accept only this type.
+- **Declared build and contigs:** a constant lists the accepted build and contig names with lengths. A file whose header or contigs disagree fails with one line, for example "expected GRCh38 contigs named chr1 to chrM, found contig 1 on line 3". A UI that quietly strips `chr` is a bug.
+- **Hand-checked edges:** BED `chr1 0 10` is bases 1 to 10 when shown 1-based; the last base of a contig of length L is internal `L - 1` and shown as `L`; a zero-length BED interval shows as an insertion point, not a base; a minus-strand feature keeps its coordinates but flips its drawing direction and its sequence.
+- **Pixels are not coordinates:** one position-to-pixel function takes internal positions only. Convention conversion never happens in drawing code.
+- **Display text** is produced at the boundary, so the string on screen can be compared with the fixture README.
+
 ## Checklist for review
 
 - [ ] BED read as 0-based half-open; GTF/GFF/VCF/SAM POS as 1-based
