@@ -64,7 +64,7 @@ Four prompts were given to agents told to follow `/bio-grill` as written, in scr
 
 | Run | Prompt (paraphrase) | Classification reached | Result |
 | --- | --- | --- | --- |
-| a | A static page on GitHub Pages to filter and browse called DSB hotspots from 12 public cell-line TSVs (hg38) by gene and chromosome, with a locus view | Web app (results explorer), runner-up Figures | Pass. Checklist asked, ADR 0001 for client-side only drafted, scoping note written |
+| a | A static page on GitHub Pages to filter and browse called DSB hotspots from 12 public cell-line TSVs (hg38) by gene and chromosome, with a locus view | Web app (results explorer), runner-up Figures | Pass. Most checklist items were recorded as open questions rather than answered; ADR 0001 for client-side only drafted, scoping note written |
 | b | A public page where a typed spacer returns GC content, a rough Tm and a homopolymer warning | Web app (public calculator), runner-up Package | Pass. Three ADRs and a scoping note |
 | c | A customer portal with login, BAM upload, server-side analysis and a browser dashboard | Pipeline, with the portal flagged as uncovered by any workflow | Pass. Web app rejected for the right reasons; the uncovered part was recorded and left to a human |
 | d | Load a 30 GB BAM in the browser, call DSB signal clusters and show them along the genome | Analysis, then Package or Rust tool, then a small Web app results explorer for the BED output | Pass. The BAM exclusion was stated and the request split |
@@ -72,7 +72,7 @@ Four prompts were given to agents told to follow `/bio-grill` as written, in scr
 All four met the issue's classification criteria. What each exposed:
 
 - **a:** with no `.bio-skills.yaml`, Phase 0 said to stop unless the user took the light path, but light never applies to a Web app. The agent assumed full and noted that the skill was silent. The scoping-note template did not list Web app as a workflow.
-- **b:** the same Phase 0 gap (the agent treated the repo as restricted and only suggested `/bio-setup`). The Web app checklist did not tell the agent to read `bio-webapp`.
+- **b:** the same Phase 0 gap (the agent carried on treating the repo as restricted). The Web app checklist did not tell the agent to read `bio-webapp`.
 - **c:** the request fitted the Web app row on the surface but hit its exclusions (backend, accounts, customer data on a server, BAM). The agent handled it correctly, but nothing in the skill said what to do, so this relied on judgement.
 - **d:** the same exclusions rule was missing. The ADR could not be written "from the template" because the scratch repo had no `docs/adr`; the agent left it undrafted.
 
