@@ -14,7 +14,7 @@ description: Reproducibility discipline for bioinformatics: pinned environments,
 | rust-tool | `Cargo.lock` committed for binaries; `rust-toolchain.toml` with the channel/version |
 | nextflow-pipeline | `nextflow.config` `manifest.nextflowVersion`; every process has a pinned container (tag plus digest preferred) or a conda env with exact versions |
 | snakemake-pipeline | Snakemake version pinned in the deployment env; one pinned env per rule in `workflow/envs/` (exact versions), or wrappers pinned by tag; optional containerised envs |
-| webapp | `package-lock.json` (or `pnpm-lock.yaml`) committed, one package manager only; CI runs `npm ci`, never `npm install`; Node pinned by `engines` or `.nvmrc`; browser binaries for Playwright pinned through the locked `@playwright/test` version |
+| webapp | `package-lock.json` committed; CI runs `npm ci`, never `npm install`; Node pinned by `engines` or `.nvmrc`; browser binaries for Playwright pinned through the locked `@playwright/test` version |
 | analysis / figures | uv project (`uv.lock`) for Python; `renv.lock` for R (record `sessionInfo()` with each result); external CLI tools via a pinned container or pixi/conda lockfile, named in LOG.md |
 
 ## References and external data
