@@ -61,9 +61,29 @@ One Playwright test runs against the built app (`vite preview`), loads a fixture
 - Shipped precomputed data files carry provenance (tool, version, reference build, date, checksum), shown in the app (`bio-repro`).
 - Unit tests only where an oracle exists; no tests of React components alone.
 
+## Differential tests
+
+Each parser or scorer gets one Vitest differential test on a shared fixture (`bio-tdd`, oracle level 4, applied at the browser seam). It runs the reference in the test (`execFileSync` or `execSync` from `node:child_process`) and compares with the module's output; the reference is `bedtools`, `samtools` or an awk or Python script that shares no code with the module.
+
+- Pin the reference version and record it in the fixture README. The test needs Node typings (`@types/node` and `node` in `types`), or `tsc` fails on the test file; the test is not imported by the app, so nothing Node-specific enters the bundle.
+- Design the fixture to hold the cells that differ between implementations: overlapping, nested and book-ended intervals, a zero-length interval, two contigs, both strands. Run the reference on those cells first and read what it does (for example `bedtools merge` merges book-ended intervals and keeps a zero-length one as a zero-length record); where the tool is wrong or ambiguous, fall back to a hand-worked value.
+- Red first: write the test before the scorer exists and see it fail. Then show it can fail for the right reason: mutate the scorer (count overlaps twice, or shift a length by one) and see it go red, then restore.
+- Also add a Playwright assertion for the rendered value, so the module and the UI agree on the same reference-derived number.
+
+Verified on a scratch app (differential): a union-of-covered-bases scorer was compared with `bedtools merge` (v2.31.1) plus awk on a 9-line fixture with overlap, nesting, a book-ended pair, a zero-length interval and two contigs. It failed first (function missing) and passed after (20 Vitest cases in the app, 1 of them the differential). Counting overlaps twice turned it red, and so did a length off by one; restoring turned the suite green again. Adding the Node import made `tsc` fail until `@types/node` was installed.
+
 ## Rust and WebAssembly
 
-Use TypeScript first. Move parsing or scoring to Rust compiled to WebAssembly only when a measurement on a realistic fixture shows the TypeScript path too slow (state the threshold in the spec). Follow `bio-rust-tool` for the crate, including differential tests against a reference tool.
+Use TypeScript first. Move parsing or scoring to Rust compiled to WebAssembly only when a measurement on a realistic input shows the TypeScript path too slow. Write the trigger into the spec as a measurement, not a feeling:
+
+- **What to time:** parse plus score on the largest input the app accepts (the size limit above, about 50 MB), in the slowest browser and device the spec targets, as the median of at least 5 runs after one warm-up. Time it in the browser, not only in Node.
+- **Threshold:** state it in the spec; a default is more than 2 s from file chosen to result shown, or any single block of the main thread over 200 ms. Try a Web Worker and a faster algorithm in TypeScript first: they are cheaper than a second language.
+- **Not a trigger:** a hunch, a benchmark on a tiny input, or a speed-up under about 2 times. Copying data into WASM memory and back counts in the timing.
+- **If triggered:** follow `bio-rust-tool` for the crate and differential tests against a reference tool. Use the same shared fixture and the same reference as the TypeScript test, keep the TypeScript implementation until the Rust version is green against that oracle, and use the CSP variant above (`wasm-unsafe-eval`).
+
+Measured on the scratch app (Node, Apple silicon, synthetic 24.7 MB BED of 1 million lines): TypeScript parse took about 375 ms and scoring about 145 ms; a Rust scorer in WASM took about 5 ms, including copying input. Parse dominates, and the whole path is far under the 2 s default at near the size limit, so on that input the trigger is not met and TypeScript stays. This is a Node timing, not a browser one.
+
+Verified on the scratch app (WASM): a 20 KB Rust module built with the `wasm32-unknown-unknown` target (no `wasm-pack`, which was not installed) returned the same value as the bedtools-derived expected value when loaded under the `script-src 'self' 'wasm-unsafe-eval'` policy, and instantiation failed under the default policy. Chromium via Playwright, 2 tests. A full `wasm-pack` or `wasm-bindgen` build was not run.
 
 ## Coordinates
 

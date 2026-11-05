@@ -29,4 +29,8 @@ grep -q '^## Coordinates' skills/bio-webapp/SKILL.md || { echo "bio-webapp has n
 grep -qi '^## .*browser' skills/bio-conventions/SKILL.md || { echo "bio-conventions has no browser boundary examples section"; fail=1; }
 grep -q 'single position-to-pixel' skills/bio-webapp/SKILL.md || { echo "bio-webapp does not require a single position-to-pixel mapping"; fail=1; }
 grep -q 'Verified on a scratch app (coordinates)' skills/bio-webapp/SKILL.md || { echo "bio-webapp does not record the coordinates verification"; fail=1; }
+grep -q '^## Differential tests' skills/bio-webapp/SKILL.md && grep -q 'Verified on a scratch app (differential)' skills/bio-webapp/SKILL.md || { echo "bio-webapp has no Differential tests section or does not record its verification"; fail=1; }
+grep -q 'median of at least 5 runs' skills/bio-webapp/SKILL.md && grep -q 'main thread over 200 ms' skills/bio-webapp/SKILL.md && grep -q 'bio-rust-tool' skills/bio-webapp/SKILL.md || { echo "bio-webapp Rust/WASM trigger has no measured criteria or no pointer to bio-rust-tool"; fail=1; }
+grep -q 'wasm32-unknown-unknown' skills/bio-rust-tool/SKILL.md && grep -q 'bio-webapp' skills/bio-rust-tool/SKILL.md || { echo "bio-rust-tool does not cover the WebAssembly target or point to bio-webapp"; fail=1; }
+grep -q '^## .*browser seam' skills/bio-tdd/SKILL.md || { echo "bio-tdd has no browser seam section"; fail=1; }
 exit $fail

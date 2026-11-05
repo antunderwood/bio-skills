@@ -31,6 +31,15 @@ When the code compares calls with a truth set, settle these before building: con
 5. **Edges, every time a slice touches coordinates or sequences:** first base of a contig, last base, zero-length interval, minus strand, empty input, gzipped input, multi-allelic site, overlapping features.
 6. Repeat.
 
+## The browser seam: TypeScript and WASM oracles
+
+For a client-side web app (`bio-webapp`) the seams are the typed parse and score modules (Vitest, no DOM) and the built page (Playwright). The oracle rules above apply unchanged, with these additions:
+
+- **Expected values come from outside the language of the code under test.** For TypeScript or WASM parsers and scorers use a hand-verified fixture (level 1) or a differential test (level 4) against `bedtools`, `samtools`, awk or a Python script, run from the Vitest test on a shared fixture. A TypeScript expectation computed by TypeScript is not an oracle.
+- **A WASM module is a port.** Keep the TypeScript implementation (or the reference tool) as the oracle until the module matches it on the shared fixture; the same fixture then feeds the TypeScript test, the native Rust test and the in-browser test. See `bio-rust-tool`.
+- **Show the test can fail.** Mutate the scorer and see the differential test red, then restore. A boundary cell (zero-length interval, first or last base, strand flip) that the reference mishandles needs a hand-worked value instead.
+- **Timing is not a test.** Speed claims go in the spec as a measurement (`bio-webapp`), not in the suite.
+
 ## Anti-patterns (from Pocock, plus bio)
 
 - A simulator or generator that imports the code under test, or computes its expectations the same way. Use a different algorithm (for example brute-force sets), and say that a simulation derived from the truth checks bookkeeping, not accuracy.
