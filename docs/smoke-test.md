@@ -109,7 +109,7 @@ What was simulated and what was not:
 - **Not smoke-tested:** the R stack, Singularity, resume after failure, and the later tickets of each build kind. The remote-repository commands were printed, not run.
 - **Weak oracle:** the pyfaidx fix's expected values were signed off only by the agent, and its follow-ups are unresolved. This was a test of the skills, not a contribution to pyfaidx.
 
-## Scratch-app verification notes for bio-webapp, 6 Nov 2026
+## Scratch-app verification notes for bio-webapp, 5 Nov 2026
 
 These run logs were moved out of `skills/bio-webapp/SKILL.md` (issue 14) without change of substance. They record what was run on throwaway scratch apps while the skill was written, and what was not. They are not a simulated agent run through the skills. Each entry names the part of the skill it supported.
 
