@@ -52,5 +52,6 @@ grep -q '^## Web app case' docs/smoke-test.md && grep -q 'not a simulated agent 
 grep -q 'webapp' docs/skill-flow.dot && grep -q 'web app' docs/skill-flow.dot || { echo "skill-flow.dot does not show the Web app workflow"; fail=1; }
 grep -q 'Tracer bullet first' skills/bio-webapp/SKILL.md && grep -q '^## Data contract' skills/bio-webapp/SKILL.md && grep -qi 'columns, units, filters' skills/bio-webapp/SKILL.md || { echo "bio-webapp has no tracer-bullet-first instruction or data contract guidance"; fail=1; }
 grep -q 'after first load only' skills/bio-webapp/SKILL.md && grep -qi 'oversize' skills/bio-webapp/SKILL.md && grep -q 'before parsing' skills/bio-webapp/SKILL.md || { echo "bio-webapp does not say the offline check proves processing after first load only, or has no oversize-file rule"; fail=1; }
+grep -q 'record this as an ADR during the grill' skills/bio-grill/SKILL.md && grep -q 'ADR written during the grill' docs/design.md || { echo "bio-grill Web app checklist and design.md do not record the privacy decision as an ADR written during the grill"; fail=1; }
 if grep -rnIiE -e '\bseven (kinds|workflows)' -e '\b27 (small|agent|skills)' -e 'one of seven' --exclude-dir=.git --exclude-dir=.claude --exclude=check-skills.sh .; then echo "stale workflow or skill count found"; fail=1; fi
 exit $fail
