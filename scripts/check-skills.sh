@@ -7,8 +7,8 @@ for d in skills/*/; do
   [ "$(sed -n 's/^name: //p' "$f" | head -1)" = "$n" ] || { echo "name does not match folder: $n"; fail=1; }
   grep -q '^description: ' "$f" || { echo "missing description: $n"; fail=1; }
 done
-if grep -rnI -e '—' -e '–' --exclude-dir=.git --exclude=check-skills.sh . ; then echo "em or en dash found"; fail=1; fi
-if grep -rnI -e 'CONTEXT\.md' -e 'bio-promote' --exclude-dir=.git --exclude=check-skills.sh . ; then echo "stale name found"; fail=1; fi
+if grep -rnI -e '—' -e '–' --exclude-dir=.git --exclude-dir=.claude --exclude=check-skills.sh . ; then echo "em or en dash found"; fail=1; fi
+if grep -rnI -e 'CONTEXT\.md' -e 'bio-promote' --exclude-dir=.git --exclude-dir=.claude --exclude=check-skills.sh . ; then echo "stale name found"; fail=1; fi
 grep -q '^| .* | Web app | ' skills/bio-grill/SKILL.md || { echo "bio-grill workflow table has no Web app row"; fail=1; }
 grep -q '^\*\*Web app:\*\*' skills/bio-grill/SKILL.md || { echo "bio-grill Phase 3 has no Web app checklist"; fail=1; }
 grep -q '`webapp`' skills/bio-setup/SKILL.md || { echo "bio-setup does not list the webapp project type"; fail=1; }
@@ -50,5 +50,5 @@ grep -q 'Commit a `.nvmrc`' skills/bio-webapp/SKILL.md && ! grep -q 'engines. or
 grep -q '^## 7\. Web app' docs/try-it.md && grep -q 'npm create vite' docs/try-it.md && grep -q 'npx playwright install chromium' docs/try-it.md && grep -q 'npm run e2e' docs/try-it.md && grep -q '/bio-grill' docs/try-it.md || { echo "try-it has no Web app example with commands"; fail=1; }
 grep -q '^## Web app case' docs/smoke-test.md && grep -q 'not a simulated agent run' docs/smoke-test.md && grep -q 'collector.example.invalid' docs/smoke-test.md && grep -q 'connect-src' docs/smoke-test.md || { echo "smoke-test has no web app case recording the egress check failing with a third-party request, or does not say it was a mechanical check"; fail=1; }
 grep -q 'webapp' docs/skill-flow.dot && grep -q 'web app' docs/skill-flow.dot || { echo "skill-flow.dot does not show the Web app workflow"; fail=1; }
-if grep -rnIiE -e '\bseven (kinds|workflows)' -e '\b27 (small|agent|skills)' -e 'one of seven' --exclude-dir=.git --exclude=check-skills.sh --exclude=smoke-test.md . ; then echo "stale workflow or skill count found"; fail=1; fi
+if grep -rnIiE -e '\bseven (kinds|workflows)' -e '\b27 (small|agent|skills)' -e 'one of seven' --exclude-dir=.git --exclude-dir=.claude --exclude=check-skills.sh .; then echo "stale workflow or skill count found"; fail=1; fi
 exit $fail

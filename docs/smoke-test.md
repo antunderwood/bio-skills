@@ -32,7 +32,7 @@ Three kinds of work were run end to end in scratch directories by subagents that
 | Rust tool | samtools flagstat port (noodles), reference samtools 1.21 by digest | Lines 1 to 8 byte-identical on 24 fixtures and a 4,096-flag sweep; differential test found single-precision percentages and a noodles `@HD VN:1` rejection. Lines 9 to 16, benchmark and thread checks not run |
 | Light path | pasilla Analysis then Figures | 7 questions and 22 files against about 25 and 51 for the full run, with the same result and caveat. It works only because `/bio-explore` keeps the controls |
 
-Across all seven kinds then in the set (Web app came later) the agents put the overhead at roughly 5 to 8 times a direct build. The verification parts paid for themselves; the ceremony (glossary seed, labels, unaccepted ADR drafts, the setup interview) did not.
+Across all the earlier kinds (seven then in the set; Web app came later) the agents put the overhead at roughly 5 to 8 times a direct build. The verification parts paid for themselves; the ceremony (glossary seed, labels, unaccepted ADR drafts, the setup interview) did not.
 
 ## Third round: re-test of the light path and the Pipeline kind
 
