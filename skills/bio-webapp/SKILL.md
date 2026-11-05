@@ -77,7 +77,8 @@ A data file the app ships (in `public/`, served from the app's own origin so the
 - Vitest: the recorded checksum equals the SHA-256 of the file on disk (`node:crypto`), and the record has every field.
 - Playwright: the page shows each value, and the expected checksum is computed in the test from the file, not read back from the JSON.
 - Prove it can fail: change one byte of the data file without updating the record; both tests must go red. Restore, and see both green.
-- The hash is an integrity check against accidental drift, not a signature; do not describe it as tamper-proofing.
+- Built copy: the build can alter a file in `public/`, so a `verify:dist` script (Node, `node:crypto`) also hashes each shipped data file in the built static folder (`dist/`) and compares it with the recorded `sha256`; a mismatch or missing file exits non-zero. The deploy workflow runs it, see Deploy. Test it the same way: alter one byte of a file in `dist/` and it must fail, then rebuild and it must pass.
+- The hash is an integrity check against accidental drift or the build altering the file. It does not prove who produced the file or that the record is honest: anyone who can change the file can change the record, so do not describe it as tamper-proofing.
 - Reviewers check this on the scientific axis (`bio-review`).
 
 Verified on a scratch app (provenance): a 2-line BED with a hand-written provenance JSON passed 2 Vitest cases and 1 Playwright test; the full scratch suite was 23 Vitest and 5 Playwright tests, all green. Changing one coordinate in the data file without touching the record turned the checksum Vitest case and the Playwright test red; restoring turned both green. The Playwright test was written before the display existed, but was not run red before the display was added; the red evidence is the mutation. Chromium via Playwright, Node only for the checksum.
@@ -141,7 +142,7 @@ Verified on a scratch app (accessibility), Chromium via Playwright, copied from 
 
 Default: a GitHub Actions workflow that publishes `dist/` to GitHub Pages. Otherwise any static host serves `dist/` plus the CSP header snippet. Do not prescribe a host beyond this default.
 
-The workflow has two jobs. The `build` job runs `npm ci` (never `npm install`), Vitest, the build, installs Chromium and runs the Playwright egress test against the built app. Publishing is a separate `deploy` job with `needs: build`, so a red egress test stops the release before publishing. Shape (pin action versions that are current when you write it):
+The workflow has two jobs. The `build` job runs `npm ci` (never `npm install`), Vitest, the build, installs Chromium and runs the Playwright egress test against the built app. Publishing is a separate `deploy` job with `needs: build`, so a red egress test stops the release before publishing. `verify:dist` (see Shipped data provenance) runs right after the build and fails the job on a checksum mismatch, so nothing is published. Shape (pin action versions that are current when you write it):
 
 ```yaml
 on: { push: { branches: [main] }, workflow_dispatch: {} }
@@ -157,6 +158,7 @@ jobs:
       - run: npm test
       - run: npm run build
         env: { BASE_PATH: "/${{ github.event.repository.name }}/" }
+      - run: npm run verify:dist
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
         env: { BASE_PATH: "/${{ github.event.repository.name }}/" }
