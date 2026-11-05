@@ -14,13 +14,14 @@ Parsing and scoring are typed modules with no React or DOM imports; the UI only 
 ```
 package.json / package-lock.json (or pnpm-lock.yaml)   # one package manager, chosen in the grill
 index.html                  # strict CSP meta tag, no third-party origins
+public/theme.css            # the one tokens file: colour, type, spacing
 vite.config.ts / tsconfig.json (strict) / playwright.config.ts
 src/
     coords.ts               # boundary: external convention to internal types
     parse.ts                # text to typed records; errors name the line
     score.ts                # pure science over typed records
     main.tsx                # thin UI: file input, status line, output
-    theme.ts                # colour and type tokens (bio-figure-craft palette)
+    app.css                 # component styles, reading tokens only
     *.test.ts               # Vitest, only where an independent oracle exists
 tests/
     app.spec.ts             # the Playwright seam
@@ -52,7 +53,7 @@ One Playwright test runs against the built app (`vite preview`), loads a fixture
 - GitHub Pages cannot set headers, so a meta tag is all it allows (weaker: it cannot cover framing and starts only after the document parses). Hosts with a headers file give a stronger result. On Pages the egress test is the primary proof. Do not prescribe a host.
 - Forbidden at runtime: analytics, CDN scripts, runtime web fonts (bundle fonts into the build if needed), and any `fetch` of user data.
 - Show a visible privacy statement in the app that matches the actual data flow, and state the accepted formats, size limit (about 50 MB, parsed in memory) and genome build before upload.
-- Errors for malformed files are one line naming the line (and column where known). Controls are labelled and keyboard operable; never encode meaning by colour alone.
+- Errors, labels, keyboard operation and non-colour encodings: see Accessibility and theming.
 
 ## Fixtures and oracles
 
@@ -112,7 +113,21 @@ Verified on a scratch app (coordinates): 19 Vitest cases and 2 Playwright tests 
 
 ## Genome views and theming
 
-Draw custom Canvas or SVG from one view module with a single position-to-pixel function, and have every mark, axis tick and hit test go through it, so there is no second mapping to drift. A minus-strand feature flips by drawing from the same function, not by a separate formula. The function takes internal positions only and never converts conventions. Test it on hand-checked pixels at the first base, the last base and a strand flip. Take colours and type from `theme.ts` with a colour-blind-safe default; a brand is a tokens swap, not a component change.
+Draw custom Canvas or SVG from one view module with a single position-to-pixel function, and have every mark, axis tick and hit test go through it, so there is no second mapping to drift. A minus-strand feature flips by drawing from the same function, not by a separate formula. The function takes internal positions only and never converts conventions. Test it on hand-checked pixels at the first base, the last base and a strand flip. Marks take their colours from the tokens (see Accessibility and theming below), never literals.
+
+## Accessibility and theming
+
+One tokens file, `public/theme.css`, holds every colour, font and spacing value as CSS custom properties; `app.css` and the SVG marks read them with `var(--name)` and carry no literal colours, fonts or spacing. It is linked from `index.html` (same origin, so the CSP and egress test are unaffected). The default is neutral with colour-blind-safe accents taken from the `bio-figure-craft` palette (Okabe-Ito: blue, vermillion, bluish green) on white, with a system font stack. A brand is the same file with other values, not a component change.
+
+- **Brand example (BSB), documented, not the default:** keep it beside the default as `public/theme.bsb.css`, marked as an example override: Pearl `#F0F0F7` background, Midnight `#161026` text, Steel `#68637A` muted text, Fog `#CDCBD8` borders, accents Orange `#E2643A`, Magenta `#BA335C`, Purple `#87338B`, DM Sans. Adopting it means replacing `theme.css` with it. Name the font first in the stack and keep the system fallback after it; use DM Sans only if the font file is bundled into the build (`@font-face` with a local file), never from a font CDN.
+- **Swap test (Playwright):** intercept the request for the tokens file and serve the example override, reload, and assert computed styles (body background, a mark's fill) change to the override values, on the same build. This proves restyling needs no component edit. Prove it can fail by hard-coding one colour in a component and seeing the test red.
+- **Contrast is computed, not eyeballed:** a Vitest test reads the token pairs from each tokens file and computes WCAG 2.x contrast ratios (relative luminance). Require at least 4.5:1 for text pairs (text on background, muted text on background) and at least 3:1 for graphical marks and focus indicators. Check the formula against independent worked values (black on white is 21:1, `#777777` on white is about 4.48:1), not against itself. Run it over every shipped tokens file, the example override included, and report the ratios. A brand accent can pass for marks and fail for text: use it for marks only if so.
+- **Keyboard and labels (Playwright):** Tab reaches the file input first, then each control in reading order; the checkbox toggles with Space; every `input` has an associated label (assert via `labels`); a focus indicator is visible (computed outline is not `none`). Native controls pass most of this for free, so these tests mostly guard against regressions such as an `outline: none` rule; do not claim they were red first unless you saw them red.
+- **Non-colour encodings:** never let colour carry a category. Strand and similar categories also get a stroke pattern (for example a dashed outline), a text label or a position, and the test asserts the computed style or text, not the colour.
+- **Input errors:** one line, no line breaks, naming line and column (1-based character column of the offending field), what was expected and what was found. `coords.ts` builds the message, so the position logic lives in one place. Test columns with values worked by hand in the fixture README (for example the second field after a 4-character name and a tab starts at column 6), and add a malformed fixture and a Playwright assertion that the status line matches and has one line.
+- **Before upload:** a labelled region ("Before you upload") states accepted formats, the size limit and the genome build, visible before any file is chosen; a Playwright test asserts each.
+
+Verified on a scratch app (accessibility), Chromium via Playwright, copied from the coordinates and provenance scratch app: 38 Vitest cases and 10 Playwright tests passed. Tests written first and seen red: the contrast test (module missing), the four line-and-column error cases, and the before-upload, swap and non-colour Playwright tests; the keyboard and labels test passed on first run (native controls), so it was not red first. Mutations seen red: lightening the BSB orange to `#F09070` failed the 3:1 contrast case; `outline: none` failed the keyboard test; a literal colour in a component failed the swap test; all restored to green. Computed ratios against each background: default tokens text 17.40:1, muted 7.00:1, accents 5.19, 3.87 and 3.42:1; BSB example text 16.29:1, muted 5.07:1, Orange 3.03:1 (marks only, it fails 4.5:1 for text), Magenta 4.98:1, Purple 6.44:1. Not run: a screen reader, a colour-vision simulation, Firefox or WebKit, a bundled DM Sans font file (the system fallback was used), and an automated audit such as axe.
 
 ## Deploy
 
