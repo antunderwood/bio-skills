@@ -12,7 +12,7 @@ The output is understanding written down: a scoping note, GLOSSARY.md updates an
 
 ## Phase 0: load context
 
-1. Read `.bio-skills.yaml`, `GLOSSARY.md`, ADRs in `docs/adr/`, earlier scoping notes in `docs/scoping/`, and open `bio:*` issues. If `.bio-skills.yaml` is missing, suggest `/bio-setup` and treat the repo as `restricted`; carry on if the user chooses the light path (Phase 1, step 3), otherwise stop until setup is done.
+1. Read `.bio-skills.yaml`, `GLOSSARY.md`, ADRs in `docs/adr/`, earlier scoping notes in `docs/scoping/`, and open `bio:*` issues. If `.bio-skills.yaml` is missing, suggest `/bio-setup` and treat the repo as `restricted`. For Web app, Package, Rust tool and Pipeline the light path never applies, so if the user declines setup, continue as `restricted` and record that no config exists (in the scoping note). For other workflows, carry on if the user chooses the light path (Phase 1, step 3), otherwise stop until setup is done.
 2. Restate the request in one sentence using GLOSSARY.md terms. If a term is ambiguous, pin it now.
 
 ## Phase 1: classify the task
