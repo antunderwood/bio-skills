@@ -93,6 +93,8 @@ Every piece of work starts with `/bio-grill`, which picks one of eight workflows
 | **Reproduction** | You are re-deriving a published result from its public data | Reproduce a table from a published off-target study and log where your numbers differ | `/bio-grill`, `/bio-explore` |
 | **Web app** | You are building a static, client-side page that shows or computes on biological data in the browser, with no backend | A results explorer for a public off-target table, or a calculator that scores a small BED file the user drops in, with the file never leaving the browser | `/bio-grill`, `/bio-spec`, `/bio-tickets`, `/bio-implement` |
 
+**Web app is experimental in 0.3.0.** It has had a mechanical scaffold check and four simulated `/bio-grill` runs (see `docs/smoke-test.md`), but no real app has yet gone from spec to release with a human answering. The Pages deploy workflow and the built-copy checksum step have not been run end to end.
+
 Some work is two kinds in order: for example an analysis whose key result then needs a figure (**Analysis**, then **Figures**), or an exploratory result that must become a reusable tool (**Analysis**, then **Package**).
 
 `/bio-explore` and `/bio-formalise` are two stages of one analysis, run in this order:
