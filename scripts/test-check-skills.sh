@@ -124,24 +124,74 @@ expect_fail "bio-router loses its web app row" \
   "skills/bio-router/SKILL.md: missing table row: web app routed to /bio-grill in the decision table" 1
 
 fresh
-replace_in skills/bio-webapp/SKILL.md 'Verified on a scratch app (coordinates)' 'Checked'
-expect_fail "bio-webapp loses its coordinates verification record in the Coordinates section" \
-  "skills/bio-webapp/SKILL.md: section '## Coordinates' lacks 'Verified on a scratch app \(coordinates\)'" 1
+replace_in docs/smoke-test.md 'Verified on a scratch app (coordinates)' 'Checked'
+expect_fail "smoke-test verification notes lose the coordinates run log" \
+  "docs/smoke-test.md: section '## Scratch-app verification notes for bio-webapp' lacks 'Verified on a scratch app \(coordinates\)'" 1
 
 fresh
-drop_line skills/bio-webapp/SKILL.md '^ +- run: npm run verify:dist$'
+drop_line docs/smoke-test.md '^## Scratch-app verification notes for bio-webapp'
+expect_fail "smoke-test loses the dated bio-webapp verification section" \
+  "docs/smoke-test.md: missing heading '## Scratch-app verification notes for bio-webapp'" 1
+
+fresh
+drop_line skills/bio-webapp/references/deploy.md '^ +- run: npm run verify:dist$'
 expect_fail "bio-webapp deploy workflow loses the built-copy provenance step" \
-  "skills/bio-webapp/SKILL.md: missing the built-copy provenance step between the build and the upload" 1
+  "skills/bio-webapp/references/deploy.md: missing the built-copy provenance step between the build and the upload" 1
 
 fresh
-replace_in skills/bio-webapp/SKILL.md 'Built copy:' 'Dist:'
-expect_fail "bio-webapp provenance section no longer checks the built copy" \
-  "skills/bio-webapp/SKILL.md: section '## Shipped data provenance' lacks 'built copy'" 1
+drop_line skills/bio-webapp/references/deploy.md '^# Deploy$'
+expect_fail "bio-webapp deploy reference loses its heading" \
+  "skills/bio-webapp/references/deploy.md: missing heading '# Deploy'" 1
 
 fresh
-replace_in skills/bio-webapp/SKILL.md 'does not prove' 'proves'
-expect_fail "bio-webapp provenance section no longer says what the check does not prove" \
-  "skills/bio-webapp/SKILL.md: section '## Shipped data provenance' lacks 'does not prove'" 1
+replace_in skills/bio-webapp/references/provenance.md 'Built copy:' 'Dist:'
+expect_fail "bio-webapp provenance reference no longer checks the built copy" \
+  "skills/bio-webapp/references/provenance.md: does not say 'built copy'" 1
+
+fresh
+replace_in skills/bio-webapp/references/provenance.md 'does not prove' 'proves'
+expect_fail "bio-webapp provenance reference no longer says what the check does not prove" \
+  "skills/bio-webapp/references/provenance.md: does not say 'does not prove'" 1
+
+fresh
+replace_in skills/bio-webapp/references/accessibility-theming.md 'Swap test' 'Restyle test'
+expect_fail "bio-webapp accessibility reference loses the swap test" \
+  "skills/bio-webapp/references/accessibility-theming.md: does not say 'Swap test'" 1
+
+fresh
+rm "$w/skills/bio-webapp/references/provenance.md"
+expect_fail "bio-webapp provenance reference file is missing" \
+  "skills/bio-webapp/references/provenance.md: file is missing"
+
+fresh
+drop_line skills/bio-webapp/SKILL.md '^- .*references/accessibility-theming[.]md'
+expect_fail "bio-webapp body loses its pointer to the accessibility reference" \
+  "skills/bio-webapp/SKILL.md: missing the pointer to references/accessibility-theming.md" 1
+
+fresh
+printf 'Use pnpm instead.\n' >> "$w/skills/bio-webapp/SKILL.md"
+expect_fail "dropped pnpm option comes back into the bio-webapp body" \
+  "skills/bio-webapp/SKILL.md: still contains 'pnpm'" 1
+
+fresh
+printf 'Serve it from a _headers file.\n' >> "$w/skills/bio-webapp/references/deploy.md"
+expect_fail "dropped headers-file variant comes back into the deploy reference" \
+  "skills/bio-webapp/references/deploy.md: still contains '_headers'" 1
+
+fresh
+printf 'Verified on a scratch app (extra): all green.\n' >> "$w/skills/bio-webapp/SKILL.md"
+expect_fail "a run log comes back into the bio-webapp body" \
+  "skills/bio-webapp/SKILL.md: still contains 'scratch'" 1
+
+fresh
+printf 'A meta tag cannot cover framing.\n' >> "$w/skills/bio-webapp/SKILL.md"
+expect_fail "the Pages meta-tag weakness is restated in the bio-webapp body" \
+  "skills/bio-webapp/SKILL.md: still contains 'cannot cover framing'" 1
+
+fresh
+printf "Policy: default-src 'self'.\n" >> "$w/skills/bio-webapp/references/deploy.md"
+expect_fail "the CSP policy is restated in the deploy reference" \
+  "skills/bio-webapp/references/deploy.md: still contains 'default-src'" 1
 
 fresh
 mkdir "$w/.claude"
