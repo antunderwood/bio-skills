@@ -57,4 +57,5 @@ if grep -rnIiE -e '\bseven (kinds|workflows)' -e '\b27 (small|agent|skills)' -e 
 grep -q '^1\. Read `.bio-skills.yaml`.*Web app, Package, Rust tool and Pipeline.*record that no config exists' skills/bio-grill/SKILL.md || { echo "bio-grill Phase 0 does not say what to do for Web app, Package, Rust tool and Pipeline without .bio-skills.yaml (suggest /bio-setup, else continue as restricted and record that no config exists)"; fail=1; }
 grep -q 'For a new Package, Rust tool, Pipeline or Web app, skip the question and say "full (light does not apply)"' skills/bio-grill/SKILL.md || { echo "bio-grill Phase 1 step 3 does not list Web app among the full-only workflows"; fail=1; }
 grep -q '^- Workflow: .*| Web app (and order' skills/bio-grill/references/scoping-note.md && grep -q '^- Next command: .*/bio-spec (.*Web app' skills/bio-grill/references/scoping-note.md || { echo "scoping-note template does not list Web app as a workflow or /bio-spec as its next command"; fail=1; }
+grep -q '^\*\*Web app:\*\* Read the `bio-webapp` skill' skills/bio-grill/SKILL.md || { echo "bio-grill Web app checklist does not tell the agent to read the bio-webapp skill"; fail=1; }
 exit $fail
