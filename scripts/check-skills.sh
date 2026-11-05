@@ -14,4 +14,10 @@ grep -q '^\*\*Web app:\*\*' skills/bio-grill/SKILL.md || { echo "bio-grill Phase
 grep -q '`webapp`' skills/bio-setup/SKILL.md || { echo "bio-setup does not list the webapp project type"; fail=1; }
 grep -q 'webapp' skills/bio-setup/references/bio-skills.template.yaml || { echo "setup template does not mention webapp"; fail=1; }
 grep -qi '^| .*web app.* | `/bio-grill`' skills/bio-router/SKILL.md || { echo "bio-router has no web app row"; fail=1; }
+[ -f skills/bio-webapp/SKILL.md ] || { echo "bio-webapp skill is missing"; fail=1; }
+grep -qi '^## .*egress' skills/bio-webapp/SKILL.md || { echo "bio-webapp does not describe the network-egress test"; fail=1; }
+grep -q '^## Layout' skills/bio-webapp/SKILL.md && grep -q 'lock file' skills/bio-webapp/SKILL.md || { echo "bio-webapp has no Layout section or does not mention the lock file"; fail=1; }
+for s in 'Content-Security-Policy' 'provenance' 'oracle' 'privacy statement'; do
+  grep -qi "$s" skills/bio-webapp/SKILL.md || { echo "bio-webapp does not mention: $s"; fail=1; }
+done
 exit $fail
