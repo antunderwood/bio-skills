@@ -58,8 +58,20 @@ One Playwright test runs against the built app (`vite preview`), loads a fixture
 
 - Fixtures are small, hand-written or simulated, with a README recording provenance and the expected values worked out by hand (`bio-fixtures`). Never real restricted data (`bio-data-policy`).
 - Expected values for parsers and scores come from an independent oracle: hand calculation, or a Python or Rust reference tool run on the same fixture. Never recompute the value with the code under test. Write boundary cases by hand: first base, last base, strand flips, empty file, malformed line.
-- Shipped precomputed data files carry provenance (tool, version, reference build, date, checksum), shown in the app (`bio-repro`).
+- Shipped precomputed data files carry provenance (tool, version, reference build, date, checksum), shown in the app (`bio-repro`). See Shipped data provenance below.
 - Unit tests only where an oracle exists; no tests of React components alone.
+
+## Shipped data provenance
+
+A data file the app ships (in `public/`, served from the app's own origin so the CSP and egress test are unaffected) sits beside a provenance JSON with `file`, `tool`, `version`, `build`, `date` and `sha256`. The app fetches the JSON and shows the values next to the results, with the checksum in full.
+
+- Vitest: the recorded checksum equals the SHA-256 of the file on disk (`node:crypto`), and the record has every field.
+- Playwright: the page shows each value, and the expected checksum is computed in the test from the file, not read back from the JSON.
+- Prove it can fail: change one byte of the data file without updating the record; both tests must go red. Restore, and see both green.
+- The hash is an integrity check against accidental drift, not a signature; do not describe it as tamper-proofing.
+- Reviewers check this on the scientific axis (`bio-review`).
+
+Verified on a scratch app (provenance): a 2-line BED with a hand-written provenance JSON passed 2 Vitest cases and 1 Playwright test; the full scratch suite was 23 Vitest and 5 Playwright tests, all green. Changing one coordinate in the data file without touching the record turned the checksum Vitest case and the Playwright test red; restoring turned both green. The Playwright test was written before the display existed, but was not run red before the display was added; the red evidence is the mutation. Chromium via Playwright, Node only for the checksum.
 
 ## Differential tests
 

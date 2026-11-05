@@ -27,3 +27,11 @@
 - [ ] Filtering applied in the stated order (e.g. before vs after normalisation)
 - [ ] Results would survive the sentence a methods section would say about them
 - [ ] Data policy respected in code, tests, fixtures, logs and PR text
+
+### Web app items (when the diff touches a web app, `bio-webapp`)
+- [ ] Coordinates: one boundary module owns base convention and strand; displayed positions equal the hand-verified strings in the fixture README; no second position-to-pixel mapping
+- [ ] Build and contigs: the accepted build and contig set are declared and shown before upload; a wrong build or contig style is rejected with a one-line error, never mapped silently
+- [ ] Provenance: every shipped data file records tool, version, build, date and checksum, shows them in the app, and a test fails if the checksum differs from the file (`bio-repro`)
+- [ ] Egress: the egress test covers request and console events, the offline check and the visible privacy statement, and it was shown to fail on a deliberate third-party fetch, with the CSP present and absent
+- [ ] Fixtures are hand-written, simulated or public, with provenance; no real restricted records in tests, screenshots or shipped data files (`bio-data-policy`)
+- [ ] Expected values come from an independent oracle, not from the code under test
