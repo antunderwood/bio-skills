@@ -6,7 +6,9 @@ disable-model-invocation: true
 
 # bio-handoff
 
-Write `docs/handoff/YYYY-MM-DD-<slug>.md` (or a comment on the relevant GitHub issue if the user prefers) with:
+Run this skill only when the user asks for it by name.
+
+Write `docs/handoff/YYYY-MM-DD-<slug>.md` (or a comment on the relevant tracker issue if the user prefers) with:
 
 1. **Goal** in one sentence and links to spec, tickets, ADRs.
 2. **State:** what is done (commits, PRs), what is in progress (branch, failing test name), what is next.

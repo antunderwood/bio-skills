@@ -16,6 +16,7 @@ Most wrong-but-plausible bioinformatics results come from a convention crossing 
 5. **IDs:** join on stable IDs, not symbols. When the only key is a symbol (a published table, for example), record the symbol source and date, fall back to coordinates with a stated overlap rule, report unmapped and one-to-many genes, and exclude the unmapped from denominators. Decide whether versions (`.12`) are kept or stripped and do it in one place.
 6. **Quantities carry units** in names or types: `depth`, `fraction`, `phred`, `log2fc`, `tpm`, `bp`.
 7. **Every conversion has a round-trip test** and a hand-checked example at the edges (position 1, last base of a contig, zero-length interval, minus strand).
+8. **Tables are conventions too.** State the orientation (features by samples or the reverse), the header and ID columns, any summary rows (for example `__no_feature` rows in count tables), and the units, and test the reader on each.
 
 ## SAM flags
 

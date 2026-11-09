@@ -1,13 +1,14 @@
 # .bio-skills.yaml : read by every bio-* skill. Missing file = restricted.
 version: 1
 
-project_types: [python-package]     # python-package | r-package | rust-tool | nextflow-pipeline | snakemake-pipeline | analysis | figures | webapp
-languages: [python]                 # python | r ; used by analysis and figures
+project_types: [python-package]     # python-package | r-package | rust-tool | nextflow-pipeline | snakemake-pipeline | analysis | figures | webapp | other
+languages: [python]                 # any value: python and r have stack skills; others follow references/stack-contract.md (analysis, figures and other)
 
 data_policy: restricted             # restricted | open  (see docs/adr/0001-data-policy.md)
 
-github:                           # write `github: none` (the bare value) if the repo has no remote
-  repo: owner/name
+tracker:                          # where specs and tickets live; verbs in references/trackers.md. An older `github:` block is read as kind github, `github: none` as files
+  kind: github                    # github | gitlab | files
+  project: owner/name             # OWNER/REPO or GROUP/NAMESPACE/REPO; omit for files
   labels:
     spec: "bio:spec"
     ticket: "bio:ticket"
@@ -16,12 +17,13 @@ github:                           # write `github: none` (the bare value) if the
     ready_for_agent: "bio:ready-for-agent"
     science_review: "bio:science-review"
 
-reference:                        # or `reference: none` for organism-agnostic tools; a list of entries with `role: paper | input` for Reproduction
-  organism: Homo sapiens
-  assembly: GRCh38                  # exact assembly name
+reference:                        # the versioned thing the data is read against; or `reference: none`; a list of entries with `role: paper | input` for Reproduction
+  kind: genome                      # genome | database | none
+  organism: Homo sapiens            # genome only
+  assembly: GRCh38                  # genome: exact assembly name; database: its name
   source: GENCODE                   # GENCODE | Ensembl | RefSeq | UCSC | other
   release: "46"
-  contig_style: chr                 # chr | bare | other (for example a single accession-named contig)
+  contig_style: chr                 # genome only: chr | bare | other (for example a single accession-named contig)
 
 paths:
   glossary: GLOSSARY.md
@@ -33,11 +35,14 @@ paths:
 science_reviewer: "@handle"         # set per repo by bio-setup; "none" is the recommendation for solo or scratch repos (with a warning)
 science_reviewer_backup: "@handle"  # used when the primary reviewer is away
 
-r:
-  bioconductor_release: "3.xx"      # pinned at setup to the release current then; see docs/adr/0002
+r:                                  # R projects only; omit otherwise
+  bioconductor_release: "3.xx"      # only if Bioconductor is used; see docs/adr/0002
   r_version: "4.x"
+  cran_snapshot: "YYYY-MM-DD"       # CRAN-only R projects
 
-executors: [local]                  # pipelines support local by default; others added by ADR
+execution:                          # pipelines and heavy analyses
+  where: local                      # local | slurm | lsf | sge | cloud | other
+  containers: docker                # docker | apptainer | singularity | podman | conda | none
 
 feedback_loop:
   max_seconds: 60                   # the end-to-end fixture run must finish within this

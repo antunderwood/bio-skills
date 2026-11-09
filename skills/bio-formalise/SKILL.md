@@ -6,10 +6,12 @@ disable-model-invocation: true
 
 # bio-formalise
 
+Run this skill only when the user asks for it by name.
+
 ## Steps
 
 1. **Inventory.** Read the relevant LOG.md entries, scripts, and notebooks. List the computation steps and every implicit decision (filters, thresholds, parameter values, reference versions). Each implicit decision without an ADR gets one, or a `bio:needs-human` question.
-2. **Choose the destination** with the human: a function in a package (`bio-python-package` or `bio-r-package`, matching the analysis language), a step in a pipeline (`bio-nextflow` or `bio-snakemake`), or a reproducible script with pinned environment (`bio-repro`). Recommend the lightest that meets the reuse need.
+2. **Choose the destination** with the human: a function in a package (`bio-python-package` or `bio-r-package`, matching the analysis language), a step in a pipeline (`bio-nextflow` or `bio-snakemake`), or the equivalent for another language or engine (the stack contract in `bio-setup/references/stack-contract.md`), or a reproducible script with pinned environment (`bio-repro`). Recommend the lightest that meets the reuse need.
 3. **Characterise first.** Before changing anything, capture the current outputs on a fixture as a characterisation test so formalisation does not silently change results. Under `restricted` policy, build the fixture with `bio-fixtures`; the human runs any check against real data and reports aggregates.
 4. **Find an independent oracle** (`bio-tdd`). Characterisation only proves "unchanged", not "right". Add at least one hand-verified or simulated truth test.
 5. **Restructure** with `bio-module-design`: separate I/O and convention handling from computation; pure functions for the science.

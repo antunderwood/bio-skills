@@ -20,6 +20,8 @@
 | noodles (Rust) `Position` | 1 | | `noodles_core::Position` is 1-based by type |
 | rust-htslib record `pos()` | 0 | | |
 
+Other languages: Julia and MATLAB are 1-based (Julia ranges are closed); Perl, Java and Go indexing is 0-based (Go slices are half-open); C and C++ pointer offsets are 0-based.
+
 Conversion 1-based closed → 0-based half-open: `start0 = start1 - 1`, `end0 = end1`.
 
 ## Genome builds: quick identification
@@ -30,6 +32,9 @@ Conversion 1-based closed → 0-based half-open: `start0 = start1 - 1`, `end0 = 
 | GRCh37 / hg19 | 249,250,621 | UCSC: `chr1`; Ensembl/1000G b37: `1` |
 | GRCm39 / mm39 | 195,154,279 | |
 | GRCm38 / mm10 | 195,471,971 | |
+| T2T-CHM13 v2.0 | 248,387,328 | `chr1` |
+
+This table is a seed, not a list. For any other assembly read the `.fai` or the `@SQ` lines and record the length of its first or largest contig in the repository; do not rely on memory for lengths.
 
 Mitochondrion: `chrM` (UCSC) vs `MT` (Ensembl). hg19 `chrM` is not the rCRS sequence; GRCh37 `MT` is.
 

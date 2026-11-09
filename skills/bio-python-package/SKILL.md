@@ -29,7 +29,7 @@ tests/
 - Create: `uv init --package --lib <name>`; Python version from the grill (default: the oldest still supported that the deps allow; check the end-of-life dates, for example on endoflife.date). Delete the generated `hello()` stub.
 - Add deps: `uv add pysam` (or `polars`, `numpy`); dev: `uv add --dev pytest hypothesis ruff pyright pytest-cov`.
 - Feedback loop: `uv run pytest -x -q` (keep under 60 s); add `uv run ruff check && uv run ruff format --check && uv run pyright`.
-- CI: GitHub Actions running the same commands with `uv sync --locked` on Linux and macOS for each supported Python.
+- CI: the tracker host's CI (GitHub Actions or GitLab CI) running the same commands with `uv sync --locked` on Linux and macOS (and Windows if the package claims to support it) for each supported Python.
 
 ## Conventions
 

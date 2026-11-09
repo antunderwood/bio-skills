@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # bio-figure
 
+Run this skill only when the user asks for it by name.
+
 A figure is an argument. Start from the claim, not the plot type, and never trust library defaults.
 
 Read these when a step points to them: `references/chart-forms.md` (which form for which claim), `references/figure-qc.md` (the QC checklist), `references/figqc.py` (automated checks for matplotlib), `references/venues.md` (journal sizes and formats, with verification status).
@@ -23,9 +25,9 @@ Read these when a step points to them: `references/chart-forms.md` (which form f
    **Scope the figure.** The main figure carries the claim in at most three panels and must read in about 10 seconds. QC (PCA, sample distances), robustness ranges and null checks go in a supplementary figure with the same rules. Label genes with symbols looked up from the annotation (record the source), not bare IDs or numbered references that send the reader to another panel; if no symbol exists, label the ID directly.
 3. **Plan the panels** before coding. Write `figures/<fig_id>/plan.md`: for each panel its one question, encoding, axes with units, and where the legend, threshold labels and annotations will sit. Prefer direct labels to a legend, and reserve their space in the mm grid.
 4. **Data contract.** `figures/<fig_id>/data_contract.md`: input file and producing script, columns and units, filters, n per group. One tidy table per panel. Computation and plotting live in separate scripts.
-5. **Build** with `bio-figure-craft` (matplotlib) or `bio-figure-craft-r` (ggplot2), by the language in `.bio-skills.yaml` or the grill. One deterministic script per figure, one shared style file per paper. Every number, count or label drawn on the figure comes from the table and is asserted in code.
+5. **Build** with `bio-figure-craft` (matplotlib) or `bio-figure-craft-r` (ggplot2), by the language in `.bio-skills.yaml` or the grill; for any other plotting library (Makie, D3, Observable Plot) follow this skill's rules and port the checks by hand. One deterministic script per figure, one shared style file per paper. Every number, count or label drawn on the figure comes from the table and is asserted in code.
 6. **Review loop (mandatory, at most 3 rounds).**
-   1. Render at the final mm size and open the PNG with the Read tool.
+   1. Render at the final mm size and view the PNG (open it with the agent's image-viewing tool; if the agent cannot view images, ask the human to look and report defects against the checklist).
    2. Go through `references/figure-qc.md` and list every defect, writing "none" for items that pass.
    3. Run `references/figqc.py` at the start of each round (it is cheap) and `pdffonts` on the final PDF; fix and re-render. Check a leader-line label by eye, since the script cannot judge ambiguity.
    4. Zero failures, or each remaining one waived with a reason in the legend draft.

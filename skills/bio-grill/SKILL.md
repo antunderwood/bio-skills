@@ -6,13 +6,15 @@ disable-model-invocation: true
 
 # bio-grill
 
+Run this skill only when the user asks for it by name.
+
 Reach shared understanding before anything is built, including about the things nobody has thought to ask yet. Uses `bio-grilling` (method), `bio-inspect-data` (facts from data), `bio-conventions`, and `bio-data-policy`.
 
 The output is understanding written down: a scoping note, GLOSSARY.md updates and ADR drafts. Do not start building.
 
 ## Phase 0: load context
 
-1. Read `.bio-skills.yaml`, `GLOSSARY.md`, ADRs in `docs/adr/`, earlier scoping notes in `docs/scoping/`, and open `bio:*` issues. If `.bio-skills.yaml` is missing, suggest `/bio-setup` and treat the repo as `restricted`. For Web app, Package, Rust tool and Pipeline the light path never applies, so if the user declines setup, continue as `restricted` and record that no config exists (in the scoping note). For other workflows, carry on if the user chooses the light path (Phase 1, step 3), otherwise stop until setup is done.
+1. Read `.bio-skills.yaml`, `GLOSSARY.md`, ADRs in `docs/adr/`, earlier scoping notes in `docs/scoping/`, and open issues carrying the repo's `tracker.labels` (none with the `files` tracker). If `.bio-skills.yaml` is missing, suggest `/bio-setup` and treat the repo as `restricted`. For Web app, Package, Rust tool and Pipeline the light path never applies, so if the user declines setup, continue as `restricted` and record that no config exists (in the scoping note). For other workflows, carry on if the user chooses the light path (Phase 1, step 3), otherwise stop until setup is done.
 2. Restate the request in one sentence using GLOSSARY.md terms. If a term is ambiguous, pin it now.
 
 ## Phase 1: classify the task
@@ -27,9 +29,9 @@ A repo's project type (from `/bio-setup`) is not the same as the task's workflow
 
 | The task is mainly... | Workflow | Next command after grilling |
 | --- | --- | --- |
-| Reusable library or CLI in Python or R | Package | `/bio-spec` |
+| Reusable library or CLI, in any language | Package | `/bio-spec` |
 | A new fast or memory-lean tool in Rust, or a port of an existing tool to Rust | Rust tool | `/bio-spec` |
-| Chaining tools over many samples, rerunnable | Pipeline (Nextflow or Snakemake) | `/bio-spec` |
+| Chaining tools over many samples, rerunnable | Pipeline (Nextflow, Snakemake or another engine) | `/bio-spec` |
 | Answering a question whose answer shape is unknown | Analysis | `/bio-explore` |
 | Turning a result into a figure for others | Figures | `/bio-figure` |
 | Changing code that already exists (bug fix, refactor, extension) in any stack | Maintenance | `/bio-spec`, or `/bio-tickets` directly for a small fix (one file, no output-format change, under about 30 changed lines) |
@@ -54,7 +56,7 @@ For small, self-contained, low-stakes work. It keeps the data policy and a writt
 Checklists only find what someone anticipated. This phase looks for what nobody has thought of. Do the lookups yourself first, then ask only about what remains. Aim for at most ten questions in this phase; record everything else as a finding.
 
 0. **Premise check.** If the request cites an issue, bug or claim, re-run it against the current code and read the issue's current state and last comments. If it is closed, declined, already fixed or no longer reproduces, say so and re-scope before anything else.
-1. **Prior art (always, proportionate).** Search the registries that fit the task before anything is built, and record which you skipped and why. For Maintenance this means: is it already fixed or tracked upstream, and which established tool could be a differential oracle (and is it valid at the edge case?). For Reproduction: the authors' code and data deposits, corrigenda, existing re-analyses, processed-data packages and supplementary files. Otherwise: bio.tools, nf-core pipelines and modules, the Snakemake workflow catalog, Bioconductor, bioconda, PyPI, crates.io, and recent papers. Report the closest two or three with version, licence, maintenance status and fit. "Use or extend an existing tool" is a valid outcome; recommend it when it fits.
+1. **Prior art (always, proportionate).** Search the registries that fit the task before anything is built, and record which you skipped and why. For Maintenance this means: is it already fixed or tracked upstream, and which established tool could be a differential oracle (and is it valid at the edge case?). For Reproduction: the authors' code and data deposits, corrigenda, existing re-analyses, processed-data packages and supplementary files. Otherwise: bio.tools, nf-core pipelines and modules, the Snakemake workflow catalog, Bioconductor, bioconda, PyPI, crates.io, the registry of the language or engine in use (CPAN, Julia General, Maven, npm, Dockstore, WorkflowHub), and recent papers. Report the closest two or three with version, licence, maintenance status and fit. "Use or extend an existing tool" is a valid outcome; recommend it when it fits.
 2. **Data surprises.** Run `bio-inspect-data` on the real inputs (within the data policy). Report anything that contradicts the request or config, including whether a newer release of a named dataset or reference exists: build, contig naming, encodings, sample sheet against files, batch by condition.
 3. **Consumers.** Who or what uses the output, and what breaks for them if the format, units or conventions are off? Downstream tools, collaborators, a paper, a clinical-adjacent report?
 4. **Cost of being wrong.** If the result is wrong and nobody notices, what happens? This sets how strong the oracle must be and whether a human scientific reviewer is required.
@@ -82,17 +84,21 @@ Grill through the checklist for the chosen workflow, skipping anything already s
 
 **Package, Python:** public API (functions and types users import); CLI or library or both; supported Python versions; heavy dependencies to avoid; distribution (PyPI, bioconda).
 
+**Package, other language:** public API; CLI or library or both; supported runtime versions, test framework, formatter and linter, lockfile and environment, distribution channel and CI (the stack contract in `bio-setup/references/stack-contract.md`).
+
 **Package, R:** exported functions and the Bioconductor classes they take and return; R and Bioconductor release; target (GitHub only, CRAN, or Bioconductor); heavy dependencies to avoid.
 
 **Rust tool:** new tool or port; if a port, the reference tool and version whose behaviour we must match, and where we intend to differ; the parity target per behaviour (exact, within tolerance, divergence); what counts as well-formed input (what the reference accepts, not only what the spec allows) and the malformed-input policy; where a benchmark input will come from; I/O crates (noodles, rust-htslib); threading model; target platforms. Changing an existing Rust codebase is the Maintenance workflow.
 
-**Pipeline, Nextflow:** stages and the tools for each; which nf-core modules to reuse; sample sheet schema; executors (local is the default; anything else needs an ADR); containers (Docker, Singularity, Wave); resume behaviour; the test profile's data.
+**Pipeline, Nextflow:** (see `references/pipeline-contract.md` for the rules shared with every engine) stages and the tools for each; which nf-core modules to reuse; sample sheet schema; where it will run and the container engine (the `execution` block: local, Slurm or cloud; Docker, Apptainer, Podman, conda or none); resume behaviour; the test profile's data.
 
-**Pipeline, Snakemake:** rules and the tool for each; which Snakemake wrappers to reuse; config and sample sheet schemas; execution profiles (local is the default; anything else needs an ADR); conda envs vs containers; the `.test` data. If the engine is not yet chosen, that is the first question and an ADR.
+**Pipeline, other engine (WDL, CWL, Galaxy, Make):** the engine and its runner; stages and the tool for each; sample sheet and parameter schema; where it will run and the container engine; the test data. Follow `references/pipeline-contract.md`.
 
-**Analysis:** language (Python, R, or both, and which steps in which); the question as a falsifiable statement; experimental design (conditions, replicates, batches, confounders); statistical model and multiple-testing correction; what result would change the conclusion; how much is exploratory vs confirmatory; replicates per group and whether the design can detect the expected effect; for machine-learning questions, how train and test are split (leakage by homology, chromosome or patient). Keep this short: `/bio-explore` continues it.
+**Pipeline, Snakemake:** rules and the tool for each; which Snakemake wrappers to reuse; config and sample sheet schemas; where it will run and how software is deployed (the `execution` block: local, Slurm or cloud; conda, Apptainer, container or none); conda envs vs containers; the `.test` data. If the engine is not yet chosen, that is the first question and an ADR.
 
-**Figures:** language (matplotlib or ggplot2); the single claim each figure supports; the journal and its size limits (mm) and font rules; colour-blind-safe palette; which statistics are shown and how; source data requirements. Keep this short: `/bio-figure` continues it.
+**Analysis:** language (Python, R, another, or several, and which steps in which); the question as a falsifiable statement; experimental design (conditions, replicates, batches, confounders); statistical model and multiple-testing correction; what result would change the conclusion; how much is exploratory vs confirmatory; replicates per group and whether the design can detect the expected effect; for machine-learning questions, how train and test are split (leakage by homology, chromosome or patient). Keep this short: `/bio-explore` continues it.
+
+**Figures:** language and library (matplotlib and ggplot2 have craft skills; any other follows the `bio-figure` rules by hand); the single claim each figure supports; the journal and its size limits (mm) and font rules; colour-blind-safe palette; which statistics are shown and how; source data requirements. Keep this short: `/bio-figure` continues it.
 
 **Web app:** Read the `bio-webapp` skill before asking, since its rules shape the questions. Static and client-side only, with no backend; user data never leaves the browser (record this as an ADR during the grill, `Kind: engineering`, status `proposed`; if the repo has no `docs/adr` yet, create it and write the ADR from `skills/bio-setup/references/adr-template.md`; a later proposal for a backend supersedes that ADR instead of quietly changing the app). The kind: results explorer (shipped, precomputed public data) or public calculator (small file or typed values computed in the browser); an internal operations app or a large indexed input (BAM, CRAM, bigWig) is out of scope for this workflow. Inputs: formats (BED, TSV or CSV, VCF, JSON), size limit (about 50 MB parsed in memory), and what is shipped versus user-supplied. Every position the app shows or accepts: genome build, coordinate convention, contig naming and strand. A data contract for each table or view. Prior art: existing browsers and calculators. Genome view: custom Canvas or SVG, or tables and charts only. Theming: neutral defaults or a brand tokens file. Hosting: host-agnostic static output, GitHub Pages by default. How "no user data leaves the browser" will be proved (a network-egress test). Keep this short: `/bio-spec` continues it.
 

@@ -94,6 +94,10 @@ What was simulated and what was not:
 - Nothing was built: `/bio-spec`, `/bio-tickets` and `/bio-implement` were not run on any of the four.
 - The six fixes were not re-run. The checks only confirm that the statements are present in the right files, not that an agent now behaves differently.
 
+## Generalisation review, 9 Nov 2026
+
+All 28 skills were audited for hard-coded assumptions (language, engine, tracker, compute, data type, agent, platform, regulation) and generalised: project type `other` with a stack contract, a tracker adapter (GitHub, GitLab, files), an engine-neutral pipeline contract, an `execution` block, a versioned `reference` of kind genome, database or none, and harness-neutral wording. One simulated agent run followed the revised skills as a Perl, GitLab, Slurm and Apptainer user (no Docker, no GitHub) on the pasilla count table. It built a count-QC tool with 54 passing tests and an awk and Python differential check, and found the skills followable, with these gaps that were then fixed: a declared GitLab tracker was downgraded to files when the repo had no remote yet, `open` and `restricted` recommendations could conflict, no language-registry prior art, no guidance for dependency-free tools, stdout-only tools or missing lint tools, and thin tracker notes (project path, creation order, labels). Not tested: the GitLab write commands against a real project, any Slurm or Apptainer step, Julia, WDL or CWL, and agents other than Claude Code.
+
 ## Fixes applied (text changes to the skills)
 
 - `bio-grill`: premise check, proportionate prior art per kind, skip questions the request already answers, small-fix routing, design power and split leakage.

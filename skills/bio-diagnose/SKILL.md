@@ -11,6 +11,7 @@ Once there is a signal that reliably catches the bug, the rest is narrowing down
 
 1. **Signal.** A single command that prints PASS or FAIL for the bug, in seconds. For wrong results: compare against an oracle (hand-computed value, reference tool output, known truth). For crashes: the failing invocation. For performance: a timed run with a threshold.
 2. **Minimise the input**, keeping the signal failing:
+   - Other data: bisect by sample, batch, feature range or record range.
    - Genomic: bisect regions (`samtools view f.bam chr1:1-50000000`, then halve), then reads (`samtools view -s`), then a single record.
    - Samples: drop samples until one remains.
    - Pipelines: run the single failing process with its `.command.sh` in the work directory.
