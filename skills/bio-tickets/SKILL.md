@@ -33,5 +33,5 @@ Run this skill only when the user asks for it by name.
    - analysis and reproduction: not ticketed by default; use `/bio-explore`. Ticket only the formalisation work.
    - figures: one ticket per figure, plus one for shared style.
    - other language or engine: tracer (the entry point reads a fixture and writes output) → core logic on a hand fixture → invariants or property tests → edge inputs → performance on realistic size → distribution, following `bio-setup/references/stack-contract.md`.
-4. Ask for approval, then create the tickets in dependency order (tracker verbs `create an issue` and `link parent and blockers`) with the `bio:ticket` label and `Part of:` and `Blocked by:` references. Label tickets without open blockers `bio:ready-for-agent`.
+4. Ask for approval, then create the tickets in dependency order (tracker verbs `create an issue` and `link parent and blockers`) with the `bio:ticket` label and `Part of:` and `Blocked by:` references (use the tracker's own issue numbers, which are not the ticket numbers in your table: the spec is usually #1). Label tickets without open blockers `bio:ready-for-agent`.
 5. Post a checklist comment on the spec issue linking all tickets.

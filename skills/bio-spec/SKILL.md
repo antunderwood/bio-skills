@@ -38,7 +38,7 @@ Write the issue body with exactly these sections:
 1. Show the draft in chat and ask for approval (publishing changes the remote tracker).
 2. Create the spec issue (tracker verb `create an issue`, `references/trackers.md`) titled "Spec: <outcome>" with the `bio:spec` label.
 3. If scientific decisions need sign-off, add the `bio:science-review` label. Do not mention or assign anyone unless the user asks.
-4. Link the ADRs and GLOSSARY.md changes. Commit those files on a branch named `spec/<short-name>` and land it through a review request (tracker verb `open a review request`), or merge it locally with the `files` tracker.
+4. Link the ADRs and GLOSSARY.md changes. Commit those files on a branch named `spec/<short-name>` and land it through a review request (tracker verb `open a review request`), or merge it locally with the `files` tracker. With a `github` or `gitlab` kind but no remote yet, merge it locally, print the review-request command with the project path, and say that it needs a pushed branch.
 5. Suggest `/bio-tickets` next.
 
 ## Rules

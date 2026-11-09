@@ -18,7 +18,7 @@ description: Build small, checkable test fixtures for bioinformatics code: hand-
 ## Rules
 
 1. **Size:** each fixture under 1 MB, whole fixture directory under 20 MB unless the user approves. Tracer-bullet runs finish within `feedback_loop.max_seconds`.
-2. **Generated, not hand-edited binaries.** Store the text source and a small generator script in any language (for example `make_fixtures.py` or `.sh`) that rebuilds BAM/CRAM/BCF/indexes deterministically with a fixed seed.
+2. **Generated, not hand-edited binaries.** Store the text source and a small generator script in any language (for example `make_fixtures.py` or `.sh`) that rebuilds BAM/CRAM/BCF/indexes (or FASTQ from text with deterministic compression such as `gzip -n`) with a fixed seed.
 3. **Truth beside data.** Every simulated fixture ships its truth (`truth.vcf`, `truth_counts.tsv`) and a README of how it was made.
 4. **Provenance:** `tests/fixtures/README.md` lists each fixture: kind, source/accession, licence, generator command, what it is meant to exercise. Fixtures under about 200 bytes may live inline in the test with provenance in the docstring; in Maintenance follow the repo's existing test layout.
 5. **Edge cases on purpose:** include minus-strand features, a contig with `chr` and one without if naming is under test, a zero-length interval, a multi-allelic site, an unmapped read, a duplicate, a read spanning an exon junction, as relevant.

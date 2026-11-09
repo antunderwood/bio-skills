@@ -5,6 +5,8 @@ project_types: [python-package]     # python-package | r-package | rust-tool | n
 languages: [python]                 # any value: python and r have stack skills; others follow references/stack-contract.md (analysis, figures and other)
 
 data_policy: restricted             # restricted | open  (see docs/adr/0001-data-policy.md)
+# data_policy_overrides:            # optional: path to policy, for example a public test folder in a restricted repo
+#   tests/: open
 
 tracker:                          # where specs and tickets live; verbs in references/trackers.md. An older `github:` block is read as kind github, `github: none` as files
   kind: github                    # github | gitlab | files
@@ -41,7 +43,7 @@ r:                                  # R projects only; omit otherwise
   cran_snapshot: "YYYY-MM-DD"       # CRAN-only R projects
 
 execution:                          # pipelines and heavy analyses
-  where: local                      # local | slurm | lsf | sge | cloud | other
+  where: local                      # local | slurm | lsf | sge | cloud | other; a list if the work runs in more than one place
   containers: docker                # docker | apptainer | singularity | podman | conda | none
 
 feedback_loop:

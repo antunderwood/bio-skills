@@ -18,6 +18,8 @@ Most wrong-but-plausible bioinformatics results come from a convention crossing 
 7. **Every conversion has a round-trip test** and a hand-checked example at the edges (position 1, last base of a contig, zero-length interval, minus strand).
 8. **Tables are conventions too.** State the orientation (features by samples or the reverse), the header and ID columns, any summary rows (for example `__no_feature` rows in count tables), and the units, and test the reader on each.
 
+If a tool has no coordinates (for example read-level QC metrics), say "no coordinate boundary here" and check the remaining conventions: units, fractions against percentages, and what is in each denominator.
+
 ## SAM flags
 
 - Bits: 0x1 paired, 0x2 proper pair, 0x4 unmapped, 0x8 mate unmapped, 0x10 reverse, 0x20 mate reverse, 0x40 read 1, 0x80 read 2, 0x100 secondary, 0x200 QC fail, 0x400 duplicate, 0x800 supplementary.

@@ -25,7 +25,7 @@ When the code compares calls with a truth set, settle these before building: con
 ## Loop
 
 1. **Pick the next vertical slice** from the ticket. Agree the seam (public function, CLI, or Nextflow process).
-2. **Red:** write one failing test at the seam with oracle-derived expected values. Run it; confirm it fails for the right reason.
+2. **Red:** write one failing test at the seam with oracle-derived expected values. Run it; confirm it fails for the right reason. If the slice needs no new code because the tracer was already general, a test that passes first time is acceptable when a deliberate mutation turns it red.
 3. **Green:** the simplest code that passes. Run the whole suite plus the feedback-loop command. If the suite is already red (for example it needs downloaded data), record the baseline failure set before changing anything and assert the same set afterwards. The feedback-loop command must override pytest `addopts` or `testpaths` that widen its scope.
 4. **Refactor** with the tests green. Apply `bio-module-design`.
 5. **Edges, every time a slice touches coordinates or sequences:** first base of a contig, last base, zero-length interval, minus strand, empty input, gzipped input, multi-allelic site, overlapping features.

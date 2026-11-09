@@ -108,7 +108,7 @@ Grill through the checklist for the chosen workflow, skipping anything already s
 
 ## Phase 4: write down and hand off
 
-1. Write `docs/scoping/YYYY-MM-DD-<slug>.md` from `references/scoping-note.md`: the request, the chosen workflow and why, prior art found, facts, risks, open questions with owners, decisions (with ADR numbers).
+1. Write `docs/scoping/YYYY-MM-DD-<slug>.md` from `references/scoping-note.md` (leave it and any ADR drafts uncommitted for `/bio-spec`, which commits them on the spec branch; with no spec step, commit them on a working branch): the request, the chosen workflow and why, prior art found, facts, risks, open questions with owners, decisions (with ADR numbers).
 2. Draft an ADR (`Kind: scientific` or `engineering`, status `proposed`) for every decision that is scientific or hard to reverse. GLOSSARY.md should already be current, because terms are written inline as they settle (`bio-grilling` steps 6 to 9); check nothing was missed.
 3. Summarise in five to ten lines and ask the user to confirm shared understanding.
 4. Recommend the next command from the Phase 1 table. Do not run it.

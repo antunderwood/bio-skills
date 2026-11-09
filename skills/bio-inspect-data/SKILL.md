@@ -15,7 +15,7 @@ The table covers common genomic formats. For any other format (single-cell objec
 | --- | --- | --- |
 | SAM/BAM/CRAM | Assembly via `@SQ` lengths (chr1 = 248,956,422 in GRCh38; 249,250,621 in GRCh37), contig style, sort order (`@HD SO`), aligner and version (`@PG`), read groups count | `samtools view -H f.bam \| grep -v '^@RG'`; `samtools idxstats f.bam \| head`; `samtools flagstat f.bam` |
 | CRAM | Reference required and its MD5s (`@SQ M5`) | header as above |
-| FASTQ | Quality encoding (min char `!` → Phred+33), read length distribution, paired file count match if paired, UMI or barcode in header | `seqkit stats`, length histogram; under restricted never print records |
+| FASTQ | Quality encoding (min char `!` → Phred+33), read length distribution, paired file count match if paired (report files that are two mates of one library as such, then ask whether they are to be treated as one sample or two), UMI or barcode in header | `seqkit stats`, length histogram; under restricted never print records |
 | VCF/BCF | `##reference`, `##contig` lengths, `INFO`/`FORMAT` definitions, caller and version, sample count (not names), normalisation state | `bcftools view -h f.vcf.gz \| grep '^##'`; `bcftools query -l f.vcf.gz \| wc -l`; `bcftools stats` |
 | BED | 0-based half-open; column count; contig style; sorted; zero-length intervals; header/track lines | `cut -f1 \| sort -u`; `awk '$3<=$2'` count |
 | GTF/GFF3 | 1-based closed; source (GENCODE, Ensembl, RefSeq) and release from header (read it cheaply with `head`, even for a large file; if only the file name gives the release, record the source as "file name"); feature types tally; gene ID versioning (`ENSG...\.N`) | `grep '^#!'`; feature-type tally |
