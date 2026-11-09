@@ -7,6 +7,8 @@ description: Rules for what an agent may read, copy, print or commit from biolog
 
 Anything you read enters the model's context and may be copied into tests, issues, commits or chat. This skill decides what is allowed.
 
+Restricted data is anything that is not public or not cleared for the agent by its owner or custodian: personal, clinical or controlled-access data, and also commercially confidential or unpublished data, whatever the species. A custodian may forbid any hosted model: then the human runs everything and reports aggregates, which is `restricted` taken to its limit.
+
 ## Determine the policy
 
 1. Read `.bio-skills.yaml` → `data_policy`.
@@ -17,7 +19,7 @@ Anything you read enters the model's context and may be copied into tests, issue
 
 Allowed into context:
 
-- File headers and metadata: SAM/BAM/CRAM `@SQ`, `@RG` (without SM values), `@PG`; VCF `##` meta lines and column names (without sample names); GTF/GFF source and feature-type tallies; schema of tables.
+- File headers and metadata: SAM/BAM/CRAM `@SQ`, `@RG` (without SM values), `@PG`; VCF `##` meta lines and column names (without sample names); GTF/GFF source and feature-type tallies; schema of tables; and the equivalent metadata-only view of any other format (column names of an h5ad `.obs`, an mzML header, OME-TIFF metadata).
 - Aggregate numbers: record counts, contig lists, length distributions, quality-encoding detection, summary statistics over at least 20 samples.
 - Outputs of tools run locally, if reduced to aggregates before printing.
 

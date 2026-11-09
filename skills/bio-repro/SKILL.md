@@ -7,7 +7,7 @@ description: Reproducibility discipline for bioinformatics: pinned environments,
 
 ## Environments
 
-| Project type | Pin with |
+| Project type | Pin with (the language's native lockfile; these are the supported stacks) |
 | --- | --- |
 | python-package | `uv.lock` committed; `requires-python` set; CI runs `uv sync --locked` |
 | r-package | `renv.lock` committed (records R, CRAN and Bioconductor versions); CI restores with `renv::restore()` |
@@ -15,7 +15,8 @@ description: Reproducibility discipline for bioinformatics: pinned environments,
 | nextflow-pipeline | `nextflow.config` `manifest.nextflowVersion`; every process has a pinned container (tag plus digest preferred) or a conda env with exact versions |
 | snakemake-pipeline | Snakemake version pinned in the deployment env; one pinned env per rule in `workflow/envs/` (exact versions), or wrappers pinned by tag; optional containerised envs |
 | webapp | `package-lock.json` committed; CI runs `npm ci`, never `npm install`; Node pinned by a committed `.nvmrc`; browser binaries for Playwright pinned through the locked `@playwright/test` version |
-| analysis / figures | uv project (`uv.lock`) for Python; `renv.lock` for R (record `sessionInfo()` with each result); external CLI tools via a pinned container or pixi/conda lockfile, named in LOG.md |
+| other language or engine | that ecosystem's native lockfile or version manager (for example `Manifest.toml`, `go.sum`, a pinned build file, `conda-lock` or `pixi.lock`), or a container pinned by digest; see `bio-setup/references/stack-contract.md` |
+| analysis / figures | uv project (`uv.lock`) for Python (or `pixi.lock` or `conda-lock` where non-Python system libraries matter, as on a shared cluster); `renv.lock` for R (record `sessionInfo()` with each result); external CLI tools via a pinned container or pixi/conda lockfile, named in LOG.md |
 
 ## References and external data
 
@@ -34,7 +35,8 @@ Any data file shipped inside an app or package (a gene list, an annotation subse
 ## Runs and outputs
 
 - Set and record seeds for anything stochastic (subsampling, UMAP/t-SNE, permutation tests, simulations).
-- Every output directory gets a `provenance.json` (or Nextflow's `pipeline_info/`): git commit, dirty flag, command, environment lock hash, reference checksums, date.
+- Every output directory gets a `provenance.json` (or Nextflow's `pipeline_info/`): git commit, dirty flag, command, environment lock hash, reference checksums, date. A tool that only prints to standard output has no output directory: it reports its version and key dependency versions on request (`--version`) instead.
+- A tool with no dependencies beyond the interpreter has an empty lock: pin the interpreter by version (or container digest) and record why the lock is empty. For an Apptainer image record the `.sif` checksum and the pinned base image.
 - Results must be regenerable from a clean clone with one documented command.
 - A reference tool used as an oracle is pinned by image digest, with its platform (an emulated platform is slower and worth a note), and the fixture sources are recorded with their upstream hashes.
 

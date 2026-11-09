@@ -14,6 +14,18 @@ _Avoid_: Orchestrator, command
 A skill the agent applies by itself when the situation calls for it, and which user-invoked skills call on.
 _Avoid_: Discipline
 
+**Stack skill**:
+A model-invoked skill holding the conventions for one language or workflow engine (for example Python package, R package, Rust tool, Nextflow, Snakemake), chosen by project type. A language with no stack skill of its own uses the generic stack skill.
+_Avoid_: Language skill, toolchain skill
+
+**Stack contract**:
+The list of things any stack must provide (layout, a fast feedback loop, test framework, lint and format, lockfile, distribution, CI), used as the generic fallback when a language or engine has no stack skill of its own.
+_Avoid_: Generic stack skill
+
+**Tracker**:
+Where specs and tickets live: GitHub, GitLab or local files, set once in `.bio-skills.yaml` and reached through a small set of verbs rather than tool-specific commands.
+_Avoid_: Remote, issue system
+
 ### Work shapes
 
 **Workflow**:
@@ -24,7 +36,7 @@ _Avoid_: Path, entry path, track
 A repo-level setting recorded by `/bio-setup` naming what the repo builds; one repo may list several and hosts tasks of any workflow.
 _Avoid_: Repo kind
 
-There are eight workflows: Package, Rust tool (new, or a port from another language), Pipeline (Nextflow or Snakemake), Analysis, Figures, Maintenance (changing existing code in any stack), Reproduction (re-deriving a published result) and Web app (a static, client-side page for biological data, with no backend).
+There are eight workflows: Package, Rust tool (new, or a port from another language), Pipeline (Nextflow, Snakemake or another engine), Analysis, Figures, Maintenance (changing existing code in any stack), Reproduction (re-deriving a published result) and Web app (a static, client-side page for biological data, with no backend).
 
 **Web app**:
 A static, client-side page that shows or computes on biological data in the browser, either a results explorer (shipped, precomputed public data) or a public calculator (a small user file processed locally); it has no backend, and user data never leaves the browser, which a network-egress test proves.
@@ -78,10 +90,10 @@ The per-repo setting, restricted unless set to open, that governs what data may 
 _Avoid_: Privacy mode, data mode
 
 **Restricted**:
-Data policy under which agents read headers and aggregates only, never records or sample identifiers.
+Data policy under which agents read headers and aggregates only, never records or sample identifiers; it covers data that is not public or not cleared for the agent, whatever the species.
 
 **Open**:
-Data policy for repos whose data is all public or non-human, under which agents may read records.
+Data policy for repos whose data is all public or cleared for the agent by its owner or custodian, under which agents may read records.
 
 ### Project language for user repos
 

@@ -14,7 +14,7 @@ workflow/
     Snakefile              # includes rules, defines `rule all`
     rules/                 # one .smk file per stage
     envs/                  # one pinned conda env per tool
-    scripts/               # Python or R scripts called by rules (script: directive)
+    scripts/               # Python, R or Julia scripts called by rules (script: directive; other languages follow bio-setup/references/stack-contract.md)
     schemas/
         config.schema.yaml
         samples.schema.yaml
@@ -39,7 +39,7 @@ results/                   # gitignored
 - **Containers:** optionally `containerize` the conda envs for HPC with Apptainer; record the choice as an ADR.
 - **References:** paths and checksums in `config.yaml` (`bio-repro`); assembly checked in the first rule that reads them (`bio-conventions`).
 - **Determinism:** same inputs give the same outputs; strip timestamps before comparing. Use `--rerun-triggers mtime` deliberately and document it if the default content-based reruns are too aggressive.
-- **Executors:** local is the supported default. Other executors (Slurm, cloud) are added only through an ADR and a profile in `profiles/<name>/config.yaml`; never hard-code cluster options in rules.
+- **Executors:** the executor and software deployment (conda, Apptainer or Singularity, container, none) are declared in `.bio-skills.yaml` `execution`, with local as the default. A declared executor (Slurm, cloud) needs a profile in `profiles/<name>/config.yaml` but no ADR; changing it later is a recorded decision. Never hard-code cluster options in rules.
 - **Data policy:** `.test` uses public or synthetic data only (`bio-fixtures`). Real runs are done by the human; under `restricted` the agent reads only the run's stats, benchmarks and aggregate QC.
 
 ## Feedback loop

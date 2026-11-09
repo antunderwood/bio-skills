@@ -1,10 +1,12 @@
 ---
 name: bio-tickets
-description: Break a bio:spec issue into tracer-bullet tickets (thin end-to-end vertical slices) published as GitHub issues with explicit blocking edges. Adapted from Pocock's to-tickets.
+description: Break a bio:spec issue into tracer-bullet tickets (thin end-to-end vertical slices) published to the tracker with explicit blocking edges. Adapted from Pocock's to-tickets.
 disable-model-invocation: true
 ---
 
 # bio-tickets
+
+Run this skill only when the user asks for it by name.
 
 ## Principles
 
@@ -15,11 +17,11 @@ disable-model-invocation: true
 - **Scientific decisions are tickets of their own** when unresolved (`bio:needs-human`), and block the slices that depend on them.
 
 - **Define the final output schema in ticket 1**, or mark transitional columns, so later tickets do not rewrite earlier tests.
-- **No remote:** write tickets as `docs/issues/NN-slug.md` with header lines `Part of:`, `Blocked by:` and `Labels:`, and treat "closed" as merged to main. Work pulled forward from a later ticket is recorded in the ticket, not only in the commit.
+- **Files tracker:** write tickets as `docs/issues/NN-slug.md` with header lines `Part of:`, `Blocked by:` and `Labels:`, and treat "closed" as merged to main. Work pulled forward from a later ticket is recorded in the ticket, not only in the commit.
 
 ## Steps
 
-1. Read the spec issue (`gh issue view <n>`), linked ADRs, and GLOSSARY.md.
+1. Read the spec issue (tracker verb `read an issue`, `bio-setup/references/trackers.md`), linked ADRs, and GLOSSARY.md.
 2. Draft the ticket list in chat as a table: number, title, slice description, oracle, blocked by.
 3. Typical shapes by project type (adapt, do not copy blindly):
    - python-package: tracer (CLI reads fixture, writes output) → core algorithm on hand fixture → property tests for invariants → edge formats (gz, CRAM, empty input) → performance on realistic size → packaging.
@@ -30,5 +32,6 @@ disable-model-invocation: true
    - maintenance (existing code, any stack): characterisation harness and `bio-module-design` survey → one ticket per behaviour change, each with a test pinning the new behaviour and an ADR if numeric output changes → changelog and `bio-repro` check. A small fix (one file, no output-format change, under about 30 changed lines) skips the spec: `/bio-grill` goes straight to `/bio-tickets` with one ticket. The `bio-module-design` survey is recorded in the scoping note, and CI wiring for the harness may be deferred to the PR.
    - analysis and reproduction: not ticketed by default; use `/bio-explore`. Ticket only the formalisation work.
    - figures: one ticket per figure, plus one for shared style.
-4. Ask for approval, then create issues in dependency order: `gh issue create --label bio:ticket --body ...` with `Part of #<spec>` and `Blocked by #<n>` lines. Label tickets without open blockers `bio:ready-for-agent`.
+   - other language or engine: tracer (the entry point reads a fixture and writes output) → core logic on a hand fixture → invariants or property tests → edge inputs → performance on realistic size → distribution, following `bio-setup/references/stack-contract.md`.
+4. Ask for approval, then create the tickets in dependency order (tracker verbs `create an issue` and `link parent and blockers`) with the `bio:ticket` label and `Part of:` and `Blocked by:` references (use the tracker's own issue numbers, which are not the ticket numbers in your table: the spec is usually #1). Label tickets without open blockers `bio:ready-for-agent`.
 5. Post a checklist comment on the spec issue linking all tickets.

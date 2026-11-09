@@ -50,7 +50,13 @@ Do not install these alongside Pocock's skills of the same purpose without decid
 
 Bio Skills is a process layer for **authoring and verifying** bioinformatics code and analyses: how work is scoped, tested against an independent oracle, recorded and reproduced. It does not teach an agent how to run DESeq2 or Seurat, and it is not a library of domain methods.
 
-Out of scope: machine-learning model development, web services with a backend, dashboards that need a server, clinical or regulated pipeline validation, HPC and cloud operation, teaching material. There is no outcome evidence yet that the skills improve results; treat this as v0.1 and tell us what breaks.
+Out of scope: machine-learning model development, web services with a backend, dashboards that need a server, clinical or regulated pipeline validation, operating HPC or cloud infrastructure, teaching material. Authoring a pipeline that will run on HPC or the cloud is in scope; running the cluster is not. There is no outcome evidence yet that the skills improve results; treat this as an early release and tell us what breaks.
+
+**What is not tied to one stack.** Any language or workflow engine can be used: Python, R, Rust, Nextflow, Snakemake and web apps have their own stack skills, and everything else follows the stack contract in `skills/bio-setup/references/stack-contract.md` and the pipeline contract in `skills/bio-grill/references/pipeline-contract.md`. Specs and tickets live in GitHub, GitLab or local files (`skills/bio-setup/references/trackers.md`; the GitLab verbs were run against a private gitlab.com project on the free tier; native blocker links need a paid tier, and self-managed hosts and Jira are untested). Pipelines declare where they run and which container engine they use under `execution` in `.bio-skills.yaml`, so a cluster with Apptainer and no Docker works. The skills were written and tested mainly on bulk short-read genomics: for other data types (single-cell, proteomics, microbiome, imaging) the process rules apply, but the domain notes are thinner.
+
+**Regulated and clinical use.** The artefacts these skills produce (a spec with a scientific contract, ADRs, an independent oracle, provenance records, a named scientific reviewer) are compatible with GxP-style documentation, but they are not a validation. Not provided: electronic signatures, audit trails, immutable approved decisions, requirement-to-test traceability, qualification protocols, or independent human validation.
+
+**Other agents and platforms.** Claude Code is the supported agent; others are best effort. The ten user-invoked skills begin "Run this skill only when the user asks for it by name", because the frontmatter key that enforces this is read only by Claude Code. Sub-agents, image viewing and question tools are used where the agent has them. On Windows use WSL2 (samtools and most bioconda tools have no native Windows build). On arm64 machines, amd64-only container images run under emulation and are slower.
 
 ## How the skills fit together
 
@@ -145,7 +151,7 @@ Composition rule: user-invoked skills may use any model-invoked skill, never ano
 
 ## Data policy
 
-`restricted` by default. Under `restricted`, agents read headers and aggregates only, never records or sample identifiers, and build fixtures from synthetic or public data. Set `data_policy: open` in `.bio-skills.yaml` only when all data in scope is public or non-human, and record the decision as an ADR.
+`restricted` by default. Under `restricted`, agents read headers and aggregates only, never records or sample identifiers, and build fixtures from synthetic or public data. Set `data_policy: open` in `.bio-skills.yaml` only when all data in scope is public or has been cleared for the agent by its owner or custodian (confidential or unpublished data is not open, whatever the species), and record the decision as an ADR.
 
 ## Licence and credit
 

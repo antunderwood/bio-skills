@@ -6,7 +6,9 @@ disable-model-invocation: true
 
 # bio-explore
 
-Spec-first does not fit work whose answer is unknown. This skill keeps exploration honest and traceable: exploration generates hypotheses, it does not confirm them. Checklists live in `references/`: `analysis-plan.md`, `robustness-checklist.md`, `setup.md`, `reproduction.md`.
+Run this skill only when the user asks for it by name.
+
+Spec-first does not fit work whose answer is unknown. This skill keeps exploration honest and traceable: exploration generates hypotheses, it does not confirm them. Checklists live in `references/`: `analysis-plan.md`, `robustness-checklist.md`, `count-data.md`, `setup.md`, `reproduction.md`.
 
 ## Status vocabulary
 
@@ -24,22 +26,22 @@ Spec-first does not fit work whose answer is unknown. This skill keeps explorati
 
 1. **Design check with a stop rule.** Cross-tabulate condition against every technical covariate (library type, lanes, depth, date, donor). Check the design matrix is full rank. If a covariate is aliased with condition, stop and report "not separable" instead of fitting; tools can drop columns silently.
 2. **Unit of replication and n.** Name the independent unit (donor, animal, culture) and n per group, and test at that unit, never per cell or read. For single-cell differential expression aggregate to pseudobulk per sample by default (a mixed model with a donor effect is a logged alternative; the literature disagrees). With 3 or fewer replicates per group, label results hypothesis-generating: modest effects are mostly missed.
-3. **Sample QC and identity** with exclusion rules written down first (library size, detected features, sex-gene concordance with metadata as a flag to investigate). Log each excluded sample and rerun with and without it.
+3. **Sample QC and identity** with exclusion rules written down first (library size, detected features, and identity checks against metadata where the data allows, for example sex markers). Log each excluded sample and rerun with and without it.
 4. **Write the analysis plan** in LOG.md from `references/analysis-plan.md` before any model is fitted. In light mode keep the first seven lines and still do sample QC and diagnostics in one line each. Every later change is logged as post hoc.
 
 ## Loop (each step)
 
 1. **Intent in LOG.md first:** hypothesis, method, what would support or refute it.
 2. **Inspect before computing** (`bio-inspect-data`). **Run** under `analysis/explore/` in the environment pinned by `bio-repro`, with seeds set.
-3. **Diagnostics before interpretation:** PCA or sample distances coloured by condition and by each technical covariate, a p-value histogram, dispersion and MA plots, outlier flags. State beforehand what a failure looks like.
+3. **Diagnostics before interpretation**, suited to the data type: always sample-level structure coloured by condition and by each technical covariate, and outlier flags; for count data also a p-value histogram, dispersion and MA plots (`references/count-data.md`). State beforehand what a failure looks like.
 4. **Controls:** known positive controls with pass criteria stated beforehand, and a negative control (a label-permutation null or a within-condition split) with the number of hits it yields. A failed control is a finding to log, not a bug to patch.
 5. **Count every comparison.** A comparison is each distinct model, filter or contrast fitted to answer the question; per-gene tests inside one fit count once. Every choice not fixed in the plan (threshold, filter, default) is logged with the alternatives and who or what chose it (you, a tool default, a paper). In full mode set a post hoc run budget in the plan and ask the human when it is reached.
-6. **Log the result** (command or cell, output path, n per group, genes or samples before and after each filter, test and design formula, software versions, seed) and mark its status. Decisions go to ADRs, or to the scoping note or LOG.md in light mode. Quick looks use `bio-figure-craft` defaults; figures for others go through `/bio-figure`.
+6. **Log the result** (command or cell, output path, n per group, features or samples before and after each filter, test and design formula, software versions, seed) and mark its status. Decisions go to ADRs, or to the scoping note or LOG.md in light mode. Quick looks use `bio-figure-craft` defaults; figures for others go through `/bio-figure`.
 
 ## Robustness and reporting
 
 - Run the fixed robustness set from the plan and report the range, not one number: leave-one-unit-out (drop the independent unit: a donor or cell line in a paired design, a sample otherwise), one alternative filter, with and without the technical covariate, and (when the result matters) one alternative method. Details in `references/robustness-checklist.md`.
-- Keep the expression filter independent of the test statistic, and set the adjusted-p cutoff equal to the FDR you report. Test against a stated minimum effect rather than filtering on observed fold change afterwards. Rank and plot shrunken fold changes, and say so (and state that the p-value is from the unshrunken test); give any gene set chosen for display a minimum mean count, since low-count genes shrink unpredictably.
+- Keep any feature filter independent of the test statistic, and set the adjusted-p cutoff equal to the FDR you report. Test against a stated minimum effect rather than filtering on the observed effect afterwards. For count data, fold-change shrinkage and display-set rules are in `references/count-data.md`.
 - Do not report p-values for features chosen with the same data (genes that define a cluster, then tested between clusters).
 - Report effect sizes with intervals. Never write "no effect" from a non-significant result: write "inconclusive" unless the interval excludes effects of interest.
 - State the conclusion's stability across the robustness set, not your own confidence, and put a fragile result in the first line of the summary. A fragile headline count with the conclusion and controls intact is reported with its range, not escalated.
@@ -59,7 +61,7 @@ When a result matters (goes in a paper, is reused, or feeds a pipeline), suggest
 ```markdown
 ## YYYY-MM-DD: <short title>
 - Plan reference / hypothesis:
-- Method / command, design formula, filters (genes or samples before and after):
+- Method / command, design formula, filters (features or samples before and after):
 - n per group (independent units), software versions, seed:
 - Result (path), effect size with interval:
 - Robustness range and stability statement:

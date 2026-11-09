@@ -12,7 +12,7 @@ Three differences drive every adaptation:
 - **The oracle problem.** If the agent writes both the code and the expected test values from one misunderstanding, the tests confirm the misunderstanding. Every test needs a source of truth independent of the implementer.
 - **Data policy.** Agents read data into a model's context. Controlled-access human data must never get there, so every data-touching skill checks a per-repo `data_policy`, restricted by default.
 
-The set covers eight kinds of work, called workflows: Python or R packages, Rust tools (new or ported), Nextflow or Snakemake pipelines, bespoke analyses, publication figures, maintenance of existing code, reproduction of published results, and static client-side web apps for biological data. It assumes GitHub Issues for planning, uv + pytest + ruff for Python, renv + testthat + Bioconductor for R, matplotlib or ggplot2 for figures, nf-core style (not strict compliance) for Nextflow, and workflow catalog style for Snakemake, and a wider group of users, so defaults are strict and every skill explains itself.
+The set covers eight kinds of work, called workflows: packages in any language (Python, R and Rust have stack skills; others follow the stack contract), Rust tools (new or ported), pipelines in Nextflow, Snakemake or another engine, bespoke analyses, publication figures, maintenance of existing code, reproduction of published results, and static client-side web apps for biological data. It assumes a tracker (GitHub, GitLab or local files) for planning, uv + pytest + ruff for Python by default (pixi or conda where needed), renv + testthat + Bioconductor for R, matplotlib or ggplot2 for figures, nf-core style (not strict compliance) for Nextflow, and workflow catalog style for Snakemake, and a wider group of users, so defaults are strict and every skill explains itself.
 
 Like the original, there is no evidence base yet beyond experience. Section 10 proposes how to measure whether it helps.
 
@@ -93,7 +93,7 @@ Every workflow below rests on five repo artefacts that `/bio-setup` creates once
 | `GLOSSARY.md` | Glossary seeded with overloaded bio terms (sample, library, read, fragment, depth, coverage, variant, allele, genotype, count) | `/bio-grill`, `/bio-explore` |
 | `docs/adr/` | One file per scientific, engineering or data-policy decision; doubles as the methods section | `bio-grilling` drafts; humans accept |
 | `docs/scoping/` | One scoping note per piece of work: chosen workflow, prior art, facts, risks, open questions, pre-mortem | `/bio-grill`; read by `/bio-spec`, `/bio-explore`, `/bio-figure` |
-| GitHub Issues | `bio:spec`, `bio:ticket`, `bio:decision`, `bio:needs-human`, `bio:ready-for-agent`, `bio:science-review` labels | `/bio-spec`, `/bio-tickets`, `/bio-implement` |
+| Tracker issues (GitHub, GitLab) or local files | `bio:spec`, `bio:ticket`, `bio:decision`, `bio:needs-human`, `bio:ready-for-agent`, `bio:science-review` labels | `/bio-spec`, `/bio-tickets`, `/bio-implement` |
 | `tests/fixtures/` | Small fixtures, their generator script, truth files and provenance README | `bio-fixtures` |
 
 ### Data policy
@@ -332,7 +332,7 @@ None at present. New questions from the pilot go here, then move to Decided.
 | Question | Decision |
 | --- | --- |
 | Deliverable | Design doc plus installable SKILL.md files |
-| Planning artefacts | GitHub Issues with `bio:*` labels |
+| Planning artefacts | A tracker (GitHub, GitLab or local files) reached through eight verbs (`bio-setup/references/trackers.md`), with `bio:*` labels from `tracker.labels` |
 | Nextflow conventions | nf-core style, not strict compliance |
 | Data policy | Per-repo switch, restricted by default |
 | Python toolchain | uv, pytest, hypothesis, ruff, pyright |
@@ -343,9 +343,13 @@ None at present. New questions from the pilot go here, then move to Decided.
 | Audience | Wider group, so strict defaults and self-explaining skills |
 | Skill ownership | Team review: any member approves a skill PR; no per-skill owners (CONTRIBUTING.md) |
 | Bioconductor release | Latest release at setup, recorded in an ADR; upgrades are deliberate tickets |
-| Pipeline executors | Local only by default; Slurm or cloud added per repo through an ADR and a profile |
+| Pipeline executors | Declared in `.bio-skills.yaml` `execution` (local with Docker by default); any declared executor or container engine needs a profile, not an ADR |
 | Publication | Private repo `antunderwood/bio-skills`, MIT licence, copyright Anthony Underwood, credits Pocock |
 | Workflow taxonomy | Eight workflows; Maintenance (6), Reproduction (7) and Web app (8) appended so 1 to 5 keep their numbers |
+| Language scope | Any language or engine through project type `other` and the stack contract; Python, R, Rust, Nextflow, Snakemake and web apps keep stack skills; generic guidance is a reference file, not a skill |
+| Engines | An engine-neutral pipeline contract (`bio-grill/references/pipeline-contract.md`); Nextflow and Snakemake are syntax adapters |
+| Agents | Claude Code supported, others best effort (body sentence on invocation, sequential review fallback) |
+| Data policy | Restricted means not public or not cleared for the agent, whatever the species |
 | Light path | Offered by `/bio-grill` for Analysis, Figures, Reproduction and small Maintenance fixes; keeps the data policy, one oracle line and a one-paragraph note; escalates to full on surprises |
 | Going public | After a smoke test: one open dataset per kind of work run end to end (see docs/review.md), plus seeded-bug checks. Announce as v0.1 seeking feedback; state that there is no outcome evidence yet. The 4 to 6 week pilot becomes a post-announcement activity |
 
