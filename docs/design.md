@@ -72,7 +72,7 @@ The set has 10 user-invoked skills and 18 model-invoked skills, of which 8 are s
 | `bio-review` | Engineering, spec and scientific-validity axes as parallel sub-agents | code-review |
 | `bio-repro` | Locked environments (uv, renv, Cargo, pinned containers and envs), reference checksums, seeds, provenance | new |
 | `bio-module-design` | Deep modules: readers, domain types, pure science functions | codebase-design |
-| `bio-python-package` | Stack: uv, pytest, hypothesis, ruff, pyright; src layout; PyPI and bioconda | new |
+| `bio-python-package` | Stack: uv or pixi, pytest, hypothesis, ruff, pyright; src layout; PyPI and bioconda | new |
 | `bio-r-package` | Stack: renv, testthat, lintr, Bioconductor classes (GRanges, SummarizedExperiment) | new |
 | `bio-rust-tool` | Stack: noodles or rust-htslib, clap, proptest, differential testing, criterion | new |
 | `bio-nextflow` | Stack: nf-core-style DSL2, meta maps, test profile, nf-test, pinned containers | new |
@@ -335,7 +335,7 @@ None at present. New questions from the pilot go here, then move to Decided.
 | Planning artefacts | A tracker (GitHub, GitLab or local files) reached through eight verbs (`bio-setup/references/trackers.md`), with `bio:*` labels from `tracker.labels` |
 | Nextflow conventions | nf-core style, not strict compliance |
 | Data policy | Per-repo switch, restricted by default |
-| Python toolchain | uv, pytest, hypothesis, ruff, pyright |
+| Python toolchain | uv (default) or pixi (non-Python deps), pytest, hypothesis, ruff, pyright |
 | R support | Language-aware skills plus `bio-r-package` and `bio-figure-craft-r`; renv |
 | Snakemake | `bio-snakemake`, workflow catalog style |
 | Figures | matplotlib and ggplot2, one language per paper |

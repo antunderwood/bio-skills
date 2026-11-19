@@ -138,7 +138,7 @@ Stack skills (model-invoked, chosen by project type and language):
 
 | Stack | Skill |
 | --- | --- |
-| Python package (uv, pytest, hypothesis, ruff, pyright) | `bio-python-package` |
+| Python package (uv or pixi, pytest, hypothesis, ruff, pyright) | `bio-python-package` |
 | R package or R analysis code (renv, testthat, Bioconductor) | `bio-r-package` |
 | Rust tool (noodles or rust-htslib, proptest) | `bio-rust-tool` |
 | Nextflow pipeline (nf-core style) | `bio-nextflow` |

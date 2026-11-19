@@ -9,7 +9,7 @@ description: Reproducibility discipline for bioinformatics: pinned environments,
 
 | Project type | Pin with (the language's native lockfile; these are the supported stacks) |
 | --- | --- |
-| python-package | `uv.lock` committed; `requires-python` set; CI runs `uv sync --locked` |
+| python-package | `uv.lock` committed, CI runs `uv sync --locked` (default); or `pixi.lock` committed, CI runs `pixi install --locked` (when non-Python tools are needed); `requires-python` set |
 | r-package | `renv.lock` committed (records R, CRAN and Bioconductor versions); CI restores with `renv::restore()` |
 | rust-tool | `Cargo.lock` committed for binaries; `rust-toolchain.toml` with the channel/version |
 | nextflow-pipeline | `nextflow.config` `manifest.nextflowVersion`; every process has a pinned container (tag plus digest preferred) or a conda env with exact versions |
