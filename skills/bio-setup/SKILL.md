@@ -13,7 +13,7 @@ Configure this repository so every other `bio-*` skill knows what kind of projec
 ## Steps
 
 1. **Look before asking.** Inspect the repo first and pre-fill answers:
-   - `pyproject.toml` / `uv.lock` → python-package
+   - `pyproject.toml` / `uv.lock` / `pixi.lock` → python-package (note which manager)
    - `Cargo.toml` → rust-tool
    - `DESCRIPTION` / `renv.lock` → r-package
    - `main.nf`, `nextflow.config`, `modules/` → nextflow-pipeline
