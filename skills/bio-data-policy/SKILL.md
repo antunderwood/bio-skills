@@ -5,7 +5,7 @@ description: Rules for what an agent may read, copy, print or commit from biolog
 
 # bio-data-policy
 
-Anything you read enters the model's context and may be copied into tests, issues, commits or chat. This skill decides what is allowed.
+Anything you read enters the agent's context and may be copied into tests, issues, commits or chat. This skill decides what is allowed.
 
 Restricted data is anything that is not public or not cleared for the agent by its owner or custodian: personal, clinical or controlled-access data, and also commercially confidential or unpublished data, whatever the species. A custodian may forbid any hosted model: then the human runs everything and reports aggregates, which is `restricted` taken to its limit.
 
@@ -38,22 +38,17 @@ How to work:
 
 ## open
 
-- Records may be read, subsampled into fixtures (keep each fixture under 1 MB), and quoted in issues.
+- Records may be read, subsampled into test input files (fixtures), and quoted in issues.
 - Record provenance for every fixture: accession, URL, licence, command used to subsample.
-- Still never commit files over 1 MB without the user's approval.
+- Size limit, in every policy: each fixture under 1 MB and the fixture directory under 20 MB, and never commit any file over 1 MB, without the user's approval.
 
-## Runtime (client-side web apps)
+## Web apps
 
-The policy above governs the agent. A shipped web app has its own runtime rule, and the two do not trade off.
-
-- A client-side app may never transmit user data: no upload, no analytics, no third-party request carrying anything derived from a loaded file. Processing stays in the browser (`bio-webapp` egress test).
-- The agent still never reads real restricted records, even to test the app. A user's file is handled by the app in the user's browser, not by the agent.
-- Fixtures for the app are hand-written, simulated or public with provenance recorded (`bio-fixtures`), whatever the policy.
-- Shipped reference or precomputed data files are public or derived from public data, carry provenance (`bio-repro`), and are never subsets of restricted records.
+The policy above governs the agent. A shipped web app has its own rules about user data leaving the browser: see `bio-webapp`. The agent still never reads real restricted records, even to test the app.
 
 ## Always
 
 - No personal data about people in any output, whatever the policy.
-- Fixtures from public benchmark suites and published datasets count as open data even in a `restricted` repo, if provenance and licence are recorded. A small public dataset (cell lines, a GEO series) may be set `open` for the whole repo; record the ADR (in light mode, one line in the scoping note instead). Reading such data is then allowed as under `open`.
+- Fixtures from public benchmark suites and published datasets count as open data even in a `restricted` repo, if provenance and licence are recorded. A small public dataset (cell lines, a GEO series) may be set `open` for the whole repo; record a decision record (ADR, in `docs/adr/`; in light mode, one line in the scoping note instead). Reading such data is then allowed as under `open`.
 - If you are unsure whether something is allowed, treat it as restricted and ask.
 - If you notice restricted data already in the repo or an issue, stop and tell the human; do not copy it further.

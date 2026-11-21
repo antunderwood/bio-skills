@@ -1,20 +1,18 @@
 ---
 name: bio-grill
-description: Start every piece of work of real size here. Classifies the task into a workflow, sweeps for unknown unknowns (prior art, data surprises, consumers, cost of being wrong), then grills through the workflow checklist, updating GLOSSARY.md, ADRs and a scoping note. Adapted from Pocock's grill-with-docs.
+description: Start every piece of work of real size here. Picks the workflow for the task, looks for things nobody has asked yet (prior art, data surprises, consumers, cost of being wrong), then interviews you through that workflow's checklist, updating GLOSSARY.md, decision records (ADRs) and a scoping note. Adapted from Pocock's grill-with-docs.
 disable-model-invocation: true
 ---
 
-# bio-grill
+# bio-grill (the planning interview)
 
-Run this skill only when the user asks for it by name.
+Reach shared understanding before anything is built, including about the things nobody has thought to ask yet. Uses `bio-grilling` (the interview method), `bio-inspect-data` (facts from data), `bio-conventions`, and `bio-data-policy`.
 
-Reach shared understanding before anything is built, including about the things nobody has thought to ask yet. Uses `bio-grilling` (method), `bio-inspect-data` (facts from data), `bio-conventions`, and `bio-data-policy`.
-
-The output is understanding written down: a scoping note, GLOSSARY.md updates and ADR drafts. Do not start building.
+The output is understanding written down: a scoping note, GLOSSARY.md updates (the project's list of agreed terms) and draft decision records (ADRs, in `docs/adr/`). Do not start building.
 
 ## Phase 0: load context
 
-1. Read `.bio-skills.yaml`, `GLOSSARY.md`, ADRs in `docs/adr/`, earlier scoping notes in `docs/scoping/`, and open issues carrying the repo's `tracker.labels` (none with the `files` tracker). If `.bio-skills.yaml` is missing, suggest `/bio-setup` and treat the repo as `restricted`. For Web app, Package, Rust tool and Pipeline the light path never applies, so if the user declines setup, continue as `restricted` and record that no config exists (in the scoping note). For other workflows, carry on if the user chooses the light path (Phase 1, step 3), otherwise stop until setup is done.
+1. Read `.bio-skills.yaml`, `GLOSSARY.md`, decision records in `docs/adr/`, earlier scoping notes in `docs/scoping/`, and open issues carrying the repo's `tracker.labels` (none with the `files` tracker). If `.bio-skills.yaml` is missing, suggest `/bio-setup` and treat the repo as `restricted`. Setup is required before continuing, except that Analysis, Figures, Reproduction and small Maintenance fixes may take the light path (Phase 1, step 3) without it. For Web app, Package, Rust tool and Pipeline, if the user declines setup, continue as `restricted` and record in the scoping note that no config exists.
 2. Restate the request in one sentence using GLOSSARY.md terms. If a term is ambiguous, pin it now.
 
 ## Phase 1: classify the task
@@ -23,9 +21,9 @@ A repo's project type (from `/bio-setup`) is not the same as the task's workflow
 
 1. Classify the task with the table below. It may be more than one workflow; if so, order them (e.g. analysis first, then figures).
 2. State your recommendation and the runner-up with one line each on why, then ask the user to confirm.
-3. For Analysis, Figures, Reproduction or a small Maintenance fix, fold the light-or-full question into the step 2 confirmation (one combined question), asking whether to run **light** or **full** (one question, recommending light when all of these hold: one dataset or a few files, public or open data, one question or deliverable, no new reusable code, and nothing feeding a publication or a clinical-adjacent output; a figure styled to publication standard does not count, a result being submitted does). For a new Package, Rust tool, Pipeline or Web app, skip the question and say "full (light does not apply)". If light, follow "Light path" below instead of Phases 2 to 4.
-4. If the chosen workflow is not among the repo's `project_types`, say so and ask whether to add it (record as an ADR) or whether the work belongs in another repo.
-5. If the request fits the Web app row but hits its exclusions (it needs a backend or accounts, holds customer data on a server, or takes a large indexed input such as BAM, CRAM or bigWig), say so and name the closest workflow or workflows (Pipeline, Analysis, Package, Rust tool, and a small Web app results explorer for a small derived output). Ask whether to re-scope. If nothing fits, record it as uncovered and stop rather than force a fit.
+3. For Analysis, Figures, Reproduction or a small Maintenance fix, fold the light-or-full question into the step 2 confirmation (one combined question). Recommend **light** when all of these hold: one dataset or a few files, public or open data, one question or deliverable, no new reusable code, and nothing feeding a publication or a clinical-adjacent output (a figure styled to publication standard does not count; a result being submitted does). For a new Package, Rust tool, Pipeline or Web app, skip the question and say "full (light does not apply)". If light, follow "Light path" below instead of Phases 2 to 4.
+4. If the chosen workflow is not among the repo's `project_types`, say so and ask whether to add it (record as a decision record) or whether the work belongs in another repo.
+5. If the request fits the Web app row but hits the exclusions in `bio-webapp` (it needs a backend or accounts, holds customer data on a server, or takes a large indexed input), name the closest workflow or workflows (a small Web app results explorer for a small derived output may fit) and ask whether to re-scope. If nothing fits, record it as uncovered and stop rather than force a fit.
 
 | The task is mainly... | Workflow | Next command after grilling |
 | --- | --- | --- |
@@ -43,24 +41,24 @@ A repo's project type (from `/bio-setup`) is not the same as the task's workflow
 
 For small, self-contained, low-stakes work. It keeps the data policy and a written record, and drops the rest of the ceremony.
 
-1. **Data policy (never skipped).** Apply `bio-data-policy`. Public, provenance-recorded data may be read as `open`: record that as one line in the note, not an ADR. If `.bio-skills.yaml` is missing, treat the repo as `restricted`, carry on without stopping for `/bio-setup`, and say so in the note.
+1. **Data policy (never skipped).** Apply `bio-data-policy`. Public, provenance-recorded data may be read as `open`: record that as one line in the note, not a decision record. If `.bio-skills.yaml` is missing, treat the repo as `restricted` and say so in the note.
 2. **Premise check and prior art, one line each** (Phase 2 items 0 and 1 only), plus one line on the reference assembly and annotation release of the data and whether they fit the question. Say whether each was looked up or is from memory and unverified.
-3. **One round of at most three questions** (separate from the combined confirmation, so five asks at most): the question or claim; the pass criterion or oracle in one line (never skipped); anything the data policy rules out. Skip any the request already answers.
-4. **Short note** (about ten lines, not the full scoping note) in `docs/scoping/YYYY-MM-DD-<slug>.md`: request, workflow, data and policy, premise and prior-art lines, pass criterion, decisions. No ADRs (decisions go in the note or LOG.md), no glossary seeding, no pre-mortem, no spec or tickets. Analysis and Reproduction also keep the lab log (`/bio-explore`).
+3. **One round of at most three questions** (separate from the combined confirmation): the question or claim; how we will know the result is right, in one line (never skipped); anything the data policy rules out. Skip any the request already answers.
+4. **Short note** (about ten lines) in `docs/scoping/YYYY-MM-DD-<slug>.md`: request, workflow, data and policy, premise and prior-art lines, pass criterion, decisions. No decision records (put decisions in the note or LOG.md), no spec or tickets. Analysis and Reproduction also keep the lab log (`/bio-explore`).
 5. **Hand off** to `/bio-explore`, `/bio-figure` or `/bio-tickets`.
 
 **Escalate to full** the moment any of these appears: the data contradicts the request, the result will be published or reused, controlled-access human data is involved, the pass criterion cannot be stated in one line, or the conclusion flips or a control fails under a declared robustness check. A headline count that is fragile (for example under leave-one-out) while the conclusion and controls hold is reported in the note and the figure legend with its range, not escalated.
 
-## Phase 2: discovery sweep (unknown unknowns)
+## Phase 2: discovery sweep (things nobody has asked yet)
 
 Checklists only find what someone anticipated. This phase looks for what nobody has thought of. Do the lookups yourself first, then ask only about what remains. Aim for at most ten questions in this phase; record everything else as a finding.
 
 0. **Premise check.** If the request cites an issue, bug or claim, re-run it against the current code and read the issue's current state and last comments. If it is closed, declined, already fixed or no longer reproduces, say so and re-scope before anything else.
-1. **Prior art (always, proportionate).** Search the registries that fit the task before anything is built, and record which you skipped and why. For Maintenance this means: is it already fixed or tracked upstream, and which established tool could be a differential oracle (and is it valid at the edge case?). For Reproduction: the authors' code and data deposits, corrigenda, existing re-analyses, processed-data packages and supplementary files. Otherwise: bio.tools, nf-core pipelines and modules, the Snakemake workflow catalog, Bioconductor, bioconda, PyPI, crates.io, the registry of the language or engine in use (CPAN, Julia General, Maven, npm, Dockstore, WorkflowHub), and recent papers. Report the closest two or three with version, licence, maintenance status and fit. "Use or extend an existing tool" is a valid outcome; recommend it when it fits.
+1. **Prior art (always, proportionate).** Search the registries that fit the task before anything is built, and record which you skipped and why. For Maintenance this means: is it already fixed or tracked upstream, and which established tool could serve as a comparison (and is it valid at the edge case?). For Reproduction: the authors' code and data deposits, corrigenda, existing re-analyses, processed-data packages and supplementary files. Otherwise: bio.tools, nf-core pipelines and modules, the Snakemake workflow catalog, Bioconductor, bioconda, PyPI, crates.io, the registry of the language or engine in use (CPAN, Julia General, Maven, npm, Dockstore, WorkflowHub), and recent papers. Report the closest two or three with version, licence, maintenance status and fit. "Use or extend an existing tool" is a valid outcome; recommend it when it fits.
 2. **Data surprises.** Run `bio-inspect-data` on the real inputs (within the data policy). Report anything that contradicts the request or config, including whether a newer release of a named dataset or reference exists: build, contig naming, encodings, sample sheet against files, batch by condition.
 3. **Consumers.** Who or what uses the output, and what breaks for them if the format, units or conventions are off? Downstream tools, collaborators, a paper, a clinical-adjacent report?
-4. **Cost of being wrong.** If the result is wrong and nobody notices, what happens? This sets how strong the oracle must be and whether a human scientific reviewer is required.
-5. **Pre-mortem.** "It is six months from now and this failed or a result was retracted. What most likely happened?" Ask the user, and offer your own top three from the findings so far.
+4. **Cost of being wrong.** If the result is wrong and nobody notices, what happens? This sets how strong the independent check must be and whether a human scientific reviewer is required.
+5. **Imagine it failed (pre-mortem).** "It is six months from now and this failed or a result was retracted. What most likely happened?" Ask the user, and offer your own top three from the findings so far.
 6. **Hidden stakeholders and constraints.** Data custodian or access agreement terms, ethics, the repo's science reviewer, compute limits, deadlines, journal or funder requirements.
 7. **Scale reality.** The real input size today and in a year (samples, GB), and where it will run (local by default).
 8. **History.** Similar past work in this repo or group (closed issues, ADRs, old scripts) and what went wrong then. If history is unavailable (a shallow clone), run `git fetch --deepen` or record that as a risk.
@@ -70,7 +68,7 @@ Record each finding in the scoping note as one of: **fact** (with source), **ris
 
 ## Phase 3: workflow checklist
 
-Grill through the checklist for the chosen workflow, skipping anything already settled by an ADR or found in Phase 2. Ask in rounds as `bio-grilling` describes, each question with your recommended answer.
+Interview through the checklist for the chosen workflow, skipping anything already settled by an ADR or found in Phase 2. Ask in rounds as `bio-grilling` describes, each question with your recommended answer.
 
 **All workflows**
 
@@ -78,7 +76,7 @@ Grill through the checklist for the chosen workflow, skipping anything already s
 - Reference: assembly, annotation source and release, contig naming. Mismatches between inputs?
 - Coordinates: convention at each boundary (input, internal, output).
 - Outputs: format, consumers (from Phase 2), and the exact columns or fields.
-- **Oracle** (never skipped): hand-computed fixture, simulation, truth set, or established tool (`bio-tdd`), strong enough for the cost of being wrong from Phase 2.
+- **Independent check** (never skipped; the source of expected values, see `bio-tdd`): hand-computed small test input file, simulation, truth set, or established tool, strong enough for the cost of being wrong from Phase 2.
 - Scale target: runtime and memory on realistic input (minutes, GB).
 - Out of scope: what we will explicitly not do.
 
@@ -88,7 +86,7 @@ Grill through the checklist for the chosen workflow, skipping anything already s
 
 **Package, R:** exported functions and the Bioconductor classes they take and return; R and Bioconductor release; target (GitHub only, CRAN, or Bioconductor); heavy dependencies to avoid.
 
-**Rust tool:** new tool or port; if a port, the reference tool and version whose behaviour we must match, and where we intend to differ; the parity target per behaviour (exact, within tolerance, divergence); what counts as well-formed input (what the reference accepts, not only what the spec allows) and the malformed-input policy; where a benchmark input will come from; I/O crates (noodles, rust-htslib); threading model; target platforms. Changing an existing Rust codebase is the Maintenance workflow.
+**Rust tool:** new tool or port; if a port, the reference tool and version whose behaviour we must match, and where we intend to differ; per behaviour, whether output must match exactly, within a tolerance, or may differ; what counts as well-formed input (what the reference accepts, not only what the spec allows) and the malformed-input policy; where a benchmark input will come from; I/O crates (noodles, rust-htslib); threading model; target platforms. Changing an existing Rust codebase is the Maintenance workflow.
 
 **Pipeline, Nextflow:** (see `references/pipeline-contract.md` for the rules shared with every engine) stages and the tools for each; which nf-core modules to reuse; sample sheet schema; where it will run and the container engine (the `execution` block: local, Slurm or cloud; Docker, Apptainer, Podman, conda or none); resume behaviour; the test profile's data.
 
@@ -96,27 +94,24 @@ Grill through the checklist for the chosen workflow, skipping anything already s
 
 **Pipeline, Snakemake:** rules and the tool for each; which Snakemake wrappers to reuse; config and sample sheet schemas; where it will run and how software is deployed (the `execution` block: local, Slurm or cloud; conda, Apptainer, container or none); conda envs vs containers; the `.test` data. If the engine is not yet chosen, that is the first question and an ADR.
 
-**Analysis:** language (Python, R, another, or several, and which steps in which); the question as a falsifiable statement; experimental design (conditions, replicates, batches, confounders); statistical model and multiple-testing correction; what result would change the conclusion; how much is exploratory vs confirmatory; replicates per group and whether the design can detect the expected effect; for machine-learning questions, how train and test are split (leakage by homology, chromosome or patient). Keep this short: `/bio-explore` continues it.
+**Analysis:** language (Python, R, another, or several, and which steps in which); the question as a statement that could be shown wrong; experimental design (conditions, replicates, batches, confounders); statistical model and multiple-testing correction; what result would change the conclusion; how much is exploratory vs confirmatory; replicates per group and whether the design can detect the expected effect; for machine-learning questions, how train and test are split (so test data does not leak into training via homology, chromosome or patient). Keep this short: `/bio-explore` continues it.
 
 **Figures:** language and library (matplotlib and ggplot2 have craft skills; any other follows the `bio-figure` rules by hand); the single claim each figure supports; the journal and its size limits (mm) and font rules; colour-blind-safe palette; which statistics are shown and how; source data requirements. Keep this short: `/bio-figure` continues it.
 
-**Web app:** Read the `bio-webapp` skill before asking, since its rules shape the questions. Static and client-side only, with no backend; user data never leaves the browser (record this as an ADR during the grill, `Kind: engineering`, status `proposed`; if the repo has no `docs/adr` yet, create it and write the ADR from `skills/bio-setup/references/adr-template.md`; a later proposal for a backend supersedes that ADR instead of quietly changing the app). The kind: results explorer (shipped, precomputed public data) or public calculator (small file or typed values computed in the browser); an internal operations app or a large indexed input (BAM, CRAM, bigWig) is out of scope for this workflow. Inputs: formats (BED, TSV or CSV, VCF, JSON), size limit (about 50 MB parsed in memory), and what is shipped versus user-supplied. Every position the app shows or accepts: genome build, coordinate convention, contig naming and strand. A data contract for each table or view. Prior art: existing browsers and calculators. Genome view: custom Canvas or SVG, or tables and charts only. Theming: neutral defaults or a brand tokens file. Hosting: host-agnostic static output, GitHub Pages by default. How "no user data leaves the browser" will be proved (a network-egress test). Keep this short: `/bio-spec` continues it.
+**Web app:** read `bio-webapp` first; its rules shape the questions. Record "no backend, user data never leaves the browser" as a decision record (`Kind: engineering`, status `proposed`; with no `docs/adr` yet, create it from `skills/bio-setup/references/adr-template.md`). A later backend proposal supersedes it. Ask which kind (results explorer or public calculator), inputs and size limit, what is shipped versus user-supplied, genome build and coordinate conventions, the data contract for each view, prior art, genome view, theming, hosting (GitHub Pages by default), and how data leaving the browser will be tested. Keep this short: `/bio-spec` continues it.
 
-**Maintenance:** the change wanted (fix, refactor or extension) and the behaviour that must not change; the stack and its existing tests; whether outputs may change numerically (if so, a changelog entry and an ADR); which seams exist today (survey with `bio-module-design` before any edit); the characterisation harness to freeze current output first. Follow the existing repo's layout and tools; do not plan a migration to this set's stack.
+**Maintenance:** the change wanted (fix, refactor or extension) and the behaviour that must not change; the stack and its existing tests; whether outputs may change numerically (if so, a changelog entry and an ADR); which test boundaries exist today (survey with `bio-module-design` before any edit); the test that freezes current output, written first. Follow the existing repo's layout and tools; do not plan a migration to this set's stack.
 
 **Reproduction:** the paper (PMID or DOI) and the exact tables, figures and numbers to reproduce; the tolerance that counts as reproduced; public data accessions and tool versions the paper states, and what it leaves unstated; the tolerance stated both ways (recall and precision), since a one-sided overlap criterion is trivially met by a permissive method; where your method or data will differ from the paper's (a divergence table in the scoping note); anything controlled-access, which the human runs under `bio-data-policy`. Keep this short: `/bio-explore` continues it.
 
 ## Phase 4: write down and hand off
 
-1. Write `docs/scoping/YYYY-MM-DD-<slug>.md` from `references/scoping-note.md` (leave it and any ADR drafts uncommitted for `/bio-spec`, which commits them on the spec branch; with no spec step, commit them on a working branch): the request, the chosen workflow and why, prior art found, facts, risks, open questions with owners, decisions (with ADR numbers).
-2. Draft an ADR (`Kind: scientific` or `engineering`, status `proposed`) for every decision that is scientific or hard to reverse. GLOSSARY.md should already be current, because terms are written inline as they settle (`bio-grilling` steps 6 to 9); check nothing was missed.
+1. Write `docs/scoping/YYYY-MM-DD-<slug>.md` from `references/scoping-note.md` (leave it and any decision-record drafts uncommitted for `/bio-spec`, which commits them on the spec branch; with no spec step, commit them on a working branch): the request, the chosen workflow and why, prior art found, facts, risks, open questions with owners, decisions (with decision record numbers).
+2. Draft a decision record (`Kind: scientific`, `engineering` or `data-policy`, status `proposed`) for every decision that is scientific or hard to reverse. GLOSSARY.md should already be current, because terms are written inline as they settle (`bio-grilling` step 7); check nothing was missed.
 3. Summarise in five to ten lines and ask the user to confirm shared understanding.
 4. Recommend the next command from the Phase 1 table. Do not run it.
 
 ## Rules
 
-- Ask in rounds (all questions whose parents are settled), each with a recommended answer, using the built-in question tool where available. Facts are looked up, never asked.
 - Never skip Phase 1 or the prior-art step, even for tasks that look obvious.
-- Respect `bio-data-policy` in every lookup, note and ADR.
 - If the request already answers a checklist question, state the answer as a fact and do not ask it. A small, public, self-contained task needs a few questions, not the full sweep.
-- Update GLOSSARY.md the moment a term settles, not in a batch at the end.

@@ -54,3 +54,7 @@ Mitochondrion: `chrM` (UCSC) vs `MT` (Ensembl). hg19 `chrM` is not the rCRS sequ
 | Stranded, read 1 antisense (dUTP, TruSeq stranded) | 2 | reverse | SR / ISR |
 
 Verify strandedness empirically (e.g. RSeQC `infer_experiment.py`, or Salmon auto-detect) rather than trusting metadata.
+
+## SAM flag bits
+
+0x1 paired, 0x2 proper pair, 0x4 unmapped, 0x8 mate unmapped, 0x10 reverse, 0x20 mate reverse, 0x40 read 1, 0x80 read 2, 0x100 secondary, 0x200 QC fail, 0x400 duplicate, 0x800 supplementary.

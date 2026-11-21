@@ -1,4 +1,7 @@
-"""Post-render figure checks. Usage: report = check(fig, min_pt=6)"""
+"""Post-render figure checks, matplotlib only.
+Usage: issues = check(fig, min_pt=6)   # text size, clipping, overlaps
+       report = palette_report(["#0072B2", "#E69F00"])   # colour-blind and greyscale separation
+"""
 import itertools
 import warnings
 import numpy as np

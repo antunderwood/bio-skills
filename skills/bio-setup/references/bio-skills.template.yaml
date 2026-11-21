@@ -4,11 +4,11 @@ version: 1
 project_types: [python-package]     # python-package | r-package | rust-tool | nextflow-pipeline | snakemake-pipeline | analysis | figures | webapp | other
 languages: [python]                 # any value: python and r have stack skills; others follow references/stack-contract.md (analysis, figures and other)
 
-data_policy: restricted             # restricted | open  (see docs/adr/0001-data-policy.md)
+data_policy: restricted             # restricted | open  (decision record in docs/adr/0001-data-policy.md)
 # data_policy_overrides:            # optional: path to policy, for example a public test folder in a restricted repo
 #   tests/: open
 
-tracker:                          # where specs and tickets live; verbs in references/trackers.md. An older `github:` block is read as kind github, `github: none` as files
+tracker:                          # where specs and tickets live; verbs in references/trackers.md
   kind: github                    # github | gitlab | files
   project: owner/name             # OWNER/REPO or GROUP/NAMESPACE/REPO; omit for files
   labels:
@@ -38,13 +38,13 @@ science_reviewer: "@handle"         # set per repo by bio-setup; "none" is the r
 science_reviewer_backup: "@handle"  # used when the primary reviewer is away
 
 r:                                  # R projects only; omit otherwise
-  bioconductor_release: "3.xx"      # only if Bioconductor is used; see docs/adr/0002
+  bioconductor_release: "3.xx"      # only if Bioconductor is used; see docs/adr/0002-bioconductor-release.md
   r_version: "4.x"
-  cran_snapshot: "YYYY-MM-DD"       # CRAN-only R projects
+  cran_snapshot: "YYYY-MM-DD"       # CRAN-only R projects (no Bioconductor); see docs/adr/0002-r-package-snapshot.md
 
 execution:                          # pipelines and heavy analyses
   where: local                      # local | slurm | lsf | sge | cloud | other; a list if the work runs in more than one place
   containers: docker                # docker | apptainer | singularity | podman | conda | none
 
-feedback_loop:
-  max_seconds: 60                   # the end-to-end fixture run must finish within this
+feedback_loop:                      # key name kept for compatibility: the fast end-to-end check
+  max_seconds: 60                   # the end-to-end test-file run must finish within this

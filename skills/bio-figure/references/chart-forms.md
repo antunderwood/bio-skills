@@ -1,6 +1,6 @@
 # Chart forms by claim
 
-Position on a common scale is the most accurate encoding; use colour for categories and secondary variables. Sources: Weissgerber et al. 2015 (https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002128), Cumming et al. 2007 (https://pmc.ncbi.nlm.nih.gov/articles/PMC2064100/), Gehlenborg and Wong 2012 (heat maps), Chari and Pachter 2023 (https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1011288), Wilke, Fundamentals of Data Visualization (https://clauswilke.com/dataviz/). The genome-track, dot-plot and forest rows are domain recommendations, not tied to a single source.
+Position on a common scale is the most accurate encoding; use colour for categories and secondary variables. Sources: see `sources.md`.
 
 | Claim or comparison | Use | Avoid |
 | --- | --- | --- |
@@ -25,4 +25,4 @@ Position on a common scale is the most accurate encoding; use colour for categor
 
 - DESeq2's own MA plot draws values beyond the plotting window as open triangles at the edge: use the same convention when capping an axis, and say so in the legend.
 - If log2 fold changes are shrunken (`lfcShrink`), label the axis as shrunken and state that adjusted p comes from the unshrunken test.
-- Sources disagree on error-bar overlap: Cumming gives rules of thumb (mainly for n of 10 or more), Wilke recommends showing a CI of the difference instead. Mark significance only from the stated test.
+- Mark significance only from the stated test, not from error-bar overlap.

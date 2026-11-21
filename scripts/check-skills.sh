@@ -156,14 +156,14 @@ in_section docs/skill-flow.dot '-' 'webapp'
 # 5. bio-grill Web app rules.
 G=skills/bio-grill/SKILL.md
 line_in_section $G '## Phase 0' '^1\. .*Web app, Package, Rust tool and Pipeline' "Web app among the workflows that continue as restricted without .bio-skills.yaml"
-line_in_section $G '## Phase 0' '^1\. .*record that no config exists' "the instruction to record that no config exists"
+line_in_section $G '## Phase 0' '^1\. .*record in the scoping note that no config exists' "the instruction to record that no config exists"
 line_in_section $G '## Phase 1' '^3\. .*For a new Package, Rust tool, Pipeline or Web app, skip the question and say "full [(]light does not apply[)]"' "Web app among the full-only workflows in step 3"
-line_in_section $G '## Phase 1' '^5\. If the request fits the Web app row but hits its exclusions' "step 5, the Web app exclusions rule"
+line_in_section $G '## Phase 1' '^5\. If the request fits the Web app row but hits the exclusions in `bio-webapp`' "step 5, the Web app exclusions rule"
 in_section $G '## Phase 1' 'needs a backend or accounts, holds customer data on a server'
 in_section $G '## Phase 1' 'results explorer for a small derived output'
 in_section $G '## Phase 1' 'record it as uncovered and stop'
-line_in_section $G '## Phase 3' '^[*][*]Web app:[*][*] Read the `bio-webapp` skill' "the Web app checklist telling the agent to read bio-webapp"
-in_section $G '## Phase 3' 'record this as an ADR during the grill'
+line_in_section $G '## Phase 3' '^[*][*]Web app:[*][*] read `bio-webapp`' "the Web app checklist telling the agent to read bio-webapp"
+in_section $G '## Phase 3' 'as a decision record'
 line_in_section $G '## Phase 3' 'no `docs/adr` yet.*skills/bio-setup/references/adr-template[.]md' "the ADR template pointer for a repo with no docs/adr"
 in_section docs/design.md '## Web app workflow' 'ADR written during the grill'
 
@@ -175,41 +175,35 @@ R_=skills/bio-webapp/references
 S_=docs/smoke-test.md
 has_heading $W_ '## Layout'
 has_heading $W_ '## Commands'
-has_heading $W_ '## Egress test'
+has_heading $W_ '## Test that no data leaves the browser'
 has_heading $W_ '## Privacy controls'
-has_heading $W_ '## Fixtures and oracles'
+has_heading $W_ '## Test files and independent checks'
 has_heading $W_ '## Data contract'
-has_heading $W_ '## Differential tests'
+has_heading $W_ '## Comparison with a reference tool'
 has_heading $W_ '## Rust and WebAssembly'
-has_heading $W_ '## Coordinates'
-has_heading $W_ '## Genome views and theming'
+has_heading $W_ '## Coordinates and drawing'
 has_heading $W_ '## References'
 line_in_section $W_ '## References' 'references/deploy[.]md' "the pointer to references/deploy.md"
 line_in_section $W_ '## References' 'references/accessibility-theming[.]md' "the pointer to references/accessibility-theming.md"
 line_in_section $W_ '## References' 'references/provenance[.]md' "the pointer to references/provenance.md"
 line_in_section $W_ '## Layout' '^[.]nvmrc ' "the .nvmrc entry in the layout"
-in_section $W_ '## Commands' 'lock file'
+in_section $W_ '## Commands' 'pinned versions file'
 in_section $W_ '## Commands' 'Commit a `.nvmrc`'
-in_section $W_ '## Commands' 'Tracer bullet first'
+in_section $W_ '## Commands' 'Thin end-to-end first version'
 absent_in $W_ 'engines. or'
-in_section $W_ '## Egress test' 'request-only'
-line_in_section $W_ '## Egress test' 'privacy statement.*toBeVisible' "the egress test asserting the visible privacy statement"
-in_section $W_ '## Egress test' 'setOffline'
-in_section $W_ '## Egress test' 'after first load only'
-in_section $W_ '## Egress test' 'oversize'
-in_section $W_ '## Egress test' 'before parsing'
-in_section $W_ '## Egress test' 'with the CSP present and absent'
+in_section $W_ '## Test that no data leaves the browser' 'request-only'
+line_in_section $W_ '## Test that no data leaves the browser' 'privacy statement.*toBeVisible' "the egress test asserting the visible privacy statement"
+in_section $W_ '## Test that no data leaves the browser' 'over the size limit'
+in_section $W_ '## Test that no data leaves the browser' 'before parsing'
 in_section $W_ '## Privacy controls' 'Content-Security-Policy'
 in_section $W_ '## Privacy controls' 'privacy statement'
 in_section $W_ '## Privacy controls' "script-src 'self' 'wasm-unsafe-eval'"
 in_section $W_ '## Privacy controls' 'csp-header.txt'
 in_section $W_ '## Data contract' 'columns, units, filters'
-in_section $W_ '## Rust and WebAssembly' 'median of at least 5 runs'
-in_section $W_ '## Rust and WebAssembly' 'main thread over 200 ms'
 in_section $W_ '## Rust and WebAssembly' 'bio-rust-tool'
-in_section $W_ '## Fixtures and oracles' 'bio-tdd'
-in_section $W_ '## Coordinates' 'bio-conventions'
-in_section $W_ '## Genome views and theming' 'single position-to-pixel'
+in_section $W_ '## Test files and independent checks' 'bio-tdd'
+in_section $W_ '## Coordinates and drawing' 'bio-conventions'
+in_section $W_ '## Coordinates and drawing' 'single position-to-pixel'
 # Stated once: the CSP policy lives in the body, the Pages meta-tag weakness in deploy.md.
 absent_in $W_ 'cannot cover framing'
 absent_in $R_/deploy.md "default-src"
@@ -234,7 +228,7 @@ in_section $R_/deploy.md '-' 'BASE_PATH'
 in_section $R_/deploy.md '-' 'one source'
 in_section $R_/deploy.md '-' 'only as a meta tag'
 in_section $R_/deploy.md '-' 'primary proof'
-in_section $R_/deploy.md '-' 'Privacy controls'
+in_section $R_/deploy.md '-' 'stated once in `SKILL.md`'
 # The workflow runs the built-copy check after the build and before the upload.
 body_of $R_/deploy.md '-' && { printf '%s\n' "$BODY" | awk '
   /run: npm run build$/ { b = NR }
@@ -245,13 +239,11 @@ body_of $R_/deploy.md '-' && { printf '%s\n' "$BODY" | awk '
 
 has_heading $R_/accessibility-theming.md '# Accessibility and theming'
 in_section $R_/accessibility-theming.md '-' 'theme.css'
-in_section $R_/accessibility-theming.md '-' 'theme.bsb.css'
 in_section $R_/accessibility-theming.md '-' 'WCAG'
 in_section $R_/accessibility-theming.md '-' '4.5:1'
 in_section $R_/accessibility-theming.md '-' '3:1'
 in_section $R_/accessibility-theming.md '-' 'computed, not eyeballed'
 in_section $R_/accessibility-theming.md '-' 'non-colour'
-in_section $R_/accessibility-theming.md '-' 'Swap test'
 in_section $R_/accessibility-theming.md '-' 'keyboard'
 in_section $R_/accessibility-theming.md '-' 'naming line and column'
 in_section $R_/accessibility-theming.md '-' 'Before you upload'
@@ -260,7 +252,6 @@ has_heading $R_/provenance.md '# Shipped data provenance'
 in_section $R_/provenance.md '-' 'sha256'
 in_section $R_/provenance.md '-' 'built copy'
 in_section $R_/provenance.md '-' 'does not prove'
-in_section $R_/provenance.md '-' 'bio-review'
 
 # Run logs, in the dated verification section of the smoke-test document.
 V_='## Scratch-app verification notes for bio-webapp'
@@ -276,19 +267,20 @@ in_section $S_ "$V_" 'not linted'
 in_section $S_ "$V_" 'Not run: a screen reader'
 
 # 7. Other skills and docs that cover the Web app workflow.
-has_heading skills/bio-conventions/SKILL.md '## Browser boundary'
-has_heading skills/bio-tdd/SKILL.md '## The browser seam'
-has_heading skills/bio-data-policy/SKILL.md '## Runtime'
-in_section skills/bio-data-policy/SKILL.md '## Runtime' 'never transmit'
-in_section skills/bio-data-policy/SKILL.md '## Runtime' 'never reads real restricted records'
+has_heading skills/bio-conventions/SKILL.md '## Web apps'
+in_section skills/bio-conventions/SKILL.md '## Web apps' 'bio-webapp'
+in_section skills/bio-tdd/SKILL.md '-' 'bio-webapp'
+has_heading skills/bio-data-policy/SKILL.md '## Web apps'
+in_section skills/bio-data-policy/SKILL.md '## Web apps' 'leaving the browser'
+in_section skills/bio-data-policy/SKILL.md '## Web apps' 'never reads real restricted records'
 has_heading skills/bio-repro/SKILL.md '## Shipped data provenance'
 in_section skills/bio-repro/SKILL.md '-' 'package-lock.json'
 in_section skills/bio-repro/SKILL.md '-' 'npm ci'
 in_section skills/bio-repro/SKILL.md '## Shipped data provenance' 'checksum'
-has_heading skills/bio-review/references/checklists.md '### Web app items'
-in_section skills/bio-review/references/checklists.md '### Web app items' 'egress'
-in_section skills/bio-review/references/checklists.md '### Web app items' 'provenance'
-in_section skills/bio-review/references/checklists.md '### Web app items' 'build'
+has_heading skills/bio-review/references/checklists.md '### Web app diffs'
+in_section skills/bio-review/references/checklists.md '### Web app diffs' 'bio-webapp'
+in_section skills/bio-review/references/checklists.md '### Web app diffs' 'provenance'
+in_section skills/bio-review/references/checklists.md '### Web app diffs' 'data-leaving-the-browser'
 in_section skills/bio-rust-tool/SKILL.md '-' 'wasm32-unknown-unknown'
 in_section skills/bio-rust-tool/SKILL.md '-' 'bio-webapp'
 has_heading docs/try-it.md '## 7[.] Web app'

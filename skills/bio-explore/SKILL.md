@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 # bio-explore
 
-Run this skill only when the user asks for it by name.
+Spec-first does not fit work whose answer is unknown. This skill keeps exploration honest and traceable: exploration generates hypotheses, it does not confirm them. Checklists live in `references/`: `analysis-plan.md`, `robustness-checklist.md`, `count-data.md`, `setup.md`, `reproduction.md`. Literature sources for them are in `references/sources.md`.
 
-Spec-first does not fit work whose answer is unknown. This skill keeps exploration honest and traceable: exploration generates hypotheses, it does not confirm them. Checklists live in `references/`: `analysis-plan.md`, `robustness-checklist.md`, `count-data.md`, `setup.md`, `reproduction.md`.
+**Modes.** Full mode is the default. Light mode is for a quick look: the plan keeps only its first seven lines, and sample QC and diagnostics take one line each (or a reason they do not apply).
 
 ## Status vocabulary
 
@@ -19,15 +19,15 @@ Spec-first does not fit work whose answer is unknown. This skill keeps explorati
 
 ## Setup
 
-1. Read `.bio-skills.yaml`, GLOSSARY.md and ADRs, and apply `bio-data-policy`. Create `analysis/LOG.md` and `analysis/explore/`. Language, environment and download rules are in `references/setup.md`; a substituted tool is logged as a choice.
-2. No scoping note in `docs/scoping/`: stop and recommend `/bio-grill`. Otherwise copy into LOG.md the answers it holds and ask (`bio-grilling`, at most five questions) only about what it leaves open.
+1. Read `.bio-skills.yaml`, GLOSSARY.md (the project's term list) and the decision records in `docs/adr/` (ADRs), and apply `bio-data-policy`. Create `analysis/LOG.md` and `analysis/explore/`. Language, environment and download rules are in `references/setup.md`; a substituted tool is logged as a choice.
+2. No scoping note in `docs/scoping/`: stop and recommend `/bio-grill`. Otherwise copy into LOG.md the answers it holds and ask (`bio-grilling`, the interview skill, at most five questions) only about what it leaves open.
 
 ## Before the first model
 
 1. **Design check with a stop rule.** Cross-tabulate condition against every technical covariate (library type, lanes, depth, date, donor). Check the design matrix is full rank. If a covariate is aliased with condition, stop and report "not separable" instead of fitting; tools can drop columns silently.
-2. **Unit of replication and n.** Name the independent unit (donor, animal, culture) and n per group, and test at that unit, never per cell or read. For single-cell differential expression aggregate to pseudobulk per sample by default (a mixed model with a donor effect is a logged alternative; the literature disagrees). With 3 or fewer replicates per group, label results hypothesis-generating: modest effects are mostly missed.
+2. **Unit of replication and n.** Name the independent unit (donor, animal, culture) and n per group, and test at that unit, never per cell or read. For single-cell differential expression sum counts per sample (pseudobulk) by default (a mixed model with a donor effect is a logged alternative; the literature disagrees). With 3 or fewer replicates per group, label results hypothesis-generating: modest effects are mostly missed.
 3. **Sample QC and identity** with exclusion rules written down first (library size, detected features, and identity checks against metadata where the data allows, for example sex markers). Log each excluded sample and rerun with and without it.
-4. **Write the analysis plan** in LOG.md from `references/analysis-plan.md` before any model is fitted. In light mode keep the first seven lines and still do sample QC and diagnostics in one line each. Every later change is logged as post hoc.
+4. **Write the analysis plan** in LOG.md from `references/analysis-plan.md` before any model is fitted. Every later change is logged as post hoc (made after seeing results).
 
 ## Loop (each step)
 
@@ -36,7 +36,7 @@ Spec-first does not fit work whose answer is unknown. This skill keeps explorati
 3. **Diagnostics before interpretation**, suited to the data type: always sample-level structure coloured by condition and by each technical covariate, and outlier flags; for count data also a p-value histogram, dispersion and MA plots (`references/count-data.md`). State beforehand what a failure looks like.
 4. **Controls:** known positive controls with pass criteria stated beforehand, and a negative control (a label-permutation null or a within-condition split) with the number of hits it yields. A failed control is a finding to log, not a bug to patch.
 5. **Count every comparison.** A comparison is each distinct model, filter or contrast fitted to answer the question; per-gene tests inside one fit count once. Every choice not fixed in the plan (threshold, filter, default) is logged with the alternatives and who or what chose it (you, a tool default, a paper). In full mode set a post hoc run budget in the plan and ask the human when it is reached.
-6. **Log the result** (command or cell, output path, n per group, features or samples before and after each filter, test and design formula, software versions, seed) and mark its status. Decisions go to ADRs, or to the scoping note or LOG.md in light mode. Quick looks use `bio-figure-craft` defaults; figures for others go through `/bio-figure`.
+6. **Log the result** (command or cell, output path, n per group, features or samples before and after each filter, test and design formula, software versions, seed) and mark its status. Decisions go to decision records, or to the scoping note or LOG.md in light mode. Quick looks use `bio-figure-craft` defaults; figures for others go through `/bio-figure`.
 
 ## Robustness and reporting
 
@@ -48,11 +48,9 @@ Spec-first does not fit work whose answer is unknown. This skill keeps explorati
 - Where several contrasts or models answer one question, report the total number and adjust across them, or label the best one exploratory. List abandoned analyses and failed controls beside the surviving result.
 - Never assert a gene symbol for an ID from memory: take symbols from the annotation file or a query and record the source. Any claim about gene function, pathway or prior literature cites a source you queried this session (database, release or date, ID) or is marked "from model memory, unverified". Cite only references whose PMID or DOI you resolved.
 
-## Reproduction
+## Reproduction and exit
 
-When the scoping note's workflow is Reproduction, follow `references/reproduction.md`: fix targets and a two-way tolerance first, take inputs from the paper, treat differences as findings, and never tune parameters until the numbers match.
-
-## Exit
+When the scoping note's workflow is Reproduction, follow `references/reproduction.md`.
 
 When a result matters (goes in a paper, is reused, or feeds a pipeline), suggest `/bio-formalise`. When pausing, suggest `/bio-handoff`.
 

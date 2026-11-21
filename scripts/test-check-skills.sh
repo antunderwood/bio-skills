@@ -67,9 +67,9 @@ fresh
 expect_pass "clean tree"
 
 fresh
-drop_line skills/bio-webapp/SKILL.md '^## Coordinates$'
-expect_fail "bio-webapp loses its Coordinates heading" \
-  "skills/bio-webapp/SKILL.md: missing heading '## Coordinates'" 1
+drop_line skills/bio-webapp/SKILL.md '^## Coordinates and drawing$'
+expect_fail "bio-webapp loses its Coordinates and drawing heading" \
+  "skills/bio-webapp/SKILL.md: missing heading '## Coordinates and drawing'" 1
 
 fresh
 drop_line skills/bio-grill/SKILL.md '^\| .* \| Web app \| '
@@ -152,11 +152,6 @@ fresh
 replace_in skills/bio-webapp/references/provenance.md 'does not prove' 'proves'
 expect_fail "bio-webapp provenance reference no longer says what the check does not prove" \
   "skills/bio-webapp/references/provenance.md: does not say 'does not prove'" 1
-
-fresh
-replace_in skills/bio-webapp/references/accessibility-theming.md 'Swap test' 'Restyle test'
-expect_fail "bio-webapp accessibility reference loses the swap test" \
-  "skills/bio-webapp/references/accessibility-theming.md: does not say 'Swap test'" 1
 
 fresh
 rm "$w/skills/bio-webapp/references/provenance.md"
