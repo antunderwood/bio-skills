@@ -11,7 +11,7 @@ Bio Skills is a set of 28 small, composable agent skills for building bioinforma
 Three differences drive every adaptation:
 
 - **Silent wrongness.** Pocock's agents fail by producing code that breaks. Bioinformatics code more often runs cleanly and returns plausible, wrong numbers (coordinate off-by-one, wrong genome build, wrong strand).
-- **The independent check problem.** If the agent writes both the code and the expected test values from one misunderstanding, the tests confirm the misunderstanding. Every test needs a source of truth independent of the implementer (software engineers call this an oracle).
+- **The independent check problem.** If the agent writes both the code and the expected test values from one misunderstanding, the tests confirm the misunderstanding. Every test needs a source of truth independent of the implementer.
 - **Data policy.** Agents read data into a model's context. Controlled-access human data must never get there, so every data-touching skill checks a per-repo `data_policy`, restricted by default.
 
 The set covers eight kinds of work, called workflows: packages in any language (Python, R and Rust have their own skills), Rust tools (new or ported), pipelines in Nextflow, Snakemake or another engine, bespoke analyses, publication figures, maintenance of existing code, reproduction of published results, and static client-side web apps. Defaults are strict because the audience is a wider group, and every skill explains itself.
