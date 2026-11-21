@@ -1,6 +1,6 @@
 # Bio Skills
 
-A set of agent skills for building bioinformatics software and analyses, adapted from Matt Pocock's skills. This glossary fixes the vocabulary used in the skills and the design doc.
+A set of agent skills for building bioinformatics software and analyses, adapted from Matt Pocock's skills. This glossary fixes the vocabulary used in the skills and the design doc. Where a heading has an `_Avoid_` line, the avoided words are older or more technical names you may meet elsewhere.
 
 ## Language
 
@@ -19,8 +19,14 @@ A model-invoked skill holding the conventions for one language or workflow engin
 _Avoid_: Language skill, toolchain skill
 
 **Stack contract**:
-The list of things any stack must provide (layout, a fast feedback loop, test framework, lint and format, lockfile, distribution, CI), used as the generic fallback when a language or engine has no stack skill of its own.
+The list of things any stack must provide (layout, a fast feedback loop, test framework, lint and format, pinned versions file, distribution, automatic checks), used as the generic fallback when a language or engine has no stack skill of its own.
 _Avoid_: Generic stack skill
+
+**Pinned versions file** (lockfile):
+A file, committed with the code, that records the exact version of every software dependency so a rebuild gives the same environment.
+
+**Automatic checks** (CI, continuous integration):
+Tests and checks the hosting service runs by itself on every push to the repo.
 
 **Tracker**:
 Where specs and tickets live: GitHub, GitLab or local files, set once in `.bio-skills.yaml` and reached through a small set of verbs rather than tool-specific commands.
@@ -39,28 +45,48 @@ _Avoid_: Repo kind
 There are eight workflows: Package, Rust tool (new, or a port from another language), Pipeline (Nextflow, Snakemake or another engine), Analysis, Figures, Maintenance (changing existing code in any stack), Reproduction (re-deriving a published result) and Web app (a static, client-side page for biological data, with no backend).
 
 **Web app**:
-A static, client-side page that shows or computes on biological data in the browser, either a results explorer (shipped, precomputed public data) or a public calculator (a small user file processed locally); it has no backend, and user data never leaves the browser, which a network-egress test proves.
+A static, client-side page that shows or computes on biological data in the browser, either a results explorer (shipped, precomputed public data) or a public calculator (a small user file processed locally); it has no backend, and user data never leaves the browser, which a test of the page's network traffic proves.
 _Avoid_: Dashboard, web service
 
 **Spine**:
-The shared sequence grill, spec, tickets, implement (with TDD and review) that the Package, Rust tool, Pipeline, Maintenance and Web app workflows follow in full; analysis, reproduction and figures replace its front or run shorter paths.
+The shared sequence grill (interview), spec, tickets, implement (with TDD and review) that the Package, Rust tool, Pipeline, Maintenance and Web app workflows follow in full; analysis, reproduction and figures replace its front or run shorter paths.
 _Avoid_: Pipeline (reserved for the Pipeline workflow)
 
 ### Testing
 
-**Oracle**:
-An independent source of expected values, so tests cannot merely confirm the implementer's own misunderstanding. Ranked strongest to weakest: hand-verified fixture, simulation with known truth, community truth set, differential test against an established tool, invariant test, characterisation test.
-_Avoid_: Reference values, golden values
+**Independent check**:
+A source of expected values that does not come from the implementer alone, so tests cannot merely confirm the implementer's own misunderstanding. Ranked strongest to weakest: hand-verified test file, simulation with known truth, community truth set, comparison with an established tool, test of a rule that must always hold, characterisation test.
+_Avoid_: Oracle, reference values, golden values
 
 **Characterisation test**:
-A test that freezes current output to prove "unchanged", never "correct"; the weakest oracle level and never sufficient alone.
+A test that freezes current output to prove "unchanged", never "correct"; the weakest level of independent check and never sufficient alone.
 _Avoid_: Snapshot test (except for Nextflow plumbing snapshots)
 
-**Fixture**:
+**Test file**:
 A small input used in tests, with recorded provenance: hand-written, simulated with known truth, or a public subsample.
-_Avoid_: Test data, sample data
+_Avoid_: Fixture, test data, sample data
+
+**Test boundary**:
+The point in the code where a test checks behaviour, agreed before building, so tests survive internal rewrites.
+_Avoid_: Seam
+
+**Rule that must always hold**:
+A property true for every valid input (for example "output intervals never overlap"), checked on many generated inputs.
+_Avoid_: Invariant
+
+**Write a failing test, make it pass, tidy**:
+The build loop for each piece of work: first a test that fails for the right reason, then the least code that passes it, then cleaning up with the tests still green.
+_Avoid_: Red-green-refactor (TDD, test-driven development, is the same idea)
 
 ### Planning artefacts
+
+**Interview**:
+The structured question-and-answer round, down a decision tree, that `/bio-grill` and `bio-grilling` run with you; facts are looked up rather than asked.
+_Avoid_: Grill, grilling
+
+**Decision record** (ADR, architecture decision record):
+A short file in `docs/adr/` saying what was decided and why, written when a choice is hard to reverse, surprising without context, or the result of a real trade-off.
+_Avoid_: ADR (the abbreviation is fine once defined)
 
 **Scoping note**:
 The file `/bio-grill` writes in `docs/scoping/` recording the chosen workflow, prior art, facts, risks and open questions; it precedes the spec.
@@ -70,11 +96,12 @@ The GitHub issue holding a piece of work's scientific and engineering contract.
 _Avoid_: PRD, requirements doc
 
 **Ticket**:
-One tracer-bullet slice of a spec, as a GitHub issue with blocking edges.
-_Avoid_: Task, story
+One thin end-to-end piece of a spec, as a GitHub issue that says which other tickets must finish first.
+_Avoid_: Task, story, vertical slice
 
-**Tracer bullet**:
-The thinnest end-to-end slice that runs on a fixture in under 60 s before any step is deepened.
+**Thin end-to-end first version**:
+The smallest version that runs from input to output on a test file in under 60 s, built before any step is deepened.
+_Avoid_: Tracer bullet
 
 **Lab log**:
 The `analysis/LOG.md` file in which each analysis step is written down before it runs, with its hypothesis and what would refute it.

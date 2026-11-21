@@ -1,6 +1,6 @@
 # Pre-release review
 
-Reviewed 26 Oct 2026. Web claims were gathered by research agents; anything marked UNVERIFIED was not confirmed against a primary source. Dataset sizes and accessions should be re-checked when the smoke test is run.
+Reviewed 26 Oct 2026. Web claims were gathered by research agents; anything marked UNVERIFIED was not confirmed against a primary source. Re-check dataset sizes and accessions when the smoke test is run.
 
 ## Verdict
 
@@ -12,7 +12,7 @@ Bio Skills is a process layer for authoring and verifying code and analyses. It 
 | --- | --- |
 | Bulk RNA-seq, ChIP/ATAC, methylation, variant pipelines, tools, packages, figures, reproduction | Clean |
 | Single-cell, metagenomics, assembly, long-read and SV, GWAS, phylogenetics, multi-omics | Partial: method-specific pitfalls not covered (ancestry confounding, database versions, build-specific truth sets) |
-| ML for biology, services and dashboards, HPC and cloud, Quarto reports | Fits badly: declared out of scope |
+| ML for biology, services and dashboards, HPC and cloud, Quarto reports | Fits badly: out of scope |
 | Container building, data submission (SRA, GEO), benchmarking against truth sets | Missing |
 | Clinical or regulated pipelines | Declared out of scope |
 
@@ -20,7 +20,7 @@ The kinds reviewed here (all but Web app, added later) mix artefacts (package, p
 
 ## Gaps against published guidance
 
-- Licence, CITATION.cff, semver, DOI deposit (Wilson 2017, FAIR4RS, nf-core guidelines).
+- Licence, CITATION.cff, semver, DOI deposit (Wilson 2017, FAIR4RS, nf-core guidelines). CITATION.cff is the standard file telling others how to cite software; semver is major.minor.patch version numbering.
 - Benchmark methodology: confident regions, haplotype-aware comparison, stratified metrics (Krusche 2019).
 - Power and replicate planning for differential expression (Schurch 2016).
 - Raw data read-only and backup, keeping intermediates (Sandve 2013, Wilson 2017).
@@ -28,15 +28,15 @@ The kinds reviewed here (all but Web app, added later) mix artefacts (package, p
 
 ## Suggested improvements, by value over cost
 
-1. A `bio-release` skill (licence, CITATION.cff, semver tied to numeric-output changes, changelog, tag, optional DOI).
+1. A `bio-release` skill (licence, CITATION.cff, version numbers tied to changes in numeric output, changelog, tag, optional DOI).
 2. A benchmarking mode in `bio-tdd` or `bio-fixtures`.
-3. One-line additions: replicates and power plus split leakage in the Analysis checklist; container build and digest in `bio-repro`; a difference ledger and stop rule for Reproduction; bisect before fix for Maintenance; data-submission checks in `bio-handoff` (verify requirements first).
+3. One-line additions: replicates and power plus train/test leakage in the Analysis checklist; container build and digest in `bio-repro`; a difference log and stop rule for Reproduction; finding the breaking change before fixing it for Maintenance; data-submission checks in `bio-handoff` (verify requirements first).
 4. Technical enforcement of `restricted` (Claude Code deny rules or hooks installed by `bio-setup`), and a deliberately `restricted` pilot repo, because open data cannot test the restriction.
-5. Outcome evals: seeded-bug tasks the oracle should catch (`claude plugin eval`).
+5. Tests of whether the skills work: seeded-bug tasks the independent check should catch (`claude plugin eval`).
 
 ## Prior art and positioning
 
-K-Dense (177 skills), GPTomics bioSkills (hundreds of skills, shown as archived), and SciAgent-Skills are domain-knowledge libraries. Anthropic's bio-research plugin runs existing pipelines. No process-discipline set was found (absence of evidence only). Claim: a process layer, not a knowledge library. Distinctive: oracle hierarchy, restricted-by-default data policy, lab log with comparison counting, characterise before change. Do not claim breadth, measured benefit or "first".
+K-Dense (177 skills), GPTomics bioSkills (hundreds of skills, shown as archived), and SciAgent-Skills are domain-knowledge libraries. Anthropic's bio-research plugin runs existing pipelines. No process-discipline set was found (absence of evidence only). Claim: a process layer, not a knowledge library. Distinctive: ranked independent checks, restricted-by-default data policy, lab log with comparison counting, characterise before change. Do not claim breadth, measured benefit or "first".
 
 ## Smoke-test datasets
 
@@ -57,7 +57,7 @@ Read from the paper (PMC4057123, characters 0 to 100000 of the page only):
 - The full list is Table S3, a supplementary file not yet read.
 - The paper used TopHat 2.0.4, Cufflinks and Cuffdiff 2.0.2 on hg19 RefSeq, reporting FPKM. Whether donor was a blocking factor is not stated.
 
-This is therefore a **method-divergent reproduction**, not an exact one: a count-based re-analysis (for example DESeq2 with cell line as a blocking factor) will not give the same 316 genes. The pass criteria should be set before running, for example: all 17 Table 1 genes recovered with the same direction, and overlap with Table S3 reported with the divergence causes logged (counts vs FPKM, annotation, donor term). That makes it a good test of the lab log and difference ledger, and a poor test of exact numeric agreement.
+This is therefore a **method-divergent reproduction**, not an exact one: a count-based re-analysis (for example DESeq2 with cell line as a blocking factor) will not give the same 316 genes. The pass criteria should be set before running, for example: all 17 Table 1 genes recovered with the same direction, and overlap with Table S3 reported with the divergence causes logged (counts vs FPKM, annotation, donor term). That makes it a good test of the lab log and difference log, and a poor test of exact numeric agreement.
 
 Other UNVERIFIED items: GIAB licence, 10x PBMC licence, whether `airway` counts were generated in a way comparable to the paper, Table S3 contents. No single-cell reproduction target was found (the PBMC 3k Seurat tutorial has no published results table).
 
