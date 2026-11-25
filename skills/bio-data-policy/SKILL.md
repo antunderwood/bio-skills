@@ -5,6 +5,8 @@ description: Rules for what an agent may read, copy, print or commit from biolog
 
 # bio-data-policy
 
+**The agent applies this when relevant. You do not type it.**
+
 Anything you read enters the agent's context and may be copied into tests, issues, commits or chat. This skill decides what is allowed.
 
 Restricted data is anything that is not public or not cleared for the agent by its owner or custodian: personal, clinical or controlled-access data, and also commercially confidential or unpublished data, whatever the species. A custodian may forbid any hosted model: then the human runs everything and reports aggregates, which is `restricted` taken to its limit.

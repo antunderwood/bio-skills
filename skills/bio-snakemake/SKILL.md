@@ -5,6 +5,8 @@ description: Conventions for Snakemake pipelines in Snakemake workflow catalog s
 
 # bio-snakemake
 
+**The agent applies this when relevant. You do not type it.**
+
 Follow the standardized layout used by the Snakemake workflow catalog so workflows can be deployed with `snakedeploy` and read by anyone familiar with the convention.
 
 ## Layout

@@ -5,6 +5,8 @@ description: Design bioinformatics code as modules with small, typed interfaces 
 
 # bio-module-design
 
+**The agent applies this when relevant. You do not type it.**
+
 ## Vocabulary
 
 - **Module:** anything with an interface (function, class, crate, Nextflow subworkflow).

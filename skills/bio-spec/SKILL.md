@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # bio-spec
 
+**You type this:** `/bio-spec`. The agent never starts it by itself.
+
 Synthesise, do not interview again. Read the scoping note from `/bio-scope` in `docs/scoping/` first: its risks feed the spec, and its blocking open questions become `bio:needs-human` tickets. If something essential is missing, ask at most three questions, together in one round, and mark the rest as open questions.
 
 ## Spec structure

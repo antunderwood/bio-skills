@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # bio-formalise
 
+**You type this:** `/bio-formalise`. The agent never starts it by itself.
+
 ## Steps
 
 1. **Inventory.** Read the relevant LOG.md entries, scripts, and notebooks. List the computation steps and every implicit decision (filters, thresholds, parameter values, reference versions). Each implicit decision without a decision records (in `docs/decisions/`) gets one, or a `bio:needs-human` question.

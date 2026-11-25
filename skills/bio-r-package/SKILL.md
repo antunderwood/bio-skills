@@ -5,6 +5,8 @@ description: Conventions for bioinformatics R packages and R analysis projects u
 
 # bio-r-package
 
+**The agent applies this when relevant. You do not type it.**
+
 ## Layout
 
 ```

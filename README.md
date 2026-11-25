@@ -55,7 +55,7 @@ Out of scope: machine-learning model development, web services with a backend, d
 
 **Regulated and clinical use.** The records these skills produce (a spec with a scientific contract, decision records, an independent check, provenance records, a named scientific reviewer) are compatible with GxP-style documentation, but they are not a validation. Not provided: electronic signatures, audit trails, locked approved decisions, requirement-to-test traceability, qualification protocols, or independent human validation.
 
-**Other agents and platforms.** Claude Code is the supported agent; others are best effort. The ten skills you type yourself begin "Run this skill only when the user asks for it by name", because only Claude Code enforces this setting. On Windows use WSL2 (samtools and most bioconda tools have no native Windows build). On arm64 machines, amd64-only container images run under emulation and are slower.
+**Other agents and platforms.** Claude Code is the supported agent; others are best effort. The ten skills you type yourself are marked `disable-model-invocation`, so the agent cannot start them on its own; only Claude Code enforces this setting. On Windows use WSL2 (samtools and most bioconda tools have no native Windows build). On arm64 machines, amd64-only container images run under emulation and are slower.
 
 ## How the skills fit together
 
@@ -115,6 +115,8 @@ Design detail: [docs/design.md](docs/design.md).
 ![Skill flow: from /bio-scope to tested code or a checked figure](docs/skill-flow.png)
 
 ## Skills
+
+There are two kinds. **Commands you type** start a step and work with you; each also names the next command but never runs it. **Skills the agent applies** are rules and methods the commands (and the agent, when relevant) pull in; you never type them. Each SKILL.md says which kind it is on the line under its title.
 
 Commands you type:
 

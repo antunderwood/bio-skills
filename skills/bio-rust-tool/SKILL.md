@@ -5,6 +5,8 @@ description: Conventions for bioinformatics command-line tools in Rust, new or a
 
 # bio-rust-tool
 
+**The agent applies this when relevant. You do not type it.**
+
 ## Layout
 
 Start flat for a small tool (one `lib.rs`); split into the layout below when a file passes about 300 lines.

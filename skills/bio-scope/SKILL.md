@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # bio-scope (the planning interview)
 
+**You type this:** `/bio-scope`. The agent never starts it by itself.
+
 Reach shared understanding before anything is built, including about the things nobody has thought to ask yet. Uses `bio-interview` (the interview method), `bio-inspect-data` (facts from data), `bio-conventions`, and `bio-data-policy`.
 
 The output is understanding written down: a scoping note, GLOSSARY.md updates (the project's list of agreed terms) and draft decision records (in `docs/decisions/`). Do not start building.

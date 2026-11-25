@@ -300,4 +300,11 @@ for f in skills/*/SKILL.md; do
   [ "$w" -le "$MAX_WORDS" ] || fail "$f: $w words, over the $MAX_WORDS word budget (move detail to references/)"
 done
 
+# 8. Each SKILL.md says on the line under its title whether you type it or the agent applies it,
+# matching its disable-model-invocation setting.
+for f in skills/*/SKILL.md; do
+  if grep -q '^disable-model-invocation: true' "$f"; then want='[*][*]You type this:'; else want='[*][*]The agent applies this'; fi
+  sed -n '/^# /,$p' "$f" | sed -n '2,3p' | grep -q "^$want" || fail "$f: the line under the title must say whether you type it or the agent applies it"
+done
+
 exit $bad

@@ -5,6 +5,8 @@ description: Disciplined loop for hard bugs, wrong results and performance regre
 
 # bio-diagnose
 
+**The agent applies this when relevant. You do not type it.**
+
 Once there is a signal that reliably catches the bug, the rest is narrowing down. Build the signal before forming theories.
 
 ## Loop

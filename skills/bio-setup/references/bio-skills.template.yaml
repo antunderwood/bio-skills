@@ -19,13 +19,22 @@ tracker:                          # where specs and tickets live; verbs in refer
     ready_for_agent: "bio:ready-for-agent"
     science_review: "bio:science-review"
 
-reference:                        # the versioned thing the data is read against; or `reference: none`; a list of entries with `role: paper | input` for Reproduction
-  kind: genome                      # genome | database | none
-  organism: Homo sapiens            # genome only
-  assembly: GRCh38                  # genome: exact assembly name; database: its name
-  source: GENCODE                   # GENCODE | Ensembl | RefSeq | UCSC | other
-  release: "46"
-  contig_style: chr                 # genome only: chr | bare | other (for example a single accession-named contig)
+data_types: [rna-seq]               # assay or data types, for example wgs | rna-seq | chip | single-cell | long-read | proteomics | metagenomics; picks the glossary terms to seed
+controlled_access: false            # true if any data is human-subject or controlled-access (dbGaP, EGA, an access agreement); forces restricted
+
+reference:                          # versioned things the data is read against, one entry each; or `reference: none`. Use roles such as primary | spike-in | host | transcriptome; Reproduction uses paper | input
+  - role: primary
+    kind: genome                    # genome | database
+    organism: Homo sapiens          # genome only
+    assembly: GRCh38                # genome: exact assembly name; database: its name
+    source: Ensembl                 # genome source: GENCODE | Ensembl | RefSeq | UCSC | other
+    release: "112"
+    contig_style: chr               # genome only: chr | bare | other (for example a single accession-named contig)
+    annotation:                     # genome only; may differ from the genome's source
+      source: GENCODE
+      release: "46"
+
+environment: uv                     # the committed environment manager, detected not migrated: uv | pixi | conda | renv | docker | other
 
 paths:
   glossary: GLOSSARY.md

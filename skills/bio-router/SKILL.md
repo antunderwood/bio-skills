@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # bio-router
 
+**You type this:** `/bio-router`. The agent never starts it by itself.
+
 Recommend the next skill. Do not run it; tell the user which skill to invoke (a slash command in Claude Code) and why, in two or three lines.
 
 ## Decision table

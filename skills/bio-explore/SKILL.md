@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # bio-explore
 
+**You type this:** `/bio-explore`. The agent never starts it by itself.
+
 Spec-first does not fit work whose answer is unknown. This skill keeps exploration honest and traceable: exploration generates hypotheses, it does not confirm them. Checklists live in `references/`: `analysis-plan.md`, `robustness-checklist.md`, `count-data.md`, `setup.md`, `reproduction.md`. Literature sources for them are in `references/sources.md`.
 
 **Data sources.** Public data, a paper's data (Reproduction), or your own group's data (unpublished, in-house). Own-group data has no published answer to check against, so the controls, robustness set and status labels carry the whole burden of trust. Its data policy is usually `restricted` (see `bio-data-policy`): read headers and aggregates only, and log which samples and metadata the human supplied.

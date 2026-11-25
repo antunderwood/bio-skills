@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # bio-handoff
 
+**You type this:** `/bio-handoff`. The agent never starts it by itself.
+
 Write `docs/handoff/YYYY-MM-DD-<slug>.md` (or a comment on the relevant tracker issue if the user prefers) with:
 
 1. **Goal** in one sentence and links to spec, tickets, decision records.

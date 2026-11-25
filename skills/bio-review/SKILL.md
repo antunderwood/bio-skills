@@ -5,6 +5,8 @@ description: Three-axis review of a diff for bioinformatics code: engineering qu
 
 # bio-review
 
+**The agent applies this when relevant. You do not type it.**
+
 Review has three axes, run in parallel by separate reviewer agents. The third axis is specific to bioinformatics: code can match the spec and pass review while computing the wrong science.
 
 ## Run

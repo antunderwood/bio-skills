@@ -72,6 +72,11 @@ expect_fail "a SKILL.md body goes over the word budget" \
   "skills/bio-handoff/SKILL.md: [0-9]+ words, over the 1600 word budget" 1
 
 fresh
+drop_line skills/bio-interview/SKILL.md '^[*][*]The agent applies this'
+expect_fail "a skill loses its typed-or-agent marker" \
+  "skills/bio-interview/SKILL.md: the line under the title must say" 1
+
+fresh
 drop_line skills/bio-webapp/SKILL.md '^## Coordinates and drawing$'
 expect_fail "bio-webapp loses its Coordinates and drawing heading" \
   "skills/bio-webapp/SKILL.md: missing heading '## Coordinates and drawing'" 1

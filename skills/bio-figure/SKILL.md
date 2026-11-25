@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # bio-figure
 
+**You type this:** `/bio-figure`. The agent never starts it by itself.
+
 A figure is an argument. Start from the claim, not the plot type, and never trust library defaults. This skill holds all the figure rules; `bio-figure-craft` (Python) and `bio-figure-craft-r` (R) only give the code for them.
 
 References, read when a step points to them: `references/chart-forms.md` (which chart for which claim), `references/figure-qc.md` (checklist), `references/figqc.py` (automated checks, matplotlib only), `references/venues.md` (journal sizes and the default profile), `references/sources.md` (papers and web pages behind the advice).

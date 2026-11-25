@@ -5,6 +5,8 @@ description: Matplotlib code for scientific figures: sizes in mm, fonts, palette
 
 # bio-figure-craft
 
+**The agent applies this when relevant. You do not type it.**
+
 The rules (colour, statistics, layout, checks) are in `bio-figure`. This file is how to meet them in matplotlib.
 
 - One shared `figures/style.py` with `apply_style()` and palette constants; every script imports it. Quick looks may use defaults plus `apply_style()`.

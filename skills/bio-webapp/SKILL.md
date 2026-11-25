@@ -5,6 +5,8 @@ description: Conventions for static, client-side web apps for biological data us
 
 # bio-webapp
 
+**The agent applies this when relevant. You do not type it.**
+
 ## Browser apps
 
 Static, client-side apps only: no backend, and user data never leaves the browser. The build output is one static folder. Large indexed inputs (BAM, CRAM, bigWig) and anything needing a server are out of scope; stop and tell the human. This skill is the single home for web-app rules; other skills point here.

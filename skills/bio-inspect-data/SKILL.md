@@ -5,6 +5,8 @@ description: Inspect biological data files before writing code or asking questio
 
 # bio-inspect-data
 
+**The agent applies this when relevant. You do not type it.**
+
 Facts come from the files, not from the human's memory or your assumptions. Apply `bio-data-policy` first: under `restricted`, read headers and aggregates only.
 
 ## Per format
@@ -26,7 +28,8 @@ The table covers common genomic formats. For any other format (single-cell objec
 
 ## Always report
 
-- The reference actually found (assembly and annotation, or a database release), versus what `.bio-skills.yaml` says. **Any mismatch is a stop-and-tell.**
+- The reference actually found (assembly and annotation, or a database release), versus every entry of `reference` in `.bio-skills.yaml` (a repo may list several by role: a spike-in or host genome, a transcriptome). Compare the genome and its annotation separately, since their source and release can differ. **Any mismatch is a stop-and-tell.**
+- If `controlled_access: true` in `.bio-skills.yaml`, treat the data as `restricted` whatever `data_policy` says.
 - Contig naming across all inputs; mismatches between files.
 - Coordinate convention per file.
 - Anything surprising (unsorted, mixed encodings, missing index, duplicated IDs).

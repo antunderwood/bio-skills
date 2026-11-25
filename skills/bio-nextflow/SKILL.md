@@ -5,6 +5,8 @@ description: Conventions for Nextflow DSL2 pipelines in nf-core style without st
 
 # bio-nextflow
 
+**The agent applies this when relevant. You do not type it.**
+
 nf-core style, not strict compliance: borrow the structure, modules, test profile and nf-test; skip template sync and full lint unless the project opts in (record as a decision record; see bio-setup).
 
 ## Layout

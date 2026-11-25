@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # bio-tickets
 
+**You type this:** `/bio-tickets`. The agent never starts it by itself.
+
 ## Principles
 
 - **Ticket 1 is the thin end-to-end first version**: the thinnest path from real input format to real output format, on the tiny test input file, with the feedback-loop command wired into CI (automated test runs). Everything else deepens it. For a port or Maintenance of existing code, ticket 1 is instead the characterisation script (a test that freezes current outputs on test input files, with tool and data versions recorded, before any change), and the first version is ticket 2.

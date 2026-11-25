@@ -5,6 +5,8 @@ description: Build small, checkable test input files for bioinformatics code: ha
 
 # bio-test-files
 
+**The agent applies this when relevant. You do not type it.**
+
 A test file is a small input file with a known correct answer. This skill says how to make them.
 
 ## Kinds of test file

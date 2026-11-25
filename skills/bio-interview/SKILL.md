@@ -5,6 +5,8 @@ description: The interview method used by bio-scope, bio-setup, bio-explore and 
 
 # bio-interview (the interview method)
 
+**The agent applies this when relevant. You do not type it.**
+
 Adapted from Matt Pocock's `grilling`.
 
 ## Method

@@ -5,6 +5,8 @@ description: ggplot2 code for scientific figures in R: sizes in mm, fonts, palet
 
 # bio-figure-craft-r
 
+**The agent applies this when relevant. You do not type it.**
+
 The R counterpart of `bio-figure-craft`. The rules (colour, statistics, layout, checks) are in `bio-figure`; this file is how to meet them in R. Layout and checking in R are untested: there is no automated overlap or palette check for ggplot2, so compare the PNG against `bio-figure/references/figure-qc.md` by eye and run `pdffonts` on the PDF.
 
 - Shared `figures/style.R` defining `theme_pub()` (based on `theme_classic()`), palette constants and `save_fig()`; every script sources it.

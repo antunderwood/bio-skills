@@ -5,6 +5,8 @@ description: Reproducibility discipline for bioinformatics: pinned environments,
 
 # bio-repro
 
+**The agent applies this when relevant. You do not type it.**
+
 ## Environments
 
 | Project type | Pin with (the language's native lockfile; these are the supported stacks) |
@@ -17,6 +19,8 @@ description: Reproducibility discipline for bioinformatics: pinned environments,
 | webapp | `package-lock.json` committed; CI runs `npm ci`, never `npm install`; Node pinned by a committed `.nvmrc`; browser binaries for Playwright pinned through the locked `@playwright/test` version |
 | other language or engine | that ecosystem's native lockfile or version manager (for example `Manifest.toml`, `go.sum`, a pinned build file, `conda-lock` or `pixi.lock`), or a container pinned by digest; see `bio-setup/references/stack-contract.md` |
 | analysis / figures | uv project (`uv.lock`) for Python (or `pixi.lock` or `conda-lock` where non-Python system libraries matter, as on a shared cluster); `renv.lock` for R (record `sessionInfo()` with each result); external CLI tools via a pinned container or pixi/conda lockfile, named in LOG.md |
+
+If `.bio-skills.yaml` sets `environment` to a manager the repo already uses (for example `conda` or `renv`), keep it and pin it with its own lock file; do not migrate to the table's default.
 
 ## References and external data
 

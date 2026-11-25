@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # bio-implement
 
+**You type this:** `/bio-implement`. The agent never starts it by itself.
+
 ## Steps
 
 1. **Load context.** The ticket and its spec (tracker command `read an issue`); GLOSSARY.md; relevant decision records (`docs/decisions/`); `.bio-skills.yaml`. Confirm blockers are closed (with the `files` tracker, tickets are files in `docs/issues/` and "closed" means merged to the default branch).
