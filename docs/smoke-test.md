@@ -12,11 +12,11 @@ Three kinds of work were run end to end in scratch directories by subagents that
 
 ## What the skills added
 
-- The harness with a mutation check made "change nothing else" verifiable.
+- The script with a mutation check made "change nothing else" verifiable.
 - The `bio-conventions` zero-length row exposed the silent whole-contig mask.
 - The preference order for independent checks stopped the agent copying bedtools output, which aborts on `0 0`.
 - Targets fixed in advance kept the Reproduction result honest.
-- Fixing the model in a decision record (ADR) first, plus re-running with each sample dropped in turn (leave-one-out), exposed the fragile DE count.
+- Fixing the model in a decision record first, plus re-running with each sample dropped in turn (leave-one-out), exposed the fragile DE count.
 - None of the agents judged that the skills improved the analysis itself.
 
 ## Overhead
@@ -48,7 +48,7 @@ Both skills were rewritten after a survey of best practice. Two re-tests (full-p
 
 ## Web app case, 5 Nov 2026
 
-This is a mechanical check of the scaffold that `bio-webapp` describes, not a simulated agent run through the skills, so it does not show that an agent produces such a scaffold. It shows only that the test that no data leaves the browser passes when the app is clean and fails when a third-party request is added.
+This is a mechanical check of the starter skeleton that `bio-webapp` describes, not a simulated agent run through the skills, so it does not show that an agent produces such a starter skeleton. It shows only that the test that no data leaves the browser passes when the app is clean and fails when a third-party request is added.
 
 What ran, in a copy of the scratch app (Vite, React, TypeScript, Playwright; Chromium; Content Security Policy (CSP) `default-src 'self'; connect-src 'self'; img-src 'self' data:`), using only that test (`npx playwright test tests/app.spec.ts -g "no egress"`) after `npm run build`:
 
@@ -62,9 +62,9 @@ The `.invalid` host cannot resolve, and the body was a toy test input. The origi
 
 Not run: the other tests in the scratch app; the offline check (`setOffline`) and the visible privacy statement assertion, which this test does not contain; the case with the CSP wholly absent; the Pages workflow; any run of the skills by an agent or a person.
 
-## Simulated `/bio-grill` runs on web app prompts, 5 Nov 2026
+## Simulated `/bio-scope` runs on web app prompts, 5 Nov 2026
 
-Four prompts were given to agents told to follow `/bio-grill` as written, in scratch directories, with nothing written to GitHub. No customer data was used; the prompts are paraphrased.
+Four prompts were given to agents told to follow `/bio-scope` as written, in scratch directories, with nothing written to GitHub. No customer data was used; the prompts are paraphrased.
 
 | Run | Prompt (paraphrase) | Classification reached | Result |
 | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ Four prompts were given to agents told to follow `/bio-grill` as written, in scr
 All four met the issue's classification criteria. What each exposed:
 
 - **a and b:** with no `.bio-skills.yaml`, Phase 0 said to stop unless the user took the light path, but light never applies to a Web app. The agents assumed full or restricted and noted the gap. The scoping-note template did not list Web app, and the Web app checklist did not say to read `bio-webapp`.
-- **c and d:** requests that fit the Web app row on the surface but hit its exclusions (backend, accounts, customer data on a server, BAM) were handled correctly, but only by judgement, because the skill said nothing. In d the decision record could not be written from the template because the scratch repo had no `docs/adr`.
+- **c and d:** requests that fit the Web app row on the surface but hit its exclusions (backend, accounts, customer data on a server, BAM) were handled correctly, but only by judgement, because the skill said nothing. In d the decision record could not be written from the template because the scratch repo had no `docs/decisions`.
 
 Fixes, each with a check in `scripts/check-skills.sh` seen failing before it passed:
 
@@ -85,7 +85,7 @@ Fixes, each with a check in `scripts/check-skills.sh` seen failing before it pas
 3. The scoping-note template lists Web app and maps `/bio-spec` to it.
 4. The Web app checklist tells the agent to read `bio-webapp`.
 5. A new Phase 1 step 5 covers a request that fits the Web app row but hits its exclusions: say so, name the closest workflows, ask whether to re-scope, and if nothing fits record it as uncovered and stop.
-6. The Web app decision record points to `skills/bio-setup/references/adr-template.md` when the repo has no `docs/adr`.
+6. The Web app decision record points to `skills/bio-setup/references/decision-template.md` when the repo has no `docs/decisions`.
 
 What was simulated and what was not:
 
@@ -104,7 +104,7 @@ Two simulated runs followed the revised skills: a Perl, GitLab, Slurm and Apptai
 
 ## Fixes applied
 
-The text changes to the skills from these runs are now in `skills/` and their git history; they are not repeated here. The README and design doc agree that a short `/bio-grill` pass runs first.
+The text changes to the skills from these runs are now in `skills/` and their git history; they are not repeated here. The README and design doc agree that a short `/bio-scope` pass runs first.
 
 ## Open
 
@@ -116,11 +116,11 @@ The text changes to the skills from these runs are now in `skills/` and their gi
 
 These run logs were moved out of `skills/bio-webapp/SKILL.md` (issue 14). They record what was run on throwaway scratch apps while the skill was written, and what was not. They are not a simulated agent run through the skills.
 
-**Feedback loop (Commands).** Verified end to end on a scratch scaffold: the build took about 1 s and the Playwright test about 2 s.
+**Feedback loop (Commands).** Verified end to end on a scratch starter skeleton: the build took about 1 s and the Playwright test about 2 s.
 
-**CSP console messages (test that no data leaves the browser).** With a strict CSP in place a blocked third-party fetch produced only console messages and no `request` event, and a request-only listener passed while the app was trying to send data out (observed on a scratch scaffold, Chromium via Playwright). With the CSP absent the same fetch does appear as a request.
+**CSP console messages (test that no data leaves the browser).** With a strict CSP in place a blocked third-party fetch produced only console messages and no `request` event, and a request-only listener passed while the app was trying to send data out (observed on a scratch starter skeleton, Chromium via Playwright). With the CSP absent the same fetch does appear as a request.
 
-**Header delivery (Privacy controls).** Verified on a scratch scaffold: the same policy delivered as a header (meta tag removed) lets the app work and blocks a deliberate third-party fetch, and the test goes red on it via the console message.
+**Header delivery (Privacy controls).** Verified on a scratch starter skeleton: the same policy delivered as a header (meta tag removed) lets the app work and blocks a deliberate third-party fetch, and the test goes red on it via the console message.
 
 **Verified on a scratch app (provenance).** A 2-line BED with a hand-written provenance JSON passed 2 Vitest cases and 1 Playwright test; the full scratch suite was 23 Vitest and 5 Playwright tests, all green. Changing one coordinate in the data file without touching the record turned the checksum Vitest case and the Playwright test red; restoring turned both green. The Playwright test was not run red before the display was added; the red evidence is the mutation.
 

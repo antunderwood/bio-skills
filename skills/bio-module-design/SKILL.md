@@ -8,7 +8,7 @@ description: Design bioinformatics code as modules with small, typed interfaces 
 ## Vocabulary
 
 - **Module:** anything with an interface (function, class, crate, Nextflow subworkflow).
-- **Depth:** behaviour hidden divided by interface size. A deep module has a small interface and does a lot inside; that is good.
+- **Depth:** behaviour hidden divided by interface size. A deep module (small set of inputs and outputs, a lot done inside) is good.
 - **Test boundary:** a boundary kept on purpose so the inside can change without breaking callers. Tests sit at these boundaries.
 - **Deletion test:** if deleting this module would concentrate its complexity in one caller, it earns its place. If the complexity would just move around, the module is shallow.
 

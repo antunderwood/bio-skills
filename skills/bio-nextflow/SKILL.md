@@ -42,7 +42,7 @@ tests/                     # nf-test: pipeline-level tests
 - **Outputs:** choose `publishDir` (older) or workflow `output {}` blocks and record which in a decision record (see bio-setup).
 - **Provenance:** `pipeline_info/` holds only a timeline and trace by default; also record the git commit, command, pinned-versions hash and tool versions (`workflow.commitId`, `workflow.commandLine`, `workflow.revision`; handle remote `outdir`s and a dirty tree explicitly).
 - **Determinism:** same inputs give the same outputs; nf-test snapshots catch drift. Strip timestamps or non-deterministic headers before snapshotting, and note it.
-- **Data policy:** test profile uses public or synthetic data only (nf-core test-datasets pinned by commit, or `bio-fixtures`). Real data runs are done by the human on their infrastructure; the agent reads only `pipeline_info/` and aggregate reports under `restricted`.
+- **Data policy:** test profile uses public or synthetic data only (nf-core test-datasets pinned by commit, or `bio-test-files`). Real data runs are done by the human on their infrastructure; the agent reads only `pipeline_info/` and aggregate reports under `restricted`.
 
 ## Feedback loop
 

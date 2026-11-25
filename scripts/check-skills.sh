@@ -137,9 +137,9 @@ says GLOSSARY.md 'There are @W@ workflows'
 
 # 4. The Web app workflow is routed, defined and listed everywhere a workflow should be.
 [ -f skills/bio-webapp/SKILL.md ] || fail "skills/bio-webapp/SKILL.md: file is missing"
-table_row skills/bio-grill/SKILL.md '## Phase 1' "Web app in the workflow table" 2 '^Web app$' 3 '/bio-spec'
-line_in_section skills/bio-grill/SKILL.md '## Phase 3' '^[*][*]Web app:[*][*]' "the Web app checklist in Phase 3"
-table_row skills/bio-router/SKILL.md '## Decision table' "web app routed to /bio-grill in the decision table" 1 '[Ww]eb app' 2 '/bio-grill'
+table_row skills/bio-scope/SKILL.md '## Phase 1' "Web app in the workflow table" 2 '^Web app$' 3 '/bio-spec'
+line_in_section skills/bio-scope/SKILL.md '## Phase 3' '^[*][*]Web app:[*][*]' "the Web app checklist in Phase 3"
+table_row skills/bio-router/SKILL.md '## Decision table' "web app routed to /bio-scope in the decision table" 1 '[Ww]eb app' 2 '/bio-scope'
 table_row README.md '### The [a-z0-9]+ kinds of work' "Web app in the kinds-of-work table" 1 '^[*][*]Web app[*][*]$'
 table_row README.md '## Skills' "bio-webapp in the stack table" 2 '^`bio-webapp`$'
 table_row docs/design.md '## Skill catalogue' "bio-webapp in the skill catalogue" 1 '^`bio-webapp`$'
@@ -148,13 +148,13 @@ line_in_section GLOSSARY.md '### Work shapes' '^[*][*]Web app[*][*]:' "definitio
 in_sec GLOSSARY.md '### Work shapes' 'Web app (a static'
 line_in_section skills/bio-setup/references/bio-skills.template.yaml '-' '^project_types:.*webapp' "webapp in the project_types list"
 in_section skills/bio-setup/SKILL.md '-' '`webapp`'
-line_in_section skills/bio-grill/references/scoping-note.md '-' '^- Workflow: .*[|] Web app' "Web app in the Workflow line"
-line_in_section skills/bio-grill/references/scoping-note.md '-' '^- Next command: .*/bio-spec [(].*Web app' "/bio-spec as the next command for Web app"
-line_in_section docs/skill-flow.dot '-' '^ *grill -> spec .*web app' "web app on the grill to spec edge"
+line_in_section skills/bio-scope/references/scoping-note.md '-' '^- Workflow: .*[|] Web app' "Web app in the Workflow line"
+line_in_section skills/bio-scope/references/scoping-note.md '-' '^- Next command: .*/bio-spec [(].*Web app' "/bio-spec as the next command for Web app"
+line_in_section docs/skill-flow.dot '-' '^ *scope -> spec .*web app' "web app on the scope to spec edge"
 in_section docs/skill-flow.dot '-' 'webapp'
 
-# 5. bio-grill Web app rules.
-G=skills/bio-grill/SKILL.md
+# 5. bio-scope Web app rules.
+G=skills/bio-scope/SKILL.md
 line_in_section $G '## Phase 0' '^1\. .*Web app, Package, Rust tool and Pipeline' "Web app among the workflows that continue as restricted without .bio-skills.yaml"
 line_in_section $G '## Phase 0' '^1\. .*record in the scoping note that no config exists' "the instruction to record that no config exists"
 line_in_section $G '## Phase 1' '^3\. .*For a new Package, Rust tool, Pipeline or Web app, skip the question and say "full [(]light does not apply[)]"' "Web app among the full-only workflows in step 3"
@@ -164,8 +164,8 @@ in_section $G '## Phase 1' 'results explorer for a small derived output'
 in_section $G '## Phase 1' 'record it as uncovered and stop'
 line_in_section $G '## Phase 3' '^[*][*]Web app:[*][*] read `bio-webapp`' "the Web app checklist telling the agent to read bio-webapp"
 in_section $G '## Phase 3' 'as a decision record'
-line_in_section $G '## Phase 3' 'no `docs/adr` yet.*skills/bio-setup/references/adr-template[.]md' "the ADR template pointer for a repo with no docs/adr"
-in_section docs/design.md '## Web app workflow' 'ADR written during the grill'
+line_in_section $G '## Phase 3' 'no `docs/decisions` yet.*skills/bio-setup/references/decision-template[.]md' "the decision-template pointer for a repo with no docs/decisions"
+in_section docs/design.md '## Web app workflow' 'decision record written during the scoping interview'
 
 # 6. bio-webapp: the body keeps the core. Deploy, Accessibility and theming and Shipped data
 # provenance live in references/, with one pointer line each in the body's References section.
@@ -284,7 +284,7 @@ in_section skills/bio-review/references/checklists.md '### Web app diffs' 'data-
 in_section skills/bio-rust-tool/SKILL.md '-' 'wasm32-unknown-unknown'
 in_section skills/bio-rust-tool/SKILL.md '-' 'bio-webapp'
 has_heading docs/try-it.md '## 7[.] Web app'
-for s in 'npm create vite' 'npx playwright install chromium' 'npm run e2e' '/bio-grill'; do
+for s in 'npm create vite' 'npx playwright install chromium' 'npm run e2e' '/bio-scope'; do
   in_section docs/try-it.md '## 7[.] Web app' "$s"
 done
 has_heading docs/smoke-test.md '## Web app case'

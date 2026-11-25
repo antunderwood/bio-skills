@@ -28,7 +28,7 @@ src/<pkg>/
     core/               # science: pure functions over types
     cli.py              # thin: parse args, call core, write output
 tests/
-    fixtures/           # small test input files (bio-fixtures); make_fixtures.py; README.md
+    test-files/           # small test input files (bio-test-files); make_test_files.py; README.md
     test_<boundary>.py  # one test file per test boundary
     test_properties.py  # hypothesis: randomised tests of rules that must always hold
 ```

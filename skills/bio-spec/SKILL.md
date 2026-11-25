@@ -1,12 +1,12 @@
 ---
 name: bio-spec
-description: Turn the current conversation (usually after /bio-grill) into a spec published to the tracker, including a Scientific Contract section. No re-interview; synthesise what was agreed. Adapted from Pocock's to-spec.
+description: Turn the current conversation (usually after /bio-scope) into a spec published to the tracker, including a Scientific Contract section. No re-interview; synthesise what was agreed. Adapted from Pocock's to-spec.
 disable-model-invocation: true
 ---
 
 # bio-spec
 
-Synthesise, do not interview again. Read the scoping note from `/bio-grill` in `docs/scoping/` first: its risks feed the spec, and its blocking open questions become `bio:needs-human` tickets. If something essential is missing, ask at most three questions, together in one round, and mark the rest as open questions.
+Synthesise, do not interview again. Read the scoping note from `/bio-scope` in `docs/scoping/` first: its risks feed the spec, and its blocking open questions become `bio:needs-human` tickets. If something essential is missing, ask at most three questions, together in one round, and mark the rest as open questions.
 
 ## Spec structure
 
@@ -20,7 +20,7 @@ Write the issue body with exactly these sections:
    - Rules that must always hold (e.g. read counts conserved through filtering: kept + discarded = input). State each as a check that can pass or fail, and test it against the independent check.
    - Scoring or matching rules and metric definitions (for a benchmarking tool: what counts as TP, FP and FN, and the denominators).
    - Independent check: how correctness is established (hand-written small test input file, simulation, truth set, reference tool + version + tolerance).
-   - Assumptions and the numbers of their decision records (ADRs, in `docs/adr/`).
+   - Assumptions and the numbers of their decision records (in `docs/decisions/`).
 4. **Engineering contract.** Public interfaces (function signatures, CLI, Nextflow params), performance target, platforms.
 5. **Feedback loop.** The tiny end-to-end test input file and the single command that runs it in under `feedback_loop.max_seconds`.
 6. **Out of scope.**

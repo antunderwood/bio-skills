@@ -9,7 +9,7 @@ Review has three axes, run in parallel by separate reviewer agents. The third ax
 
 ## Run
 
-1. Gather: the diff (`git diff <base>...HEAD`, where the base is the default branch or, after local merges, the recorded commit), the ticket and spec issues, linked decision records (ADRs, in `docs/adr/`), GLOSSARY.md, test output.
+1. Gather: the diff (`git diff <base>...HEAD`, where the base is the default branch or, after local merges, the recorded commit), the ticket and spec issues, linked decision records (in `docs/decisions/`), GLOSSARY.md, test output.
 2. Launch three reviewer agents **in parallel**, each with only the material it needs and the checklist in `references/checklists.md`:
    - Give each the absolute path of the repo and tell it to use `git -C <path>` (worktree isolation can leave reviewers with nothing to read).
    - Include the before-and-after test evidence (the failing run, then passing).

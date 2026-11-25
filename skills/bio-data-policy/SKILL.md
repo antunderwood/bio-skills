@@ -1,6 +1,6 @@
 ---
 name: bio-data-policy
-description: Rules for what an agent may read, copy, print or commit from biological data, based on data_policy in .bio-skills.yaml (restricted or open). Use before reading any data file, writing fixtures, filing issues, or producing figures from real data.
+description: Rules for what an agent may read, copy, print or commit from biological data, based on data_policy in .bio-skills.yaml (restricted or open). Use before reading any data file, writing test files, filing issues, or producing figures from real data.
 ---
 
 # bio-data-policy
@@ -23,12 +23,12 @@ Allowed into context:
 - Aggregate numbers: record counts, contig lists, length distributions, quality-encoding detection, summary statistics over at least 20 samples.
 - Outputs of tools run locally, if reduced to aggregates before printing.
 
-Not allowed into context, issues, commits, fixtures, or chat:
+Not allowed into context, issues, commits, test files, or chat:
 
 - Individual records (reads, variant rows, per-sample values).
 - Sample, subject, or donor identifiers. Replace with stable hashes or `S01, S02` mappings kept outside the repo.
 - Per-individual genotypes, phenotypes, or clinical fields.
-- Subsets of real data as test fixtures. Use `bio-fixtures` to make synthetic or public ones.
+- Subsets of real data as test test files. Use `bio-test-files` to make synthetic or public ones.
 
 How to work:
 
@@ -38,9 +38,9 @@ How to work:
 
 ## open
 
-- Records may be read, subsampled into test input files (fixtures), and quoted in issues.
-- Record provenance for every fixture: accession, URL, licence, command used to subsample.
-- Size limit, in every policy: each fixture under 1 MB and the fixture directory under 20 MB, and never commit any file over 1 MB, without the user's approval.
+- Records may be read, subsampled into test input files, and quoted in issues.
+- Record provenance for every test file: accession, URL, licence, command used to subsample.
+- Size limit, in every policy: each test file under 1 MB and the test file directory under 20 MB, and never commit any file over 1 MB, without the user's approval.
 
 ## Web apps
 
@@ -49,6 +49,6 @@ The policy above governs the agent. A shipped web app has its own rules about us
 ## Always
 
 - No personal data about people in any output, whatever the policy.
-- Fixtures from public benchmark suites and published datasets count as open data even in a `restricted` repo, if provenance and licence are recorded. A small public dataset (cell lines, a GEO series) may be set `open` for the whole repo; record a decision record (ADR, in `docs/adr/`; in light mode, one line in the scoping note instead). Reading such data is then allowed as under `open`.
+- Test files from public benchmark suites and published datasets count as open data even in a `restricted` repo, if provenance and licence are recorded. A small public dataset (cell lines, a GEO series) may be set `open` for the whole repo; record a decision record (in `docs/decisions/`; in light mode, one line in the scoping note instead). Reading such data is then allowed as under `open`.
 - If you are unsure whether something is allowed, treat it as restricted and ask.
 - If you notice restricted data already in the repo or an issue, stop and tell the human; do not copy it further.

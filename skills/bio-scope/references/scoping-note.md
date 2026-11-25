@@ -54,7 +54,7 @@ Top three ways this fails, and what we do about each.
 
 ## Decisions
 
-- Decision record (ADR) NNNN: title
+- Decision record NNNN: title
 
 ## Out of scope
 

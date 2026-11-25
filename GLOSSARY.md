@@ -35,7 +35,7 @@ _Avoid_: Remote, issue system
 ### Work shapes
 
 **Workflow**:
-The kind of task a piece of work is classified into by `/bio-grill`, which fixes the skills and checklist it uses; a piece of work may be an ordered pair of workflows.
+The kind of task a piece of work is classified into by `/bio-scope`, which fixes the skills and checklist it uses; a piece of work may be an ordered pair of workflows.
 _Avoid_: Path, entry path, track
 
 **Project type**:
@@ -48,9 +48,9 @@ There are eight workflows: Package, Rust tool (new, or a port from another langu
 A static, client-side page that shows or computes on biological data in the browser, either a results explorer (shipped, precomputed public data) or a public calculator (a small user file processed locally); it has no backend, and user data never leaves the browser, which a test of the page's network traffic proves.
 _Avoid_: Dashboard, web service
 
-**Spine**:
-The shared sequence grill (interview), spec, tickets, implement (with TDD and review) that the Package, Rust tool, Pipeline, Maintenance and Web app workflows follow in full; analysis, reproduction and figures replace its front or run shorter paths.
-_Avoid_: Pipeline (reserved for the Pipeline workflow)
+**Standard sequence**:
+The shared sequence scope (interview), spec, tickets, implement (with TDD and review) that the Package, Rust tool, Pipeline, Maintenance and Web app workflows follow in full; analysis, reproduction and figures replace its front or run shorter paths.
+_Avoid_: Spine, Pipeline (reserved for the Pipeline workflow)
 
 ### Testing
 
@@ -81,15 +81,15 @@ _Avoid_: Red-green-refactor (TDD, test-driven development, is the same idea)
 ### Planning artefacts
 
 **Interview**:
-The structured question-and-answer round, down a decision tree, that `/bio-grill` and `bio-grilling` run with you; facts are looked up rather than asked.
+The structured question-and-answer round, down a decision tree, that `/bio-scope` and `bio-interview` run with you; facts are looked up rather than asked.
 _Avoid_: Grill, grilling
 
-**Decision record** (ADR, architecture decision record):
-A short file in `docs/adr/` saying what was decided and why, written when a choice is hard to reverse, surprising without context, or the result of a real trade-off.
-_Avoid_: ADR (the abbreviation is fine once defined)
+**Decision record**:
+A short file in `docs/decisions/` saying what was decided and why, written when a choice is hard to reverse, surprising without context, or the result of a real trade-off.
+_Avoid_: ADR, architecture decision record
 
 **Scoping note**:
-The file `/bio-grill` writes in `docs/scoping/` recording the chosen workflow, prior art, facts, risks and open questions; it precedes the spec.
+The file `/bio-scope` writes in `docs/scoping/` recording the chosen workflow, prior art, facts, risks and open questions; it precedes the spec.
 
 **Spec**:
 The GitHub issue holding a piece of work's scientific and engineering contract.
@@ -113,7 +113,7 @@ A written specification of the tidy input table behind one figure: columns, unit
 ### Data handling
 
 **Data policy**:
-The per-repo setting, restricted unless set to open, that governs what data may enter the agent's context, fixtures, issues and commits.
+The per-repo setting, restricted unless set to open, that governs what data may enter the agent's context, test files, issues and commits.
 _Avoid_: Privacy mode, data mode
 
 **Restricted**:

@@ -1,6 +1,6 @@
 # Tracker verbs
 
-`tracker.kind` in `.bio-skills.yaml` (`github`, `gitlab` or `files`) decides how the spine skills (`bio-spec`, `bio-tickets`, `bio-implement`, `bio-router`, `bio-handoff`) reach the tracker. Skills name the verb; this file gives the command. Label names come from `tracker.labels` (the defaults are `bio:spec`, `bio:ticket`, `bio:decision`, `bio:needs-human`, `bio:ready-for-agent` and `bio:science-review`).
+`tracker.kind` in `.bio-skills.yaml` (`github`, `gitlab` or `files`) decides how the standard-sequence skills (`bio-spec`, `bio-tickets`, `bio-implement`, `bio-router`, `bio-handoff`) reach the tracker. Skills name the verb; this file gives the command. Label names come from `tracker.labels` (the defaults are `bio:spec`, `bio:ticket`, `bio:decision`, `bio:needs-human`, `bio:ready-for-agent` and `bio:science-review`).
 
 Status: `github` and `files` were tried out. `gitlab` was verified on gitlab.com (free tier) with `glab` 1.101.0, using `-R <project>` from a folder with no remote. Not verified: self-managed GitLab, other tiers, Jira.
 

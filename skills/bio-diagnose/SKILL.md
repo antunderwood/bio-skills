@@ -14,7 +14,7 @@ Once there is a signal that reliably catches the bug, the rest is narrowing down
    - Samples, batches or features: halve them repeatedly until one remains.
    - Genomic: halve regions (`samtools view f.bam chr1:1-50000000`, then halve again), then reads (`samtools view -s`), then a single record.
    - Pipelines: run the single failing process with its `.command.sh` in the work directory.
-   - Under `restricted` policy, the human runs minimisation on real data and reports which region and how many records still fail; you then reproduce the pattern synthetically with `bio-fixtures`.
+   - Under `restricted` policy, the human runs minimisation on real data and reports which region and how many records still fail; you then reproduce the pattern synthetically with `bio-test-files`.
 3. **Check conventions first.** Before deeper theories, run the `bio-conventions` checklist on the minimised case: most wrong results are a coordinate, build, contig name, strand or encoding mismatch.
 4. **Hypothesise** at most three causes, ranked. For each, the observation that would confirm or kill it.
 5. **Instrument** to test the top hypothesis (logging at boundaries, assertions on rules that must always hold, comparing intermediate files with a reference tool, viewing the region in IGV for alignments).

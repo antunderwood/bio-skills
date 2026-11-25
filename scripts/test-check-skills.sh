@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests scripts/check-skills.sh at its one seam: the exit status and the FAIL lines.
+# Tests scripts/check-skills.sh at its one test boundary: the exit status and the FAIL lines.
 # Each case copies the repo (without .git and .claude) to a temp directory, applies ONE
 # mutation, and asserts the checker exits non-zero with a message naming exactly that item.
 # A clean copy must exit 0.
@@ -72,9 +72,9 @@ expect_fail "bio-webapp loses its Coordinates and drawing heading" \
   "skills/bio-webapp/SKILL.md: missing heading '## Coordinates and drawing'" 1
 
 fresh
-drop_line skills/bio-grill/SKILL.md '^\| .* \| Web app \| '
-expect_fail "bio-grill workflow table loses the Web app row" \
-  "skills/bio-grill/SKILL.md: missing table row: Web app in the workflow table" 1
+drop_line skills/bio-scope/SKILL.md '^\| .* \| Web app \| '
+expect_fail "bio-scope workflow table loses the Web app row" \
+  "skills/bio-scope/SKILL.md: missing table row: Web app in the workflow table" 1
 
 fresh
 printf 'There are seven workflows.\n' >> "$w/docs/smoke-test.md"
@@ -121,7 +121,7 @@ expect_fail "README kinds-of-work table loses a row so the derived workflow coun
 fresh
 drop_line skills/bio-router/SKILL.md '^\| .*[Ww]eb app'
 expect_fail "bio-router loses its web app row" \
-  "skills/bio-router/SKILL.md: missing table row: web app routed to /bio-grill in the decision table" 1
+  "skills/bio-router/SKILL.md: missing table row: web app routed to /bio-scope in the decision table" 1
 
 fresh
 replace_in docs/smoke-test.md 'Verified on a scratch app (coordinates)' 'Checked'

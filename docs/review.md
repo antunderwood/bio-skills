@@ -29,7 +29,7 @@ The kinds reviewed here (all but Web app, added later) mix artefacts (package, p
 ## Suggested improvements, by value over cost
 
 1. A `bio-release` skill (licence, CITATION.cff, version numbers tied to changes in numeric output, changelog, tag, optional DOI).
-2. A benchmarking mode in `bio-tdd` or `bio-fixtures`.
+2. A benchmarking mode in `bio-tdd` or `bio-test-files`.
 3. One-line additions: replicates and power plus train/test leakage in the Analysis checklist; container build and digest in `bio-repro`; a difference log and stop rule for Reproduction; finding the breaking change before fixing it for Maintenance; data-submission checks in `bio-handoff` (verify requirements first).
 4. Technical enforcement of `restricted` (Claude Code deny rules or hooks installed by `bio-setup`), and a deliberately `restricted` pilot repo, because open data cannot test the restriction.
 5. Tests of whether the skills work: seeded-bug tasks the independent check should catch (`claude plugin eval`).

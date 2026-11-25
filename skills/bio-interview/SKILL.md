@@ -1,9 +1,9 @@
 ---
-name: bio-grilling
-description: The interview method used by bio-grill, bio-setup, bio-explore and bio-figure. Asks the human questions in rounds, settling dependent decisions in order, until you both agree, and looks facts up instead of asking. Use whenever a decision belongs to the human.
+name: bio-interview
+description: The interview method used by bio-scope, bio-setup, bio-explore and bio-figure. Asks the human questions in rounds, settling dependent decisions in order, until you both agree, and looks facts up instead of asking. Use whenever a decision belongs to the human.
 ---
 
-# bio-grilling (the interview method)
+# bio-interview (the interview method)
 
 Adapted from Matt Pocock's `grilling`.
 
@@ -16,7 +16,7 @@ Adapted from Matt Pocock's `grilling`.
 5. **Challenge against GLOSSARY.md** (the project's list of agreed terms). If the human uses a term that conflicts with its definition, say so at once ("the glossary defines coverage as X, you seem to mean depth"). If a word is vague or overloaded (sample, read, coverage, position, significant), stop and propose one precise canonical term, with the words to avoid.
 6. **Stress-test with scenarios.** When a relationship between concepts is discussed, invent a concrete edge case that probes the boundary (a read pair spanning two genes, a sample split across two batches, a minus-strand gene at a contig end) and make the human say what happens.
 7. **Update GLOSSARY.md inline.** Write each resolved term the moment it settles, not at the end: one or two sentences saying what it is, an `Avoid` list, and no implementation detail. It is a glossary, not a spec or scratch pad.
-8. **Record decisions as you go.** Each scientific or hard-to-reverse decision becomes a draft decision record (ADR) in `docs/adr/` (status `proposed`), using the repo's template, because here decision records double as the methods section. Engineering decisions that are easy to reverse do not need one. The human accepts a decision record (status `accepted`) when the work it supports is approved.
+8. **Record decisions as you go.** Each scientific or hard-to-reverse decision becomes a draft decision record in `docs/decisions/` (status `proposed`), using the repo's template, because here decision records double as the methods section. Engineering decisions that are easy to reverse do not need one. The human accepts a decision record (status `accepted`) when the work it supports is approved.
 9. **Stop condition.** Do not act until the human confirms shared understanding. Summarise the decisions in five to ten lines and ask for confirmation.
 
 ## Question style

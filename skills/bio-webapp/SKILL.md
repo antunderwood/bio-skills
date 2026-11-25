@@ -29,14 +29,14 @@ src/
     *.test.ts               # Vitest, only where an independent check exists
 tests/
     app.spec.ts             # the Playwright test of the built page
-    fixtures/               # small hand-written test input files plus README with provenance
+    test-files/               # small hand-written test input files plus README with provenance
 ```
 
 CSP is the browser's Content-Security-Policy: a rule telling the browser which addresses the page may contact.
 
 ## Commands
 
-- Scaffold by hand or with `npm create vite` (react-ts template), then delete the demo. Commit the pinned versions file; automatic checks (CI) use `npm ci`, never `npm install`. Commit a `.nvmrc` holding the Node version (for example `22`): the Pages workflow reads it, so it is the one place Node is pinned.
+- Starter skeleton by hand or with `npm create vite` (react-ts template), then delete the demo. Commit the pinned versions file; automatic checks (CI) use `npm ci`, never `npm install`. Commit a `.nvmrc` holding the Node version (for example `22`): the Pages workflow reads it, so it is the one place Node is pinned.
 - Dev dependencies: `vite @vitejs/plugin-react typescript vitest @playwright/test`; runtime: `react react-dom`.
 - Scripts: `build` (`tsc && vite build`, output in `dist/`), `test` (Vitest), `e2e` (Playwright), `verify:dist` (see `references/provenance.md`). Set `base: "./"` so the folder works under any path; `BASE_PATH` is in `references/deploy.md`.
 - Playwright `webServer` runs `vite preview` on a fixed port with `--strictPort`. Install browsers with `npx playwright install chromium` (about 100 MB; needs network once); in CI add `--with-deps`.
@@ -62,7 +62,7 @@ One Playwright test runs against the built app (`vite preview`), loads a test fi
 
 ## Test files and independent checks
 
-- Test input files are small, hand-written or simulated, with a README recording provenance and the expected values worked out by hand (`bio-fixtures`). Never real restricted data (`bio-data-policy`).
+- Test input files are small, hand-written or simulated, with a README recording provenance and the expected values worked out by hand (`bio-test-files`). Never real restricted data (`bio-data-policy`).
 - An independent check is an expected value that does not come from the code under test (`bio-tdd`). Write unit tests only where one exists; no tests of React components alone. When a part moves to WebAssembly, the TypeScript version stays as the independent check until the new module matches it. Timing claims go in the spec, not the test suite.
 - Shipped precomputed data files carry provenance (tool, version, reference build, date, checksum), shown in the app (`bio-repro`): `references/provenance.md`.
 

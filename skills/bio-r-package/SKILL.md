@@ -16,7 +16,7 @@ R/
     types-*.R          # constructors and validity for domain objects
     core-*.R           # science: pure functions
 tests/testthat/
-    fixtures/          # small test input files (bio-fixtures); make_fixtures.R; README.md
+    test-files/          # small test input files (bio-test-files); make_test_files.R; README.md
     test-<boundary>.R
 vignettes/             # Quarto or R Markdown; at least one end-to-end example on test files
 ```

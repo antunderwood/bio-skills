@@ -26,7 +26,7 @@
 - [ ] Statistics: model assumptions plausible (independence, distribution, replicates), multiple-testing correction applied where claimed, effect sizes reported
 - [ ] Filtering applied in the stated order (e.g. before vs after normalisation)
 - [ ] Results would survive the sentence a methods section would say about them
-- [ ] Data policy respected in code, tests, fixtures, logs and PR text
+- [ ] Data policy respected in code, tests, test files, logs and PR text
 
 ### Web app diffs
 - [ ] Coordinates, declared build, provenance and the data-leaving-the-browser test follow `bio-webapp`; each is checked, not assumed

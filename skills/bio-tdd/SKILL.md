@@ -10,7 +10,7 @@ The loop is: write a failing test, make it pass, tidy. The addition that matters
 ## Independent checks (use the strongest available)
 
 1. **Hand-verified small test input file.** Tiny input (a handful of reads, intervals, or variants) where a human computed or confirmed the expected output. The human signs off in the PR or ticket. Strongest for logic.
-2. **Simulation with known truth.** Generate data where the answer is known by construction (simulated reads from a known genome with known variants or expression). See `bio-fixtures`.
+2. **Simulation with known truth.** Generate data where the answer is known by construction (simulated reads from a known genome with known variants or expression). See `bio-test-files`.
 3. **Community truth set.** e.g. GIAB for small variants, published benchmark datasets. Compare with the standard tool (e.g. `hap.py`) and a stated tolerance.
 4. **Comparison with an established tool** (bedtools, samtools, bcftools, a published package), pinned version, stated tolerance. Agreement is evidence, not proof; both can share a bug class. Run the tool on the edge case first: many tools mishandle zero-length intervals, and a tool that is wrong there cannot check them.
 5. **Rules that must always hold,** tested on many generated inputs (the `hypothesis` library in Python, `proptest` in Rust, or a seeded loop elsewhere). See `references/invariants.md`.

@@ -1,18 +1,18 @@
 ---
-name: bio-grill
-description: Start every piece of work of real size here. Picks the workflow for the task, looks for things nobody has asked yet (prior art, data surprises, consumers, cost of being wrong), then interviews you through that workflow's checklist, updating GLOSSARY.md, decision records (ADRs) and a scoping note. Adapted from Pocock's grill-with-docs.
+name: bio-scope
+description: Start every piece of work of real size here. Picks the workflow for the task, looks for things nobody has asked yet (prior art, data surprises, consumers, cost of being wrong), then interviews you through that workflow's checklist, updating GLOSSARY.md, decision records and a scoping note. Adapted from Pocock's grill-with-docs.
 disable-model-invocation: true
 ---
 
-# bio-grill (the planning interview)
+# bio-scope (the planning interview)
 
-Reach shared understanding before anything is built, including about the things nobody has thought to ask yet. Uses `bio-grilling` (the interview method), `bio-inspect-data` (facts from data), `bio-conventions`, and `bio-data-policy`.
+Reach shared understanding before anything is built, including about the things nobody has thought to ask yet. Uses `bio-interview` (the interview method), `bio-inspect-data` (facts from data), `bio-conventions`, and `bio-data-policy`.
 
-The output is understanding written down: a scoping note, GLOSSARY.md updates (the project's list of agreed terms) and draft decision records (ADRs, in `docs/adr/`). Do not start building.
+The output is understanding written down: a scoping note, GLOSSARY.md updates (the project's list of agreed terms) and draft decision records (in `docs/decisions/`). Do not start building.
 
 ## Phase 0: load context
 
-1. Read `.bio-skills.yaml`, `GLOSSARY.md`, decision records in `docs/adr/`, earlier scoping notes in `docs/scoping/`, and open issues carrying the repo's `tracker.labels` (none with the `files` tracker). If `.bio-skills.yaml` is missing, suggest `/bio-setup` and treat the repo as `restricted`. Setup is required before continuing, except that Analysis, Figures, Reproduction and small Maintenance fixes may take the light path (Phase 1, step 3) without it. For Web app, Package, Rust tool and Pipeline, if the user declines setup, continue as `restricted` and record in the scoping note that no config exists.
+1. Read `.bio-skills.yaml`, `GLOSSARY.md`, decision records in `docs/decisions/`, earlier scoping notes in `docs/scoping/`, and open issues carrying the repo's `tracker.labels` (none with the `files` tracker). If `.bio-skills.yaml` is missing, suggest `/bio-setup` and treat the repo as `restricted`. Setup is required before continuing, except that Analysis, Figures, Reproduction and small Maintenance fixes may take the light path (Phase 1, step 3) without it. For Web app, Package, Rust tool and Pipeline, if the user declines setup, continue as `restricted` and record in the scoping note that no config exists.
 2. Restate the request in one sentence using GLOSSARY.md terms. If a term is ambiguous, pin it now.
 
 ## Phase 1: classify the task
@@ -25,7 +25,7 @@ A repo's project type (from `/bio-setup`) is not the same as the task's workflow
 4. If the chosen workflow is not among the repo's `project_types`, say so and ask whether to add it (record as a decision record) or whether the work belongs in another repo.
 5. If the request fits the Web app row but hits the exclusions in `bio-webapp` (it needs a backend or accounts, holds customer data on a server, or takes a large indexed input), name the closest workflow or workflows (a small Web app results explorer for a small derived output may fit) and ask whether to re-scope. If nothing fits, record it as uncovered and stop rather than force a fit.
 
-| The task is mainly... | Workflow | Next command after grilling |
+| The task is mainly... | Workflow | Next command after scoping |
 | --- | --- | --- |
 | Reusable library or CLI, in any language | Package | `/bio-spec` |
 | A new fast or memory-lean tool in Rust, or a port of an existing tool to Rust | Rust tool | `/bio-spec` |
@@ -61,14 +61,14 @@ Checklists only find what someone anticipated. This phase looks for what nobody 
 5. **Imagine it failed (pre-mortem).** "It is six months from now and this failed or a result was retracted. What most likely happened?" Ask the user, and offer your own top three from the findings so far.
 6. **Hidden stakeholders and constraints.** Data custodian or access agreement terms, ethics, the repo's science reviewer, compute limits, deadlines, journal or funder requirements.
 7. **Scale reality.** The real input size today and in a year (samples, GB), and where it will run (local by default).
-8. **History.** Similar past work in this repo or group (closed issues, ADRs, old scripts) and what went wrong then. If history is unavailable (a shallow clone), run `git fetch --deepen` or record that as a risk.
+8. **History.** Similar past work in this repo or group (closed issues, decision records, old scripts) and what went wrong then. If history is unavailable (a shallow clone), run `git fetch --deepen` or record that as a risk.
 9. **Make it unnecessary.** Is there a smaller change, a parameter of an existing tool, or a decision not to do this, that meets the need?
 
 Record each finding in the scoping note as one of: **fact** (with source), **risk** (with what would mitigate it), or **open question** (with an owner; blocking ones become `bio:needs-human` when the spec is filed).
 
 ## Phase 3: workflow checklist
 
-Interview through the checklist for the chosen workflow, skipping anything already settled by an ADR or found in Phase 2. Ask in rounds as `bio-grilling` describes, each question with your recommended answer.
+Interview through the checklist for the chosen workflow, skipping anything already settled by a decision record or found in Phase 2. Ask in rounds as `bio-interview` describes, each question with your recommended answer.
 
 **All workflows**
 
@@ -92,22 +92,22 @@ Interview through the checklist for the chosen workflow, skipping anything alrea
 
 **Pipeline, other engine (WDL, CWL, Galaxy, Make):** the engine and its runner; stages and the tool for each; sample sheet and parameter schema; where it will run and the container engine; the test data. Follow `references/pipeline-contract.md`.
 
-**Pipeline, Snakemake:** rules and the tool for each; which Snakemake wrappers to reuse; config and sample sheet schemas; where it will run and how software is deployed (the `execution` block: local, Slurm or cloud; conda, Apptainer, container or none); conda envs vs containers; the `.test` data. If the engine is not yet chosen, that is the first question and an ADR.
+**Pipeline, Snakemake:** rules and the tool for each; which Snakemake wrappers to reuse; config and sample sheet schemas; where it will run and how software is deployed (the `execution` block: local, Slurm or cloud; conda, Apptainer, container or none); conda envs vs containers; the `.test` data. If the engine is not yet chosen, that is the first question and a decision record.
 
 **Analysis:** language (Python, R, another, or several, and which steps in which); the question as a statement that could be shown wrong; experimental design (conditions, replicates, batches, confounders); statistical model and multiple-testing correction; what result would change the conclusion; how much is exploratory vs confirmatory; replicates per group and whether the design can detect the expected effect; for machine-learning questions, how train and test are split (so test data does not leak into training via homology, chromosome or patient). Keep this short: `/bio-explore` continues it.
 
 **Figures:** language and library (matplotlib and ggplot2 have craft skills; any other follows the `bio-figure` rules by hand); the single claim each figure supports; the journal and its size limits (mm) and font rules; colour-blind-safe palette; which statistics are shown and how; source data requirements. Keep this short: `/bio-figure` continues it.
 
-**Web app:** read `bio-webapp` first; its rules shape the questions. Record "no backend, user data never leaves the browser" as a decision record (`Kind: engineering`, status `proposed`; with no `docs/adr` yet, create it from `skills/bio-setup/references/adr-template.md`). A later backend proposal supersedes it. Ask which kind (results explorer or public calculator), inputs and size limit, what is shipped versus user-supplied, genome build and coordinate conventions, the data contract for each view, prior art, genome view, theming, hosting (GitHub Pages by default), and how data leaving the browser will be tested. Keep this short: `/bio-spec` continues it.
+**Web app:** read `bio-webapp` first; its rules shape the questions. Record "no backend, user data never leaves the browser" as a decision record (`Kind: engineering`, status `proposed`; with no `docs/decisions` yet, create it from `skills/bio-setup/references/decision-template.md`). A later backend proposal supersedes it. Ask which kind (results explorer or public calculator), inputs and size limit, what is shipped versus user-supplied, genome build and coordinate conventions, the data contract for each view, prior art, genome view, theming, hosting (GitHub Pages by default), and how data leaving the browser will be tested. Keep this short: `/bio-spec` continues it.
 
-**Maintenance:** the change wanted (fix, refactor or extension) and the behaviour that must not change; the stack and its existing tests; whether outputs may change numerically (if so, a changelog entry and an ADR); which test boundaries exist today (survey with `bio-module-design` before any edit); the test that freezes current output, written first. Follow the existing repo's layout and tools; do not plan a migration to this set's stack.
+**Maintenance:** the change wanted (fix, refactor or extension) and the behaviour that must not change; the stack and its existing tests; whether outputs may change numerically (if so, a changelog entry and a decision record); which test boundaries exist today (survey with `bio-module-design` before any edit); the test that freezes current output, written first. Follow the existing repo's layout and tools; do not plan a migration to this set's stack.
 
 **Reproduction:** the paper (PMID or DOI) and the exact tables, figures and numbers to reproduce; the tolerance that counts as reproduced; public data accessions and tool versions the paper states, and what it leaves unstated; the tolerance stated both ways (recall and precision), since a one-sided overlap criterion is trivially met by a permissive method; where your method or data will differ from the paper's (a divergence table in the scoping note); anything controlled-access, which the human runs under `bio-data-policy`. Keep this short: `/bio-explore` continues it.
 
 ## Phase 4: write down and hand off
 
 1. Write `docs/scoping/YYYY-MM-DD-<slug>.md` from `references/scoping-note.md` (leave it and any decision-record drafts uncommitted for `/bio-spec`, which commits them on the spec branch; with no spec step, commit them on a working branch): the request, the chosen workflow and why, prior art found, facts, risks, open questions with owners, decisions (with decision record numbers).
-2. Draft a decision record (`Kind: scientific`, `engineering` or `data-policy`, status `proposed`) for every decision that is scientific or hard to reverse. GLOSSARY.md should already be current, because terms are written inline as they settle (`bio-grilling` step 7); check nothing was missed.
+2. Draft a decision record (`Kind: scientific`, `engineering` or `data-policy`, status `proposed`) for every decision that is scientific or hard to reverse. GLOSSARY.md should already be current, because terms are written inline as they settle (`bio-interview` step 7); check nothing was missed.
 3. Summarise in five to ten lines and ask the user to confirm shared understanding.
 4. Recommend the next command from the Phase 1 table. Do not run it.
 

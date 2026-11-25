@@ -40,7 +40,7 @@ results/                   # gitignored
 - **References:** paths and checksums in `config.yaml` (`bio-repro`); assembly checked in the first rule that reads them (`bio-conventions`).
 - **Determinism:** same inputs give the same outputs; strip timestamps before comparing. Use `--rerun-triggers mtime` deliberately and document it if the default content-based reruns are too aggressive.
 - **Executors:** the executor and software deployment (conda, Apptainer or Singularity, container, none) are declared in `.bio-skills.yaml` `execution`, with local as the default. A declared executor (Slurm, cloud) needs a profile in `profiles/<name>/config.yaml` but no decision record; changing it later needs one (see bio-setup). Never hard-code cluster options in rules.
-- **Data policy:** `.test` uses public or synthetic data only (`bio-fixtures`). Real runs are done by the human; under `restricted` the agent reads only the run's stats, benchmarks and aggregate QC.
+- **Data policy:** `.test` uses public or synthetic data only (`bio-test-files`). Real runs are done by the human; under `restricted` the agent reads only the run's stats, benchmarks and aggregate QC.
 
 ## Feedback loop
 

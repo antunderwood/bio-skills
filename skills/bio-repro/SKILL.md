@@ -33,7 +33,7 @@ Any data file shipped inside an app or package (a gene list, an annotation subse
 - Every output directory gets a `provenance.json` (or Nextflow's `pipeline_info/`): git commit, dirty flag, command, environment lock hash, reference checksums, date. A tool that only prints to standard output has no output directory: it reports its version and key dependency versions on request (`--version`) instead.
 - A tool with no dependencies beyond the interpreter has an empty lock: pin the interpreter by version (or container digest) and record why the lock is empty. For an Apptainer image record the `.sif` checksum and the pinned base image.
 - Results must be regenerable from a clean clone with one documented command.
-- A reference tool used as the independent check in tests is pinned by image digest, with its platform (an emulated platform is slower and worth a note), and the fixture sources are recorded with their upstream hashes.
+- A reference tool used as the independent check in tests is pinned by image digest, with its platform (an emulated platform is slower and worth a note), and the test file sources are recorded with their upstream hashes.
 
 ## Check before sharing a result
 

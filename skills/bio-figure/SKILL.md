@@ -12,8 +12,8 @@ References, read when a step points to them: `references/chart-forms.md` (which 
 
 ## Steps
 
-0. If there is no scoping note in `docs/scoping/` for this figure or paper, recommend `/bio-grill` first, unless the user says the figure is small and self-contained.
-1. **Interview** (`bio-grilling`, in rounds; skip what the scoping note or the request already answers):
+0. If there is no scoping note in `docs/scoping/` for this figure or paper, recommend `/bio-scope` first, unless the user says the figure is small and self-contained.
+1. **Interview** (`bio-interview`, in rounds; skip what the scoping note or the request already answers):
    - The one-sentence claim the figure supports, with the key number if known.
    - Audience and venue. Look the venue up in `references/venues.md`; the journal's rule always wins. With no venue, use the default profile there.
    - What is compared to what, and what the eye should do first.

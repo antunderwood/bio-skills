@@ -24,14 +24,14 @@ Each skill exists to stop a specific, recurring failure. Pocock's four failure m
 
 | # | Failure mode | Root cause | Skills that address it |
 | --- | --- | --- | --- |
-| 1 | Agent builds the wrong thing | Scientific decisions left implicit (build, normalisation, model) | `bio-grill`, `bio-grilling`, `bio-spec` |
-| 2 | Agent and humans talk past each other | Overloaded vocabulary (sample, read, coverage, position) | `GLOSSARY.md` via `bio-grill`, decision records |
-| 3 | Code does not work | No fast feedback loop; data too big to iterate on | `bio-tdd`, `bio-fixtures`, `bio-diagnose` |
+| 1 | Agent builds the wrong thing | Scientific decisions left implicit (build, normalisation, model) | `bio-scope`, `bio-interview`, `bio-spec` |
+| 2 | Agent and humans talk past each other | Overloaded vocabulary (sample, read, coverage, position) | `GLOSSARY.md` via `bio-scope`, decision records |
+| 3 | Code does not work | No fast feedback loop; data too big to iterate on | `bio-tdd`, `bio-test-files`, `bio-diagnose` |
 | 4 | Codebase becomes a ball of mud | Agents write faster than anyone reviews design | `bio-module-design`, `bio-review` |
 | 5 | Code works but the science is wrong | Convention mismatches, untested assumptions | `bio-conventions`, `bio-inspect-data`, scientific axis of `bio-review` |
 | 6 | Tests agree with a wrong implementation | Implementer wrote the expected values | Independent-check levels in `bio-tdd` |
 | 7 | Results cannot be reproduced or data leaks | Unpinned tools and references; agent reads restricted data | `bio-repro`, `bio-data-policy` |
-| 8 | Work starts in the wrong shape, or should not start at all | Wrong workflow chosen; unknown unknowns (existing tool, data surprise, hidden consumer) never surfaced | Phases 1 and 2 of `bio-grill` |
+| 8 | Work starts in the wrong shape, or should not start at all | Wrong workflow chosen; unknown unknowns (existing tool, data surprise, hidden consumer) never surfaced | Phases 1 and 2 of `bio-scope` |
 
 Five rules hold across every skill:
 
@@ -51,7 +51,7 @@ The set has 10 user-invoked skills and 18 model-invoked skills, of which 8 are s
 | --- | --- | --- |
 | `/bio-setup` | One-time repo config: project type, data policy, labels, GLOSSARY.md, decision records | setup-matt-pocock-skills |
 | `/bio-router` | Recommends the next skill for the situation | ask-matt |
-| `/bio-grill` | Entry point for any work: picks the workflow, sweeps for unknown unknowns, runs the workflow checklist, writes a scoping note | grill-with-docs |
+| `/bio-scope` | Entry point for any work: picks the workflow, sweeps for unknown unknowns, runs the workflow checklist, writes a scoping note | grill-with-docs |
 | `/bio-spec` | Conversation to a spec issue with a Scientific Contract section | to-spec |
 | `/bio-tickets` | Spec to tickets (thin end-to-end first version first) with blocking links | to-tickets |
 | `/bio-implement` | Ticket to tested code, three-axis review, PR | implement |
@@ -64,12 +64,12 @@ The set has 10 user-invoked skills and 18 model-invoked skills, of which 8 are s
 
 | Skill | Purpose | Adapted from |
 | --- | --- | --- |
-| `bio-grilling` | Interview in rounds, recommended answer first, look facts up | grilling |
+| `bio-interview` | Interview in rounds, recommended answer first, look facts up | grilling |
 | `bio-data-policy` | What may enter context, test files, issues and commits | new |
 | `bio-inspect-data` | Header- and aggregate-level inspection per format; detects build, contigs, encodings | new |
 | `bio-conventions` | Coordinates, builds, contig names, strand, IDs, units at every boundary | new |
 | `bio-tdd` | Write a failing test, make it pass, tidy, with six levels of independent check | tdd |
-| `bio-fixtures` | Hand-written, simulated-with-truth, or public-subsample test input files | new |
+| `bio-test-files` | Hand-written, simulated-with-truth, or public-subsample test input files | new |
 | `bio-diagnose` | Signal first, shrink to a region or record, conventions check, regression test | diagnosing-bugs |
 | `bio-review` | Engineering, spec and scientific-validity axes as separate reviewing agents | code-review |
 | `bio-repro` | Pinned environments, reference checksums, seeds, provenance | new |
@@ -92,11 +92,11 @@ Every workflow rests on repo artefacts that `/bio-setup` creates once. State liv
 | Artefact | What it holds | Maintained by |
 | --- | --- | --- |
 | `.bio-skills.yaml` | Project types, languages, `data_policy`, labels, reference assembly, science reviewer, executors | `/bio-setup`; changes recorded as decision records |
-| `GLOSSARY.md` | Glossary seeded with overloaded bio terms (sample, library, read, depth, coverage, variant) | `/bio-grill`, `/bio-explore` |
-| `docs/adr/` | The folder of decision records (ADRs), one file per scientific, engineering or data-policy decision; doubles as the methods section | `bio-grilling` drafts; humans accept |
-| `docs/scoping/` | One scoping note per piece of work: chosen workflow, prior art, facts, risks, open questions | `/bio-grill` |
+| `GLOSSARY.md` | Glossary seeded with overloaded bio terms (sample, library, read, depth, coverage, variant) | `/bio-scope`, `/bio-explore` |
+| `docs/decisions/` | The folder of decision records, one file per scientific, engineering or data-policy decision; doubles as the methods section | `bio-interview` drafts; humans accept |
+| `docs/scoping/` | One scoping note per piece of work: chosen workflow, prior art, facts, risks, open questions | `/bio-scope` |
 | Tracker issues | `bio:spec`, `bio:ticket`, `bio:decision`, `bio:needs-human`, `bio:ready-for-agent`, `bio:science-review` labels | `/bio-spec`, `/bio-tickets`, `/bio-implement` |
-| `tests/fixtures/` | Small test input files, their generator script, truth files and an origin README | `bio-fixtures` |
+| `tests/test-files/` | Small test input files, their generator script, truth files and an origin README | `bio-test-files` |
 
 The tracker is GitHub, GitLab or local files, reached through a fixed set of actions (`skills/bio-setup/references/trackers.md`).
 
@@ -120,9 +120,9 @@ Eight workflows share one quality gate. Package, Rust tool, Pipeline, Maintenanc
 
 ![Skill flow: eight workflows, one quality gate](skill-flow.png)
 
-### The entry point: `/bio-grill`
+### The entry point: `/bio-scope`
 
-`/bio-setup` is repo-level and runs once; it does not choose a workflow, because one repo hosts many kinds of task. Every piece of work of real size starts with `/bio-grill`, in four phases:
+`/bio-setup` is repo-level and runs once; it does not choose a workflow, because one repo hosts many kinds of task. Every piece of work of real size starts with `/bio-scope`, in four phases:
 
 1. **Classify.** Map the task to a workflow (or an ordered pair, such as analysis then figures), recommend one with a runner-up, and have the user confirm. For small analyses, figures, reproductions and maintenance fixes it also offers a light path (data policy, one independent-check line, a one-paragraph note), escalating to full on surprises.
 2. **Discovery sweep.** Look for unknown unknowns before asking the checklist: prior art (always), data surprises, output consumers, cost of being wrong, ways it could fail, hidden stakeholders, real scale, and whether the work is needed at all.
@@ -133,7 +133,7 @@ Eight workflows share one quality gate. Package, Rust tool, Pipeline, Maintenanc
 
 | Skill | Package (Python or R) | Rust tool | Pipeline (Nextflow or Snakemake) | Analysis | Figures | Maintenance | Reproduction | Web app |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/bio-grill` | Core | Core | Core | Short, first | Short, first | Core | Short, first | Core |
+| `/bio-scope` | Core | Core | Core | Short, first | Short, first | Core | Short, first | Core |
 | `/bio-spec`, `/bio-tickets` | Core | Core | Core | Formalisation only | Optional, one per figure | Core | Formalisation only | Core |
 | `/bio-implement` | Core | Core | Core | Via formalise | Optional | Core | Via formalise | Core |
 | `/bio-explore`, `/bio-formalise` |  |  |  | Core |  |  | Core |  |
@@ -141,7 +141,7 @@ Eight workflows share one quality gate. Package, Rust tool, Pipeline, Maintenanc
 | `bio-inspect-data` | Core | Core | Core | Core | Often | Core | Core | Core |
 | `bio-conventions` | Core | Core | Core | Core | Rare | Core | Core | Core (browser boundaries) |
 | `bio-tdd` | Core | Core | Core (module or script level) | In formalise | Number asserts only | Core | In formalise | Core (browser test boundary) |
-| `bio-fixtures` | Core | Core | Core (test profile or `.test`) | In formalise | Rare | Core | Rare | Core |
+| `bio-test-files` | Core | Core | Core (test profile or `.test`) | In formalise | Rare | Core | Rare | Core |
 | `bio-diagnose` | Often | Often | Often | Often | Rare | Core | Often | Often |
 | `bio-review` (3 axes) | Core | Core | Core | In formalise | Often | Core | In formalise | Core |
 | `bio-repro` | At release | At release | Core | Core | Core | Core | Core | Core |
@@ -154,7 +154,7 @@ Eight workflows share one quality gate. Package, Rust tool, Pipeline, Maintenanc
 The full main path applies: interview, spec, tickets, then implement one thin end-to-end piece at a time. Example: a package that counts reads per gene from BAM files, with a command line and a library API.
 
 1. `/bio-setup` records project type `python-package`.
-2. `/bio-grill` reads a representative BAM header and GTF first (build, contig style, sort order), classifies the task, searches for prior art (does an existing counter already fit?), then interviews on the public API, strandedness, multi-mapper policy and the independent check. Decisions such as "count fragments, not reads, for paired-end" become decision records.
+2. `/bio-scope` reads a representative BAM header and GTF first (build, contig style, sort order), classifies the task, searches for prior art (does an existing counter already fit?), then interviews on the public API, strandedness, multi-mapper policy and the independent check. Decisions such as "count fragments, not reads, for paired-end" become decision records.
 3. `/bio-spec` writes the scientific contract: inputs, output columns, the rule that `assigned + unassigned_by_reason = total`, and the independent check (hand-checked test file plus comparison with featureCounts at a pinned version).
 4. `/bio-tickets` makes ticket 1 the thin end-to-end first version: the command line reads a 20-read test file, writes a counts table, and automatic checks (CI) run the tests. Later tickets add strand modes, multi-mappers, performance and packaging.
 5. `/bio-implement` per ticket loads the stack skill, builds hand-written test files, tests at agreed test boundaries, checks conventions, runs the three-axis review, and the PR closes the ticket.
@@ -168,8 +168,8 @@ The full main path applies: interview, spec, tickets, then implement one thin en
 
 Same path as the Package workflow. When porting a tool from another language, **record current behaviour before you change it**: the reference tool's output is the first independent check, and every intentional difference from it is a decision record.
 
-- **New tool.** `/bio-grill` adds Rust decisions (noodles or rust-htslib, threading, platforms, a performance target with a number). Ticket 1 is a thin end-to-end first version with a command-line test and CI.
-- **Port.** `/bio-grill` pins the reference tool and version and asks per behaviour: exact parity, within tolerance, or deliberate divergence. Ticket 1 is a **snapshot set**: run the pinned reference tool in a container on the test files and commit its outputs with the version. Then one ticket per behaviour, with each divergence shipped with a decision record and a test.
+- **New tool.** `/bio-scope` adds Rust decisions (noodles or rust-htslib, threading, platforms, a performance target with a number). Ticket 1 is a thin end-to-end first version with a command-line test and CI.
+- **Port.** `/bio-scope` pins the reference tool and version and asks per behaviour: exact parity, within tolerance, or deliberate divergence. Ticket 1 is a **snapshot set**: run the pinned reference tool in a container on the test files and commit its outputs with the version. Then one ticket per behaviour, with each divergence shipped with a decision record and a test.
 
 A snapshot of the original only proves parity, so pair it with hand-checked test files for anything the original might get wrong.
 
@@ -179,13 +179,13 @@ A snapshot of the original only proves parity, so pair it with hand-checked test
 
 The first ticket is the test profile: a two-sample sample sheet running one module end to end, before any second stage exists. Each later ticket extends it with one stage.
 
-1. `/bio-grill` adds pipeline decisions: stages and tools, modules to reuse, sample sheet schema, where jobs run (executors), container engines, test data, and which outputs carry science that needs value assertions rather than snapshots.
+1. `/bio-scope` adds pipeline decisions: stages and tools, modules to reuse, sample sheet schema, where jobs run (executors), container engines, test data, and which outputs carry science that needs value assertions rather than snapshots.
 2. `/bio-spec` writes a contract per stage plus pipeline-level rules that must always hold (every input sample appears in outputs; a rerun gives identical checksums).
 3. `/bio-tickets` makes ticket 1 the schema, one module, the test config, a pipeline snapshot test and CI; then one ticket per stage, a resume-and-failure ticket, and a final `bio:needs-human` ticket for the full-size run.
 4. `/bio-implement` loads the stack skill. Science-bearing modules assert values, not just snapshots.
 5. Full-size run: the human runs it. Under restricted policy the agent sees only run reports and aggregate QC.
 
-An engine-neutral contract (`skills/bio-grill/references/pipeline-contract.md`) means Nextflow and Snakemake are two syntaxes for the same design. Choosing between them is a decision record, usually settled by the collaborators' existing infrastructure. Snakemake uses the workflow catalog layout, with science in importable scripts tested in Python or R, which keeps the fast loop under 60 s.
+An engine-neutral contract (`skills/bio-scope/references/pipeline-contract.md`) means Nextflow and Snakemake are two syntaxes for the same design. Choosing between them is a decision record, usually settled by the collaborators' existing infrastructure. Snakemake uses the workflow catalog layout, with science in importable scripts tested in Python or R, which keeps the fast loop under 60 s.
 
 **Where it usually goes wrong:** sample IDs parsed from filenames instead of metadata; snapshots that include timestamps; a test profile that skips the stage that breaks at scale.
 
@@ -220,7 +220,7 @@ All figures in one paper use one language and one style file unless a decision r
 
 Changing code that already exists, in any stack: a bug fix, a refactor or an extension. **Record current behaviour before you change it**: current output is the first independent check, and every intentional change is a decision record.
 
-1. `/bio-grill` asks what must not change, whether outputs may change numerically, and which tests exist. `bio-inspect-data` and `bio-conventions` check the code's real conventions against its documentation, because old code often disagrees with its own README.
+1. `/bio-scope` asks what must not change, whether outputs may change numerically, and which tests exist. `bio-inspect-data` and `bio-conventions` check the code's real conventions against its documentation, because old code often disagrees with its own README.
 2. `bio-module-design` runs as a survey first: agree the test boundaries before any edit.
 3. Ticket 1 is always the snapshot set (current outputs on test files, with tool and data versions). A small fix can skip the spec.
 4. Each behaviour change ships with a test pinning the new behaviour and, if the old behaviour was wrong, an independent check showing why.
@@ -232,7 +232,7 @@ Changing code that already exists, in any stack: a bug fix, a refactor or an ext
 
 Re-deriving a published result from its paper and public data. It runs like an analysis, with the paper as the stated hypothesis and its published numbers as the independent check.
 
-1. `/bio-grill` searches for prior art (an existing reproduction, the authors' code or data, a corrigendum) and pins the exact tables, figures and numbers to reproduce.
+1. `/bio-scope` searches for prior art (an existing reproduction, the authors' code or data, a corrigendum) and pins the exact tables, figures and numbers to reproduce.
 2. `/bio-explore` records the tolerance that counts as reproduced. Accessions and versions come from the paper; everything it leaves unstated is logged as a choice.
 3. A difference from the paper is a finding, not a failure: log it with candidate causes and test them one at a time.
 4. Under a restricted policy the human runs anything on controlled-access data and reports aggregates.
@@ -245,8 +245,8 @@ Agreement with a paper shows the method was followed, not that the paper is righ
 
 A page that shows or computes on biological data in the browser, with no backend: a results explorer (shipped, precomputed public data) or a public calculator (a small file or typed input processed locally). The main path applies, with `bio-webapp` as the stack skill, and **all web-app rules live in that skill**; this section only explains the shape.
 
-1. `/bio-grill` makes the privacy decision first: no backend, and user data never leaves the browser. This is recorded as a decision record (the ADR written during the grill), superseded by a new one if a backend is ever proposed.
-2. The first ticket is a thin end-to-end first version: scaffold, one hand-checked test file, one rendered number.
+1. `/bio-scope` makes the privacy decision first: no backend, and user data never leaves the browser. This is recorded as a decision record (the decision record written during the scoping interview), superseded by a new one if a backend is ever proposed.
+2. The first ticket is a thin end-to-end first version: starter skeleton, one hand-checked test file, one rendered number.
 3. The single test boundary is a browser test against the built app, which also checks that no data leaves the browser.
 
 The independent checks are a hand-verified test file for positions on screen, a reference tool such as bedtools for scorers, and the data-leaving-the-browser test as the privacy proof.
@@ -277,7 +277,7 @@ The independent checks are a hand-verified test file for positions on screen, a 
 | Workflow taxonomy | eight workflows; Maintenance (6), Reproduction (7) and Web app (8) appended so 1 to 5 keep their numbers |
 | Language scope | Any language or engine through project type `other` and the stack contract; Python, R, Rust, Nextflow, Snakemake and web apps keep stack skills |
 | Agents | Claude Code supported, others best effort |
-| Light path | Offered by `/bio-grill` for Analysis, Figures, Reproduction and small Maintenance fixes; escalates to full on surprises |
+| Light path | Offered by `/bio-scope` for Analysis, Figures, Reproduction and small Maintenance fixes; escalates to full on surprises |
 | Going public | After a smoke test (see `docs/smoke-test.md` and `docs/review.md`); announce as seeking feedback, with no outcome evidence yet |
 
 ### Sources

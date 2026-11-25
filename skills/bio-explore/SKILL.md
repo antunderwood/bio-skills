@@ -19,8 +19,8 @@ Spec-first does not fit work whose answer is unknown. This skill keeps explorati
 
 ## Setup
 
-1. Read `.bio-skills.yaml`, GLOSSARY.md (the project's term list) and the decision records in `docs/adr/` (ADRs), and apply `bio-data-policy`. Create `analysis/LOG.md` and `analysis/explore/`. Language, environment and download rules are in `references/setup.md`; a substituted tool is logged as a choice.
-2. No scoping note in `docs/scoping/`: stop and recommend `/bio-grill`. Otherwise copy into LOG.md the answers it holds and ask (`bio-grilling`, the interview skill, at most five questions) only about what it leaves open.
+1. Read `.bio-skills.yaml`, GLOSSARY.md (the project's term list) and the decision records in `docs/decisions/`, and apply `bio-data-policy`. Create `analysis/LOG.md` and `analysis/explore/`. Language, environment and download rules are in `references/setup.md`; a substituted tool is logged as a choice.
+2. No scoping note in `docs/scoping/`: stop and recommend `/bio-scope`. Otherwise copy into LOG.md the answers it holds and ask (`bio-interview`, the interview skill, at most five questions) only about what it leaves open.
 
 ## Before the first model
 

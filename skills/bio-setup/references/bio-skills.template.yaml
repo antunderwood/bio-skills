@@ -4,7 +4,7 @@ version: 1
 project_types: [python-package]     # python-package | r-package | rust-tool | nextflow-pipeline | snakemake-pipeline | analysis | figures | webapp | other
 languages: [python]                 # any value: python and r have stack skills; others follow references/stack-contract.md (analysis, figures and other)
 
-data_policy: restricted             # restricted | open  (decision record in docs/adr/0001-data-policy.md)
+data_policy: restricted             # restricted | open  (decision record in docs/decisions/0001-data-policy.md)
 # data_policy_overrides:            # optional: path to policy, for example a public test folder in a restricted repo
 #   tests/: open
 
@@ -29,8 +29,8 @@ reference:                        # the versioned thing the data is read against
 
 paths:
   glossary: GLOSSARY.md
-  adr_dir: docs/adr
-  fixtures: tests/fixtures
+  decisions_dir: docs/decisions
+  test_files: tests/test-files
   lab_log: analysis/LOG.md          # analysis projects only
   figures: figures
 
@@ -38,9 +38,9 @@ science_reviewer: "@handle"         # set per repo by bio-setup; "none" is the r
 science_reviewer_backup: "@handle"  # used when the primary reviewer is away
 
 r:                                  # R projects only; omit otherwise
-  bioconductor_release: "3.xx"      # only if Bioconductor is used; see docs/adr/0002-bioconductor-release.md
+  bioconductor_release: "3.xx"      # only if Bioconductor is used; see docs/decisions/0002-bioconductor-release.md
   r_version: "4.x"
-  cran_snapshot: "YYYY-MM-DD"       # CRAN-only R projects (no Bioconductor); see docs/adr/0002-r-package-snapshot.md
+  cran_snapshot: "YYYY-MM-DD"       # CRAN-only R projects (no Bioconductor); see docs/decisions/0002-r-package-snapshot.md
 
 execution:                          # pipelines and heavy analyses
   where: local                      # local | slurm | lsf | sge | cloud | other; a list if the work runs in more than one place
