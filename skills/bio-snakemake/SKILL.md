@@ -38,10 +38,10 @@ results/                   # gitignored
 - **Schemas validate config and sample sheet** with `snakemake.utils.validate` at startup. Sample IDs come from the sample sheet only; never parse them from filenames downstream.
 - **Wrappers** from the Snakemake wrapper repository where they exist, pinned by version tag (`wrapper: "v<version>/bio/samtools/sort"`). Otherwise a rule with `conda:` pointing to a pinned env in `workflow/envs/`.
 - **Every rule has** explicit `input`, `output`, `log`, `threads`, `resources` (`mem_mb`, `runtime`), and either `conda:`, `container:`, or `wrapper:`. Logs go to `logs/<rule>/{sample}.log`.
-- **Containers:** optionally `containerize` the conda envs for HPC with Apptainer; record the choice as a decision record (see bio-setup).
+- **Containers:** optionally `containerize` the conda envs for HPC with Apptainer; record the choice as a decision record.
 - **References:** paths and checksums in `config.yaml` (`bio-repro`); assembly checked in the first rule that reads them (`bio-conventions`).
 - **Determinism:** same inputs give the same outputs; strip timestamps before comparing. Use `--rerun-triggers mtime` deliberately and document it if the default content-based reruns are too aggressive.
-- **Executors:** the executor and software deployment (conda, Apptainer or Singularity, container, none) are declared in `.bio-skills.yaml` `execution`, with local as the default. A declared executor (Slurm, cloud) needs a profile in `profiles/<name>/config.yaml` but no decision record; changing it later needs one (see bio-setup). Never hard-code cluster options in rules.
+- **Executors:** the executor and software deployment (conda, Apptainer or Singularity, container, none) are declared in `.bio-skills.yaml` `execution`, with local as the default. A declared executor (Slurm, cloud) needs a profile in `profiles/<name>/config.yaml` but no decision record; changing it later needs one. Never hard-code cluster options in rules.
 - **Data policy:** `.test` uses public or synthetic data only (`bio-test-files`). Real runs are done by the human; under `restricted` the agent reads only the run's stats, benchmarks and aggregate QC.
 
 ## Feedback loop

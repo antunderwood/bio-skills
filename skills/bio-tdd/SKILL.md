@@ -11,24 +11,20 @@ The loop is: write a failing test, make it pass, tidy. The addition that matters
 
 ## Independent checks (use the strongest available)
 
-1. **Hand-verified small test input file.** Tiny input (a handful of reads, intervals, or variants) where a human computed or confirmed the expected output. The human signs off in the PR or ticket. Strongest for logic.
+1. **Hand-verified small test input file.** Tiny input (a handful of reads, intervals, or variants) where a human computed or confirmed the expected output. The human signs off in the pull request or ticket. Strongest for logic.
 2. **Simulation with known truth.** Generate data where the answer is known by construction (simulated reads from a known genome with known variants or expression). See `bio-test-files`.
-3. **Community truth set.** e.g. GIAB for small variants, published benchmark datasets. Compare with the standard tool (e.g. `hap.py`) and a stated tolerance.
+3. **Community truth set.** e.g. GIAB for small variants, published benchmark datasets. Compare with the standard tool (e.g. `hap.py`) and a stated tolerance (the allowed numeric difference). When code compares calls with a truth set, read `references/truth-sets.md` first.
 4. **Comparison with an established tool** (bedtools, samtools, bcftools, a published package), pinned version, stated tolerance. Agreement is evidence, not proof; both can share a bug class. Run the tool on the edge case first: many tools mishandle zero-length intervals, and a tool that is wrong there cannot check them.
-5. **Rules that must always hold,** tested on many generated inputs (the `hypothesis` library in Python, `proptest` in Rust, or a seeded loop elsewhere). See `references/invariants.md`.
-6. **Snapshot tests** (record today's output, check it is unchanged). They prove "unchanged", never "correct". Use only to protect behaviour during refactors or ports, alongside at least one of 1 to 4.
+5. **Rules that must always hold,** tested on many generated inputs (a random-input testing library such as Python's `hypothesis` or Rust's `proptest`, or a seeded loop elsewhere). See `references/invariants.md`.
+6. **Characterisation tests** (record today's output, check it is unchanged). They prove "unchanged", never "correct". Use only to protect behaviour during refactors or ports, alongside at least one of 1 to 4.
 
-When a hand-checked test input and the reference tool disagree, investigate: do not pick one. State which levels each piece uses. A piece tested only at level 6 is not done (exception: a ticket whose only job is to add snapshot tests to existing code is done when they pass on the unmodified code and a deliberate change turns them red). State who signed off any hand-computed expected values; if nobody has, label the PR "expected values unsigned".
-
-## Benchmarking against a truth set
-
-When the code compares calls with a truth set, settle these before building: confident regions applied to both sides (and how many truth records fall outside them); FILTER policy; duplicate records; representation and normalisation (exact match or haplotype-aware); allele-level or genotype-level matching; sample handling; and stratified denominators. A comparison derived from the truth itself checks bookkeeping, not accuracy; an established comparer (hap.py, vcfeval) is the real independent check.
+When a hand-checked test input and the comparison tool disagree, investigate: do not pick one. State which levels each piece uses. A piece tested only at level 6 is not done (exception: a ticket whose only job is to add characterisation tests to existing code is done when they pass on the unmodified code and a deliberate change turns them red). State who signed off any hand-computed expected values; if nobody has, label the pull request "expected values unsigned".
 
 ## Loop
 
 1. **Pick the next thin end-to-end piece** from the ticket. Agree the test boundary (public function, CLI, or Nextflow process).
 2. **Failing test:** write one test at the boundary with expected values from an independent check. Run it; confirm it fails for the right reason. A test that passes first time is acceptable only when a deliberate change to the code turns it red.
-3. **Make it pass:** the simplest code that passes. Run the whole suite plus the feedback-loop command (it must override pytest `addopts` or `testpaths` that widen its scope).
+3. **Make it pass:** the simplest code that passes. Run the whole suite plus the feedback-loop command (the fast check; make sure it runs only the fast tests: in pytest, override any `addopts` or `testpaths` that widen it).
 4. **Tidy** with the tests passing. Apply `bio-module-design`.
 5. **Edges, every time a piece touches coordinates or sequences:** first base of a contig, last base, zero-length interval, minus strand, empty input, gzipped input, multi-allelic site, overlapping features.
 6. Repeat.
@@ -38,7 +34,7 @@ For a client-side web app, the same rules apply: see `bio-webapp`. Expected valu
 ## Anti-patterns
 
 - A simulator or generator that imports the code under test, or computes its expectations the same way. Use a different algorithm (for example brute-force sets).
-- Tests coupled to internals (mock-heavy, asserting private calls). Test behaviour at the boundary.
+- Tests that check how the code works inside (fake stand-in objects, calls to private functions) instead of what it outputs. Test behaviour at the boundary.
 - Expected values copied from the current output without verification.
 - Test files subsampled from restricted data. Never.
 - Test files too big to reason about. If a human cannot check the expected output by eye, it is not level 1.

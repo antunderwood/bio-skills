@@ -52,7 +52,7 @@ The set has 10 user-invoked skills and 18 model-invoked skills, of which 8 are s
 | `/bio-setup` | One-time repo config: project type, data policy, labels, GLOSSARY.md, decision records | setup-matt-pocock-skills |
 | `/bio-router` | Recommends the next skill for the situation | ask-matt |
 | `/bio-scope` | Entry point for any work: picks the workflow, sweeps for unknown unknowns, runs the workflow checklist, writes a scoping note | grill-with-docs |
-| `/bio-spec` | Conversation to a spec issue with a Scientific Contract section | to-spec |
+| `/bio-spec` | Conversation to a spec issue with a Scientific Requirements section | to-spec |
 | `/bio-tickets` | Spec to tickets (thin end-to-end first version first) with blocking links | to-tickets |
 | `/bio-implement` | Ticket to tested code, three-axis review, PR | implement |
 | `/bio-explore` | Exploratory analysis with a lab log and anti-self-deception rules | new |
@@ -108,7 +108,7 @@ The cost of restricted is slower debugging: the agent cannot look at the read th
 
 ### Issue flow
 
-1. A `bio:spec` issue holds the scientific and engineering contract.
+1. A `bio:spec` issue holds the scientific and engineering requirements.
 2. `bio:ticket` issues reference it with `Part of #n` and `Blocked by #m`.
 3. Tickets without open blockers get `bio:ready-for-agent`.
 4. Unresolved scientific choices become `bio:needs-human` tickets that block dependent work.
@@ -118,7 +118,7 @@ The cost of restricted is slower debugging: the agent cannot look at the read th
 
 Eight workflows share one quality gate. Package, Rust tool, Pipeline, Maintenance and Web app follow the main path (interview, spec, tickets, implement with tests and review). Analysis and reproduction replace its front with explore and formalise. Figures run a short path of their own.
 
-![Skill flow: eight workflows, one quality gate](skill-flow.png)
+![Skill flow: eight workflows, one quality gate](figures/skill-flow-light.svg)
 
 ### The entry point: `/bio-scope`
 
@@ -155,7 +155,7 @@ The full main path applies: interview, spec, tickets, then implement one thin en
 
 1. `/bio-setup` records project type `python-package`.
 2. `/bio-scope` reads a representative BAM header and GTF first (build, contig style, sort order), classifies the task, searches for prior art (does an existing counter already fit?), then interviews on the public API, strandedness, multi-mapper policy and the independent check. Decisions such as "count fragments, not reads, for paired-end" become decision records.
-3. `/bio-spec` writes the scientific contract: inputs, output columns, the rule that `assigned + unassigned_by_reason = total`, and the independent check (hand-checked test file plus comparison with featureCounts at a pinned version).
+3. `/bio-spec` writes the scientific requirements: inputs, output columns, the rule that `assigned + unassigned_by_reason = total`, and the independent check (hand-checked test file plus comparison with featureCounts at a pinned version).
 4. `/bio-tickets` makes ticket 1 the thin end-to-end first version: the command line reads a 20-read test file, writes a counts table, and automatic checks (CI) run the tests. Later tickets add strand modes, multi-mappers, performance and packaging.
 5. `/bio-implement` per ticket loads the stack skill, builds hand-written test files, tests at agreed test boundaries, checks conventions, runs the three-axis review, and the PR closes the ticket.
 6. Before release, `bio-repro` confirms pinned versions and a changelog entry for anything that changes numeric output.

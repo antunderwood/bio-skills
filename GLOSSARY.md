@@ -7,11 +7,11 @@ A set of agent skills for building bioinformatics software and analyses, adapted
 ### Skills
 
 **User-invoked skill**:
-A skill the user triggers by typing its command; it orchestrates a step and may use model-invoked skills but never another user-invoked skill.
+A skill you start by typing its command. It runs one step with you and may call agent-applied skills, but never another command.
 _Avoid_: Orchestrator, command
 
 **Model-invoked skill**:
-A skill the agent applies by itself when the situation calls for it, and which user-invoked skills call on.
+A skill the agent applies by itself when the situation calls for it; you never type it. Commands call on these.
 _Avoid_: Discipline
 
 **Stack skill**:
@@ -19,7 +19,7 @@ A model-invoked skill holding the conventions for one language or workflow engin
 _Avoid_: Language skill, toolchain skill
 
 **Stack contract**:
-The list of things any stack must provide (layout, a fast feedback loop, test framework, lint and format, pinned versions file, distribution, automatic checks), used as the generic fallback when a language or engine has no stack skill of its own.
+The list of things any stack must provide (layout, a fast check, test framework, automatic style and error checks, pinned versions file, distribution, automatic checks on every push), used as the generic fallback when a language or engine has no stack skill of its own.
 _Avoid_: Generic stack skill
 
 **Pinned versions file** (lockfile):
@@ -28,8 +28,20 @@ A file, committed with the code, that records the exact version of every softwar
 **Automatic checks** (CI, continuous integration):
 Tests and checks the hosting service runs by itself on every push to the repo.
 
+**Fast check** (feedback loop):
+One command that runs the tiny end-to-end test input in under a minute (`feedback_loop.max_seconds` in `.bio-skills.yaml`), run after every change.
+
+**Pull request** (PR, merge request on GitLab):
+A proposed set of changes on a branch, which a colleague reviews before it joins the main code.
+
+**Diff**:
+The set of lines a change adds, removes or alters, as shown by `git diff`.
+
+**Contract**:
+A written, fixed list of rules something must follow (a pipeline contract, a data contract for one figure). A spec's equivalent is its scientific and engineering requirements.
+
 **Tracker**:
-Where specs and tickets live: GitHub, GitLab or local files, set once in `.bio-skills.yaml` and reached through a small set of verbs rather than tool-specific commands.
+Where specs and tickets live: GitHub, GitLab or local files, set once in `.bio-skills.yaml` and used through a fixed list of actions (create an issue, list issues, link blockers) rather than tool-specific commands.
 _Avoid_: Remote, issue system
 
 ### Work shapes
@@ -60,7 +72,7 @@ _Avoid_: Reference values, golden values
 
 **Characterisation test**:
 A test that freezes current output to prove "unchanged", never "correct"; the weakest level of independent check and never sufficient alone.
-_Avoid_: Snapshot test (except for Nextflow plumbing snapshots)
+_Avoid_: Snapshot test (except nf-test snapshots, which save a Nextflow run's expected output). `renv::snapshot()` in R is unrelated: it records package versions.
 
 **Test file**:
 A small input used in tests, with recorded provenance: hand-written, simulated with known truth, or a public subsample.
@@ -92,7 +104,7 @@ _Avoid_: ADR, architecture decision record
 The file `/bio-scope` writes in `docs/scoping/` recording the chosen workflow, prior art, facts, risks and open questions; it precedes the spec.
 
 **Spec**:
-The GitHub issue holding a piece of work's scientific and engineering contract.
+The GitHub issue holding a piece of work's scientific and engineering requirements.
 _Avoid_: PRD, requirements doc
 
 **Ticket**:
@@ -124,5 +136,5 @@ Data policy for repos whose data is all public or cleared for the agent by its o
 
 ### Project language for user repos
 
-**Seeded terms**:
+**Starter terms**:
 The overloaded bioinformatics words (sample, library, read, depth, coverage and so on) that `/bio-setup` writes into every user repo's glossary; their definitions live in `skills/bio-setup/references/GLOSSARY.seed.md`, not here.

@@ -1,8 +1,50 @@
-# Bio Skills
+<h1 align="center">Bio Skills</h1>
 
-Agent skills for bioinformatics software and analysis, adapted from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Same philosophy: small, composable skills you invoke yourself; state lives in your repo (GLOSSARY.md, decision records, GitHub Issues). Adapted for the failures that matter in bioinformatics: silently wrong results, tests that agree with a wrong implementation, and restricted data.
+<p align="center"><b>Agent skills that stop AI coding agents producing bioinformatics results that look right and are wrong.</b></p>
 
-Design rationale and per-workflow guidance: [docs/design.md](docs/design.md).
+<p align="center">
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
+  <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-8A63D2">
+  <img alt="Early release" src="https://img.shields.io/badge/status-early%20release-orange">
+</p>
+
+<p align="center">
+  <a href="#try-it-in-15-minutes">Try it</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#how-the-skills-fit-together">How it works</a> ·
+  <a href="#skills">Skills</a> ·
+  <a href="docs/design.md">Design</a>
+</p>
+
+Small, composable skills you start yourself, adapted from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills) for the failures that matter in bioinformatics. Everything they produce (a glossary, decision records, specs and tickets) lives in your repo.
+
+| What goes wrong | What the skills do |
+| --- | --- |
+| **Silently wrong results:** a genome build, coordinate system or contig name crosses a boundary unconverted | Read every input's header first, carry the build and annotation release through the code, and stop when they disagree |
+| **Tests that agree with a wrong implementation:** the agent writes the code and the expected values from one misunderstanding | Require expected values from an independent check: a hand-worked file, a simulation with known truth, a truth set or an established tool |
+| **Over-claimed analyses:** one cherry-picked model, a p-value from data used twice | Plan first, count every comparison, rerun under a fixed robustness set, and report the range |
+| **Leaked data:** patient records or unpublished data copied into prompts, tests or issues | A per-repo data policy, `restricted` by default: the agent reads headers and aggregates only |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/skill-flow-dark.svg">
+  <img alt="Skill flow: /bio-setup once, then /bio-scope picks one of three routes (build or change code; answer a question or reproduce a paper; make a figure). Code routes end in the /bio-implement quality gate: failing test, independent check, three-part review." src="docs/figures/skill-flow-light.svg">
+</picture>
+
+## Try it in 15 minutes
+
+Before using the skills on your own code, fix a planted bug in a tiny synthetic example: [`examples/taster`](examples/taster). `count_peaks.py` miscounts BED peaks on a gene because of a classic off-by-one between GTF and BED coordinates. You run `/bio-setup`, `/bio-scope`, `/bio-tickets` and `/bio-implement`, and tick off what good agent behaviour looks like: reading headers itself, freezing current output, a failing test built from hand-checked expected values, and a three-part review.
+
+Then try a real task of about 45 minutes in [docs/try-it.md](docs/try-it.md):
+
+| Example | Kind of work |
+| --- | --- |
+| Pasilla knock-down, then a figure | Analysis, Figures |
+| Himes 2014 airway data | Reproduction |
+| nf-core sarscov2 test data | Pipeline (Nextflow) |
+| Score a VCF against a GIAB truth slice | Package |
+| Port `samtools flagstat` | Rust tool |
+| A real bug in a small public repo | Maintenance |
+| A BED summary page that never uploads your file | Web app |
 
 ## Install
 
@@ -44,46 +86,11 @@ Plugin: `claude plugin marketplace update bio-skills`, then `claude plugin updat
 
 In each repo, run `/bio-setup` once (`/bio-skills:bio-setup` if you installed the plugin), then start any piece of work with `/bio-scope`.
 
-
-## Scope
-
-Bio Skills is a process layer for **authoring and verifying** bioinformatics code and analyses: how work is scoped, tested against an independent check, recorded and reproduced. It does not teach an agent how to run DESeq2 or Seurat, and it is not a library of domain methods.
-
-Out of scope: machine-learning model development, web services with a backend, dashboards that need a server, clinical or regulated pipeline validation, operating HPC or cloud infrastructure, teaching material. Writing a pipeline that will run on a cluster or the cloud is in scope; running the cluster is not. There is no evidence yet that the skills improve results, so treat this as an early release and tell us what breaks.
-
-**What is not tied to one stack.** Any language or workflow engine can be used: Python, R, Rust, Nextflow, Snakemake and web apps have their own stack skills, and everything else follows the list of requirements in `skills/bio-setup/references/stack-contract.md` and `skills/bio-scope/references/pipeline-contract.md`. Specs and tickets live in GitHub, GitLab or local files (`skills/bio-setup/references/trackers.md`; Jira and self-managed GitLab are untested). Pipelines record where they run and which container engine they use under `execution` in `.bio-skills.yaml`, so a cluster with Apptainer and no Docker works. The skills were written and tested mainly on bulk short-read genomics: for other data types (single-cell, proteomics, microbiome, imaging) the process rules apply, but the domain notes are thinner.
-
-**Regulated and clinical use.** The records these skills produce (a spec with a scientific contract, decision records, an independent check, provenance records, a named scientific reviewer) are compatible with GxP-style documentation, but they are not a validation. Not provided: electronic signatures, audit trails, locked approved decisions, requirement-to-test traceability, qualification protocols, or independent human validation.
-
-**Other agents and platforms.** Claude Code is the supported agent; others are best effort. The ten skills you type yourself are marked `disable-model-invocation`, so the agent cannot start them on its own; only Claude Code enforces this setting. On Windows use WSL2 (samtools and most bioconda tools have no native Windows build). On arm64 machines, amd64-only container images run under emulation and are slower.
-
 ## How the skills fit together
 
 You type a command, the agent works through one step with you, and it suggests the next command when it finishes. It never runs the next one itself, so you stay in control. `/bio-router` tells you where you are.
 
-Every piece of work starts with `/bio-scope`. It interviews you, picks one of eight workflows (28 skills in all) and asks whether to run **light** (small, public, self-contained, low stakes: a one-paragraph note plus the data policy) or **full**. Each workflow is a fixed order of commands you type; the other skills (testing, test files, data policy and so on) run inside them automatically.
-
-```
-/bio-setup (once per repo)
-   |
-/bio-scope  (interview, classify, scoping note)
-   |
-   +-- BUILD NEW or CHANGE EXISTING CODE
-   |   (package, Rust tool, pipeline, maintenance)
-   |      /bio-spec -> /bio-tickets -> /bio-implement (per ticket)
-   |
-   +-- ANSWER A QUESTION or REPRODUCE A PAPER
-   |   (analysis, reproduction)
-   |      /bio-explore -> /bio-formalise
-   |      (first step is always explore; formalise only when a result matters;
-   |       /bio-spec and /bio-tickets only if the formalising work is large)
-   |
-   +-- MAKE A PAPER FIGURE
-   |      /bio-figure     (also reachable from /bio-explore for key plots)
-   |
-   +-- BUILD A STATIC, CLIENT-SIDE WEB APP
-          /bio-spec -> /bio-tickets -> /bio-implement (per ticket)
-```
+Every piece of work starts with `/bio-scope`. It interviews you, picks one of eight workflows (28 skills in all) and recommends **light** for small, public, low-stakes work (a short note plus the data policy) or **full** for anything published, reused or built as code. Each workflow is a fixed order of commands you type; the other skills (testing, test files, data policy and so on) run inside them automatically.
 
 ### The eight kinds of work, with examples
 
@@ -110,10 +117,6 @@ Some work is two kinds in order: for example an analysis whose key result then n
 2. **`/bio-formalise`**: once a result will be published, reused or fed into a pipeline, turn its exploratory code into a tested module or pipeline step. It records current outputs, adds an independent check, restructures, rebuilds test-first, runs the three-part review (engineering quality, faithfulness to the spec, scientific validity) and archives the scratch code. It does what `/bio-implement` does, so you do not run `/bio-implement` afterwards.
 3. **Only if the formalising work is large**, ticket it: `/bio-spec` and `/bio-tickets` cover just that work. If the result never matters beyond the exploration, you stop after step 1.
 
-Design detail: [docs/design.md](docs/design.md).
-
-![Skill flow: from /bio-scope to tested code or a checked figure](docs/skill-flow.png)
-
 ## Skills
 
 There are two kinds. **Commands you type** start a step and work with you; each also names the next command but never runs it. **Skills the agent applies** are rules and methods the commands (and the agent, when relevant) pull in; you never type them. Each SKILL.md says which kind it is on the line under its title.
@@ -125,7 +128,7 @@ Commands you type:
 | `/bio-setup` | One-time repo config, data policy, labels, GLOSSARY.md, decision records (in `docs/decisions/`) |
 | `/bio-router` | Which skill next? |
 | `/bio-scope` | Start here for any work: classifies the task into one of eight workflows (package, Rust tool, pipeline, analysis, figures, maintenance, reproduction, web app), checks for surprises (prior art, data problems, cost of being wrong), then interviews you through the workflow checklist |
-| `/bio-spec` | Conversation to GitHub spec issue with scientific contract |
+| `/bio-spec` | Conversation to a GitHub spec issue with scientific requirements |
 | `/bio-tickets` | Spec to thin end-to-end tickets that say which must finish first |
 | `/bio-implement` | Ticket to tested code to three-part review to pull request |
 | `/bio-explore` | Step 1 of an analysis or reproduction: exploratory work under a lab log, until a result matters |
@@ -153,6 +156,23 @@ Stack skills (applied by the agent, chosen by project type and language):
 ## Data policy
 
 `restricted` by default. Under `restricted`, agents read headers and aggregates only, never records or sample identifiers, and build test files from synthetic or public data. Set `data_policy: open` in `.bio-skills.yaml` only when all data in scope is public or has been cleared for the agent by its owner or custodian (confidential or unpublished data is not open, whatever the species), and write that decision down in `docs/decisions/`.
+
+## Scope and limits
+
+Bio Skills is a process layer for **authoring and verifying** bioinformatics code and analyses: how work is scoped, tested against an independent check, recorded and reproduced. It does not teach an agent how to run DESeq2 or Seurat, and it is not a library of domain methods.
+
+Out of scope: machine-learning model development, web services with a backend, dashboards that need a server, clinical or regulated pipeline validation, operating HPC or cloud infrastructure, teaching material. Writing a pipeline that will run on a cluster or the cloud is in scope; running the cluster is not. There is no evidence yet that the skills improve results, so treat this as an early release and tell us what breaks.
+
+<details>
+<summary>Stacks, regulated use, other agents and platforms</summary>
+
+**What is not tied to one stack.** Any language or workflow engine can be used: Python, R, Rust, Nextflow, Snakemake and web apps have their own stack skills, and everything else follows the list of requirements in `skills/bio-setup/references/stack-contract.md` and `skills/bio-scope/references/pipeline-contract.md`. Specs and tickets live in GitHub, GitLab or local files (`skills/bio-setup/references/trackers.md`; Jira and self-managed GitLab are untested). Pipelines record where they run and which container engine they use under `execution` in `.bio-skills.yaml`, so a cluster with Apptainer and no Docker works. The skills were written and tested mainly on bulk short-read genomics: for other data types (single-cell, proteomics, microbiome, imaging) the process rules apply, but the domain notes are thinner.
+
+**Regulated and clinical use.** The records these skills produce (a spec with scientific requirements, decision records, an independent check, provenance records, a named scientific reviewer) are compatible with GxP-style documentation, but they are not a validation. Not provided: electronic signatures, audit trails, locked approved decisions, requirement-to-test traceability, qualification protocols, or independent human validation.
+
+**Other agents and platforms.** Claude Code is the supported agent; others are best effort. The ten skills you type yourself are marked `disable-model-invocation`, so the agent cannot start them on its own; only Claude Code enforces this setting. On Windows use WSL2 (samtools and most bioconda tools have no native Windows build). On arm64 machines, amd64-only container images run under emulation and are slower.
+
+</details>
 
 ## Licence and credit
 

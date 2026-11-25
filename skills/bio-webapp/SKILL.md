@@ -65,7 +65,7 @@ One Playwright test runs against the built app (`vite preview`), loads a test fi
 ## Test files and independent checks
 
 - Test input files are small, hand-written or simulated, with a README recording provenance and the expected values worked out by hand (`bio-test-files`). Never real restricted data (`bio-data-policy`).
-- An independent check is an expected value that does not come from the code under test (`bio-tdd`). Write unit tests only where one exists; no tests of React components alone. When a part moves to WebAssembly, the TypeScript version stays as the independent check until the new module matches it. Timing claims go in the spec, not the test suite.
+- Write unit tests only where an independent check exists (`bio-tdd`); no tests of React components alone. When a part moves to WebAssembly, the TypeScript version stays as the independent check until the new module matches it. Timing claims go in the spec, not the test suite.
 - Shipped precomputed data files carry provenance (tool, version, reference build, date, checksum), shown in the app (`bio-repro`): `references/provenance.md`.
 
 ## Data contract
@@ -78,7 +78,7 @@ Each parser or scorer gets one Vitest test that runs a reference tool on a share
 
 - Pin the reference version and record it in the test README. The test needs Node typings (`@types/node` and `node` in `types`) or `tsc` fails; nothing Node-specific enters the bundle.
 - Design the test file to hold the cells where implementations differ: overlapping, nested and book-ended intervals, a zero-length interval, two contigs, both strands. Run the reference on those first and read what it does; where it is wrong or ambiguous, use a hand-worked value.
-- Write the test before the scorer exists and see it fail; then break the scorer on purpose (count overlaps twice, shift a length by one), see it go red, and restore.
+- Prove the test can fail (`bio-tdd`): break the scorer on purpose (count overlaps twice, shift a length by one), see it go red, and restore.
 
 ## Rust and WebAssembly
 

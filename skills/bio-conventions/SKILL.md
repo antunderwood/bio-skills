@@ -20,6 +20,9 @@ Most wrong-but-plausible bioinformatics results come from a convention crossing 
 7. **Every conversion has a round-trip test** (convert there and back, get the original) and a hand-checked example at the edges (position 1, last base of a contig, zero-length interval, minus strand).
 8. **Tables are conventions too.** State the orientation (features by samples or the reverse), the header and ID columns, any summary rows (for example `__no_feature` rows in count tables), and the units, and test the reader on each.
 
+9. **Spreadsheets corrupt IDs.** Never pass gene lists, sample sheets or result tables through Excel. When a table has been through a spreadsheet, check for gene symbols turned into dates (`SEPT1`, `MARCH1`; HGNC renamed many of these in 2020, for example to `SEPTIN1` and `MARCHF1`), IDs that lost leading zeros, and long numbers turned into scientific notation.
+10. **Tools and their options are facts, not memory.** Before using a tool's option, check it in that tool's `--help` or documentation for the installed version, and record the version. Never write placeholder output or report success without checking that the expected output exists and is not empty.
+
 If a tool has no coordinates (for example read-level QC metrics), say "no coordinate boundary here" and check the remaining conventions: units, fractions against percentages, and what is in each denominator.
 
 ## SAM flags

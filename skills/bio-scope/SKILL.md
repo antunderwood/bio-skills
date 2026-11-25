@@ -21,9 +21,16 @@ The output is understanding written down: a scoping note, GLOSSARY.md updates (t
 
 A repo's project type (from `/bio-setup`) is not the same as the task's workflow: a pipeline repo can host a bespoke analysis, a package repo can need a figure.
 
+Never skip this phase or the prior-art step, even for tasks that look obvious.
+
 1. Classify the task with the table below. It may be more than one workflow; if so, order them (e.g. analysis first, then figures).
 2. State your recommendation and the runner-up with one line each on why, then ask the user to confirm.
-3. For Analysis, Figures, Reproduction or a small Maintenance fix, fold the light-or-full question into the step 2 confirmation (one combined question). Recommend **light** when all of these hold: one dataset or a few files, public or open data, one question or deliverable, no new reusable code, and nothing feeding a publication or a clinical-adjacent output (a figure styled to publication standard does not count; a result being submitted does). For a new Package, Rust tool, Pipeline or Web app, skip the question and say "full (light does not apply)". If light, follow "Light path" below instead of Phases 2 to 4.
+3. For Analysis, Figures, Reproduction or a small Maintenance fix, **light is the default**: fold "light or full?" into the step 2 confirmation (one combined question). Recommend full instead when any of these holds:
+   - more than one dataset or a few files, or data that is not public or open;
+   - more than one question or deliverable, or new reusable code;
+   - the result feeds a publication or a clinical-adjacent output (a figure styled to publication standard does not count; a result being submitted does).
+
+   For a new Package, Rust tool, Pipeline or Web app, skip the question and say "full (light does not apply)". If light, follow "Light path" below instead of Phases 2 to 4.
 4. If the chosen workflow is not among the repo's `project_types`, say so and ask whether to add it (record as a decision record) or whether the work belongs in another repo.
 5. If the request fits the Web app row but hits the exclusions in `bio-webapp` (it needs a backend or accounts, holds customer data on a server, or takes a large indexed input), name the closest workflow or workflows (a small Web app results explorer for a small derived output may fit) and ask whether to re-scope. If nothing fits, record it as uncovered and stop rather than force a fit.
 
@@ -49,7 +56,14 @@ For small, self-contained, low-stakes work. It keeps the data policy and a writt
 4. **Short note** (about ten lines) in `docs/scoping/YYYY-MM-DD-<slug>.md`: request, workflow, data and policy, premise and prior-art lines, pass criterion, decisions. No decision records (put decisions in the note or LOG.md), no spec or tickets. Analysis and Reproduction also keep the lab log (`/bio-explore`).
 5. **Hand off** to `/bio-explore`, `/bio-figure` or `/bio-tickets`.
 
-**Escalate to full** the moment any of these appears: the data contradicts the request, the result will be published or reused, controlled-access human data is involved, the pass criterion cannot be stated in one line, or the conclusion flips or a control fails under a declared robustness check. A headline count that is fragile (for example under leave-one-out) while the conclusion and controls hold is reported in the note and the figure legend with its range, not escalated.
+**Escalate to full** the moment any of these appears:
+- the data contradicts the request;
+- the result will be published or reused;
+- controlled-access human data is involved;
+- the pass criterion cannot be stated in one line;
+- the conclusion flips, or a control fails, under a declared robustness check.
+
+A headline count that is fragile (for example under leave-one-out) while the conclusion and controls hold is reported in the note and the figure legend with its range, not escalated.
 
 ## Phase 2: discovery sweep (things nobody has asked yet)
 
@@ -66,8 +80,3 @@ Checklists only find what someone anticipated. This phase looks for what nobody 
    **Use web search** (and fetch the page) for this step whenever the agent has it; registries change faster than model memory. Cite the URL and the date visited for every candidate, and mark anything from memory as "unverified". With no web access, say so in the scoping note and ask the human to check the registries listed. Report the closest two or three with version, licence, maintenance status (date of last release or commit) and fit. "Use or extend an existing tool" is a valid outcome; recommend it when it fits.
 
 Full path only: read `references/full-path.md` for the rest of Phase 2 (data surprises, consumers, cost of being wrong, pre-mortem, stakeholders, scale, history, "make it unnecessary"), Phase 3 (the interview through the workflow checklist) and Phase 4 (write the scoping note and hand off). The light path stops after Phase 2 items 0 and 1.
-
-## Rules
-
-- Never skip Phase 1 or the prior-art step, even for tasks that look obvious.
-- If the request already answers a checklist question, state the answer as a fact and do not ask it. A small, public, self-contained task needs a few questions, not the full sweep.

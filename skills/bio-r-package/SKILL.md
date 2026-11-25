@@ -25,7 +25,7 @@ vignettes/             # Quarto or R Markdown; at least one end-to-end example o
 
 ## Environment
 
-- `renv::init()` at project start; `renv::snapshot()` after dependency changes; commit `renv.lock`.
+- `renv::init()` at project start; `renv::snapshot()` (records package versions) after dependency changes; commit `renv.lock`.
 - If any Bioconductor package is used: Bioconductor packages through `BiocManager` with the Bioconductor release pinned in `renv.lock` (renv records it). Start on the Bioconductor release current at setup, with its matching R version (recorded in the R environment decision record; see bio-setup). Upgrading is its own ticket: bump, `renv::snapshot()`, rerun all tests, and note any change in numeric output.
 - Feedback loop: `Rscript -e 'devtools::test()'` (under 60 s), plus `lintr::lint_package()` and `styler::style_pkg(dry = "fail")`. `R CMD check` (or `BiocCheck` for Bioconductor submission) in CI, not every loop.
 - Automatic checks (CI): GitHub Actions with `r-lib/actions` setup-r and setup-renv.

@@ -30,12 +30,12 @@ benches/           # criterion
 
 - **noodles:** pure Rust, no C deps, easy cross-compilation; `Position` is 1-based by type, which helps.
 - **rust-htslib:** wraps C htslib; mature CRAM and remote file support; positions 0-based; needs C toolchain.
-- Record the choice as a decision record (see bio-setup). Do not mix both for one format.
+- Record the choice as a decision record. Do not mix both for one format.
 
 ## Porting an existing tool (reimplementation)
 
-1. **Snapshot the reference first.** Build a script that runs the reference tool (pinned by container image digest and platform, noting any emulated platform) and the new tool on the same small test input files and compares outputs field by field, comparing bytes not lines. Commit the reference outputs with the version that produced them and the test file source hashes.
-2. Choose a target per behaviour: exact match, within tolerance, or deliberate divergence. **Every divergence gets a decision record** (see bio-setup) with the reason (bug in the original, performance, correctness) and a test that pins the new behaviour.
+1. **Record the reference tool's outputs first.** Build a script that runs the reference tool (pinned by container image digest and platform, noting any emulated platform) and the new tool on the same small test input files and compares outputs field by field, comparing bytes not lines. Commit the reference outputs with the version that produced them and the test file source hashes.
+2. Choose a target per behaviour: exact match, within tolerance, or deliberate divergence. **Every divergence gets a decision record** with the reason (bug in the original, performance, correctness) and a test that pins the new behaviour.
 3. Port one behaviour at a time (a thin end-to-end piece per issue), keeping the script green.
 4. Watch for silent differences: sort stability, tie-breaking, floating-point summation order, rounding and integer width, default filters (MAPQ, duplicates, secondary or supplementary flags), header ordering.
 5. Define well-formed input as what the reference accepts. Probe it (a malformed file, a spec-forbidden flag, a missing EOF block) and record the malformed-input policy as a decision record early.

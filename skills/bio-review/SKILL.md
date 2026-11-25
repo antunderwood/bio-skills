@@ -16,9 +16,10 @@ Review has three axes, run in parallel by separate reviewer agents. The third ax
    - Give each the absolute path of the repo and tell it to use `git -C <path>` (worktree isolation can leave reviewers with nothing to read).
    - Include the before-and-after test evidence (the failing run, then passing).
    - Reviewers run only fast unit tests (or none), using the repo's own test command with any option that widens its scope overridden (for example pytest `addopts`), and check `git status` afterwards. Slow or networked suites are run by the implementer, who passes the evidence.
+   - Use a different model for the scientific axis when one is available: reviewers from one model share its blind spots.
    - Reviewers must not see each other's findings. If the agent cannot run sub-agents, run the three axes one after another in fresh contexts, writing each finding list to a file before starting the next.
    - **Engineering:** readability, module depth (`bio-module-design`), tests at the test boundary, error handling, performance, smells.
-   - **Spec faithfulness:** does the diff do what the ticket and spec say, no more and no less; scientific contract fields honoured; out-of-scope respected.
+   - **Spec faithfulness:** does the diff do what the ticket and spec say, no more and no less; scientific requirements honoured; out-of-scope respected.
    - **Scientific validity:** conventions (`bio-conventions` checklist), strength of the independent check (`bio-tdd` hierarchy), statistical assumptions, the biological edge cases and methods-section test in the checklist. For a web app diff, also the checks in `bio-webapp`.
 3. Merge findings into one list with severity: **blocker** (wrong result possible, data policy breach, failing test, or a deliberate mutation that survives every test), **should fix**, **note**. Each finding names file, line and a concrete fix.
 4. If the scientific axis finds a blocker that needs judgement, label the PR or ticket `bio:science-review`, name the repo's `science_reviewer` (and `science_reviewer_backup`, if the user says the primary is away) from `.bio-skills.yaml` in your message to the user (do not tag or notify them yourself), and ask the human; do not decide it yourself.

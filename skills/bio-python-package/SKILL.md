@@ -7,7 +7,7 @@ description: Conventions for bioinformatics Python packages using uv or pixi, py
 
 **The agent applies this when relevant. You do not type it.**
 
-When changing existing code, follow the repo's own layout and tools instead of the stack below. Record any divergence as a note in the pull request; only a change of output format or numbers needs a decision record (see bio-setup).
+When changing existing code, follow the repo's own layout and tools instead of the stack below. Record any divergence as a note in the pull request; only a change of output format or numbers needs a decision record.
 
 ## Environment manager
 

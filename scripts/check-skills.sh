@@ -150,14 +150,15 @@ line_in_section skills/bio-setup/references/bio-skills.template.yaml '-' '^proje
 in_section skills/bio-setup/SKILL.md '-' '`webapp`'
 line_in_section skills/bio-scope/references/scoping-note.md '-' '^- Workflow: .*[|] Web app' "Web app in the Workflow line"
 line_in_section skills/bio-scope/references/scoping-note.md '-' '^- Next command: .*/bio-spec [(].*Web app' "/bio-spec as the next command for Web app"
-line_in_section docs/skill-flow.dot '-' '^ *scope -> spec .*web app' "web app on the scope to spec edge"
-in_section docs/skill-flow.dot '-' 'webapp'
+for f in docs/figures/skill-flow-light.svg docs/figures/skill-flow-dark.svg; do
+  in_section "$f" '-' 'maintenance, web app'
+done
 
 # 5. bio-scope Web app rules.
 G=skills/bio-scope/SKILL.md
 line_in_section $G '## Phase 0' '^1\. .*Web app, Package, Rust tool and Pipeline' "Web app among the workflows that continue as restricted without .bio-skills.yaml"
 line_in_section $G '## Phase 0' '^1\. .*record in the scoping note that no config exists' "the instruction to record that no config exists"
-line_in_section $G '## Phase 1' '^3\. .*For a new Package, Rust tool, Pipeline or Web app, skip the question and say "full [(]light does not apply[)]"' "Web app among the full-only workflows in step 3"
+line_in_section $G '## Phase 1' '^ *For a new Package, Rust tool, Pipeline or Web app, skip the question and say "full [(]light does not apply[)]"' "Web app among the full-only workflows in step 3"
 line_in_section $G '## Phase 1' '^5\. If the request fits the Web app row but hits the exclusions in `bio-webapp`' "step 5, the Web app exclusions rule"
 in_section $G '## Phase 1' 'needs a backend or accounts, holds customer data on a server'
 in_section $G '## Phase 1' 'results explorer for a small derived output'

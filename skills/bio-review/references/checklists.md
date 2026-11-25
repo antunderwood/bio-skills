@@ -13,7 +13,7 @@
 ## Spec-faithfulness axis
 - [ ] Every acceptance item in the ticket is met and tested
 - [ ] Nothing beyond the ticket was added without a note
-- [ ] Inputs and outputs match the scientific contract (formats, fields, coordinate convention, units)
+- [ ] Inputs and outputs match the scientific requirements (formats, fields, coordinate convention, units)
 - [ ] Rules that must always hold, if listed in the spec, have tests
 - [ ] The independent check named in the ticket is the one actually used
 

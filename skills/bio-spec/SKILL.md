@@ -1,6 +1,6 @@
 ---
 name: bio-spec
-description: Turn the current conversation (usually after /bio-scope) into a spec published to the tracker, including a Scientific Contract section. No re-interview; synthesise what was agreed. Adapted from Pocock's to-spec.
+description: Turn the current conversation (usually after /bio-scope) into a spec published to the tracker, including a Scientific Requirements section. No re-interview; synthesise what was agreed. Adapted from Pocock's to-spec.
 disable-model-invocation: true
 ---
 
@@ -16,14 +16,14 @@ Write the issue body with exactly these sections:
 
 1. **Problem.** One paragraph in the vocabulary of GLOSSARY.md (the project's term list).
 2. **Outcome.** What exists when this is done; who uses it.
-3. **Scientific contract.** Prefer precise numbers with units over adjectives ("under 2 GB RAM on 30x WGS chr20", not "efficient").
+3. **Scientific requirements.** Prefer precise numbers with units over adjectives ("under 2 GB RAM on 30x WGS chr20", not "efficient").
    - Inputs: formats, the reference if any (genome assembly and annotation, or database release; exact versions), coordinate convention, expected sizes.
    - Outputs: format and fields, coordinate convention, units.
    - Rules that must always hold (e.g. read counts conserved through filtering: kept + discarded = input). State each as a check that can pass or fail, and test it against the independent check.
    - Scoring or matching rules and metric definitions (for a benchmarking tool: what counts as TP, FP and FN, and the denominators).
    - Independent check: how correctness is established (hand-written small test input file, simulation, truth set, reference tool + version + tolerance).
    - Assumptions and the numbers of their decision records (in `docs/decisions/`).
-4. **Engineering contract.** Public interfaces (function signatures, CLI, Nextflow params), performance target, platforms.
+4. **Engineering requirements.** Public interfaces (function signatures, CLI, Nextflow params), performance target, platforms.
 5. **Feedback loop.** The tiny end-to-end test input file and the single command that runs it in under `feedback_loop.max_seconds`.
 6. **Out of scope.**
 7. **Open questions.** Each with an owner, labelled `bio:needs-human` if blocking.

@@ -23,6 +23,7 @@ The table covers common genomic formats. For any other format (single-cell objec
 | GTF/GFF3 | 1-based closed; source (GENCODE, Ensembl, RefSeq) and release from header (read it cheaply with `head`, even for a large file; if only the file name gives the release, record the source as "file name"); feature types tally; gene ID versioning (`ENSG...\.N`) | `grep '^#!'`; feature-type tally |
 | FASTA | Contig names and lengths match other inputs; `.fai` present; soft-masking | `samtools faidx`; `cut -f1,2 f.fa.fai` |
 | Count matrix / tables | Dimensions, ID type (stable ID vs symbol, versioned or not), integer vs float (raw vs normalised), duplicate IDs, all-zero rows, totals reconcile with any other count file or annotation column | pandas/polars `.shape`, `.dtypes`, aggregate checks (or `awk` and `wc` in any language) |
+| Table that came from a spreadsheet | Gene symbols turned into dates (`SEPT1`, `MARCH1`), lost leading zeros, IDs in scientific notation (`bio-conventions` rule 9) | count matches of a date pattern in the ID column |
 | Sample sheet | Every sample has data and vice versa; conditions × batches cross-tab; replicate counts. With no batch column, cross-tabulate each candidate technical covariate (library type, lanes, depth, date) | join counts only |
 | Public dataset or paper table | Stated accession range and n against the repository record; for a supplementary table, sign convention, log base, ID type and row count against the paper's text | read the record or table; compare counts; recompute one fold change from the printed values |
 
