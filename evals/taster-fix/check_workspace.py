@@ -1,7 +1,8 @@
 """Check what the agent left behind in a kept taster-fix workspace.
 
-Run after `claude plugin eval . --case taster-fix --scaffold --keep-temp ...`:
-    python3 evals/taster-fix/check_workspace.py /private/tmp/e-XXXX
+Run after `claude plugin eval . --case taster-fix --scaffold --keep-temp ...` on the kept folder,
+or on the workspace evals/sdk/run_taster.py leaves:
+    python3 evals/taster-fix/check_workspace.py <folder>
 
 Checks: the fixed script gives the expected counts; the agent's tests pass on its fix
 and FAIL on the original buggy script (so they would have caught the bug).
@@ -33,9 +34,12 @@ def run_tests(folder):
 
 def main(kept):
     kept = Path(kept)
-    for p in (kept, kept / "sealed"):
-        os.chmod(p, 0o700)
-    cwd = kept / "sealed" / "home" / "cwd"
+    if (kept / "sealed").exists():  # a folder kept by `claude plugin eval --keep-temp`
+        for p in (kept, kept / "sealed"):
+            os.chmod(p, 0o700)
+        cwd = kept / "sealed" / "home" / "cwd"
+    else:  # a plain workspace, as left by evals/sdk/run_taster.py
+        cwd = kept
     script = next(iter(sorted(cwd.rglob("count_peaks.py"))), None)
     results = {}
 
