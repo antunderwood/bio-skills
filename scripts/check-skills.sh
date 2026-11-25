@@ -138,7 +138,7 @@ says GLOSSARY.md 'There are @W@ workflows'
 # 4. The Web app workflow is routed, defined and listed everywhere a workflow should be.
 [ -f skills/bio-webapp/SKILL.md ] || fail "skills/bio-webapp/SKILL.md: file is missing"
 table_row skills/bio-scope/SKILL.md '## Phase 1' "Web app in the workflow table" 2 '^Web app$' 3 '/bio-spec'
-line_in_section skills/bio-scope/SKILL.md '## Phase 3' '^[*][*]Web app:[*][*]' "the Web app checklist in Phase 3"
+line_in_section skills/bio-scope/references/workflow-checklists.md '## Checklists' '^[*][*]Web app:[*][*]' "the Web app checklist"
 table_row skills/bio-router/SKILL.md '## Decision table' "web app routed to /bio-scope in the decision table" 1 '[Ww]eb app' 2 '/bio-scope'
 table_row README.md '### The [a-z0-9]+ kinds of work' "Web app in the kinds-of-work table" 1 '^[*][*]Web app[*][*]$'
 table_row README.md '## Skills' "bio-webapp in the stack table" 2 '^`bio-webapp`$'
@@ -162,9 +162,9 @@ line_in_section $G '## Phase 1' '^5\. If the request fits the Web app row but hi
 in_section $G '## Phase 1' 'needs a backend or accounts, holds customer data on a server'
 in_section $G '## Phase 1' 'results explorer for a small derived output'
 in_section $G '## Phase 1' 'record it as uncovered and stop'
-line_in_section $G '## Phase 3' '^[*][*]Web app:[*][*] read `bio-webapp`' "the Web app checklist telling the agent to read bio-webapp"
-in_section $G '## Phase 3' 'as a decision record'
-line_in_section $G '## Phase 3' 'no `docs/decisions` yet.*skills/bio-setup/references/decision-template[.]md' "the decision-template pointer for a repo with no docs/decisions"
+line_in_section skills/bio-scope/references/workflow-checklists.md '## Checklists' '^[*][*]Web app:[*][*] read `bio-webapp`' "the Web app checklist telling the agent to read bio-webapp"
+in_section skills/bio-scope/references/workflow-checklists.md '## Checklists' 'as a decision record'
+line_in_section skills/bio-scope/references/workflow-checklists.md '## Checklists' 'no `docs/decisions` yet.*skills/bio-setup/references/decision-template[.]md' "the decision-template pointer for a repo with no docs/decisions"
 in_section docs/design.md '## Web app workflow' 'decision record written during the scoping interview'
 
 # 6. bio-webapp: the body keeps the core. Deploy, Accessibility and theming and Shipped data
@@ -290,6 +290,14 @@ done
 has_heading docs/smoke-test.md '## Web app case'
 for s in 'not a simulated agent run' 'collector.example.invalid' 'connect-src'; do
   in_section docs/smoke-test.md '## Web app case' "$s"
+done
+
+# 7. Token budget: a SKILL.md body is read in full every time its skill runs, so keep it short.
+# Move rarely-needed detail to references/ (read on demand) instead of raising the limit.
+MAX_WORDS=1600
+for f in skills/*/SKILL.md; do
+  w=$(wc -w < "$f" | tr -d " ")
+  [ "$w" -le "$MAX_WORDS" ] || fail "$f: $w words, over the $MAX_WORDS word budget (move detail to references/)"
 done
 
 exit $bad

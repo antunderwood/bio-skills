@@ -67,6 +67,11 @@ fresh
 expect_pass "clean tree"
 
 fresh
+yes word | head -2000 >> "$w/skills/bio-handoff/SKILL.md"
+expect_fail "a SKILL.md body goes over the word budget" \
+  "skills/bio-handoff/SKILL.md: [0-9]+ words, over the 1600 word budget" 1
+
+fresh
 drop_line skills/bio-webapp/SKILL.md '^## Coordinates and drawing$'
 expect_fail "bio-webapp loses its Coordinates and drawing heading" \
   "skills/bio-webapp/SKILL.md: missing heading '## Coordinates and drawing'" 1

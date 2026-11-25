@@ -54,62 +54,16 @@ For small, self-contained, low-stakes work. It keeps the data policy and a writt
 Checklists only find what someone anticipated. This phase looks for what nobody has thought of. Do the lookups yourself first, then ask only about what remains. Aim for at most ten questions in this phase; record everything else as a finding.
 
 0. **Premise check.** If the request cites an issue, bug or claim, re-run it against the current code and read the issue's current state and last comments. If it is closed, declined, already fixed or no longer reproduces, say so and re-scope before anything else.
-1. **Prior art (always, proportionate).** Search the registries that fit the task before anything is built, and record which you skipped and why. For Maintenance this means: is it already fixed or tracked upstream, and which established tool could serve as a comparison (and is it valid at the edge case?). For Reproduction: the authors' code and data deposits, corrigenda, existing re-analyses, processed-data packages and supplementary files. Otherwise: bio.tools, nf-core pipelines and modules, the Snakemake workflow catalog, Bioconductor, bioconda, PyPI, crates.io, the registry of the language or engine in use (CPAN, Julia General, Maven, npm, Dockstore, WorkflowHub), and recent papers. Report the closest two or three with version, licence, maintenance status and fit. "Use or extend an existing tool" is a valid outcome; recommend it when it fits.
-2. **Data surprises.** Run `bio-inspect-data` on the real inputs (within the data policy). Report anything that contradicts the request or config, including whether a newer release of a named dataset or reference exists: build, contig naming, encodings, sample sheet against files, batch by condition.
-3. **Consumers.** Who or what uses the output, and what breaks for them if the format, units or conventions are off? Downstream tools, collaborators, a paper, a clinical-adjacent report?
-4. **Cost of being wrong.** If the result is wrong and nobody notices, what happens? This sets how strong the independent check must be and whether a human scientific reviewer is required.
-5. **Imagine it failed (pre-mortem).** "It is six months from now and this failed or a result was retracted. What most likely happened?" Ask the user, and offer your own top three from the findings so far.
-6. **Hidden stakeholders and constraints.** Data custodian or access agreement terms, ethics, the repo's science reviewer, compute limits, deadlines, journal or funder requirements.
-7. **Scale reality.** The real input size today and in a year (samples, GB), and where it will run (local by default).
-8. **History.** Similar past work in this repo or group (closed issues, decision records, old scripts) and what went wrong then. If history is unavailable (a shallow clone), run `git fetch --deepen` or record that as a risk.
-9. **Make it unnecessary.** Is there a smaller change, a parameter of an existing tool, or a decision not to do this, that meets the need?
+1. **Prior art (always, proportionate).** Search the registries that fit the task before anything is built, and record which you skipped and why. For Maintenance this means: is it already fixed or tracked upstream, and which established tool could serve as a comparison (and is it valid at the edge case?). For Reproduction: the authors' code and data deposits, corrigenda, existing re-analyses, processed-data packages and supplementary files. Otherwise search, by kind:
+   - Tool catalogues: bio.tools (ELIXIR), Galaxy ToolShed (also shows which tools Galaxy already wraps), BioContainers (Quay.io; shows what is containerised).
+   - Packages: bioconda and conda-forge, Bioconductor (software, annotation and experiment-data packages) and CRAN, PyPI, crates.io, and the registry of any other language in use (CPAN, Julia General, Maven, npm).
+   - Workflows: nf-core pipelines and modules, the Snakemake workflow catalog, Galaxy IWC, WorkflowHub, Dockstore.
+   - Code and archives: GitHub and GitLab search (repository and code), Zenodo, Software Heritage (finds code that has since disappeared), and community "awesome" lists for the field.
+   - Literature: PubMed or Europe PMC, bioRxiv and medRxiv, and the "methods" sections of recent comparison or benchmark papers; benchmarks (for example OpenEBench) show which tool is valid at the edge case.
+   Avoid relying on OMICtools or other old directories (stale, unclear licence); check any tool's last release before trusting a listing.
+   **Use web search** (and fetch the page) for this step whenever the agent has it; registries change faster than model memory. Cite the URL and the date visited for every candidate, and mark anything from memory as "unverified". With no web access, say so in the scoping note and ask the human to check the registries listed. Report the closest two or three with version, licence, maintenance status (date of last release or commit) and fit. "Use or extend an existing tool" is a valid outcome; recommend it when it fits.
 
-Record each finding in the scoping note as one of: **fact** (with source), **risk** (with what would mitigate it), or **open question** (with an owner; blocking ones become `bio:needs-human` when the spec is filed).
-
-## Phase 3: workflow checklist
-
-Interview through the checklist for the chosen workflow, skipping anything already settled by a decision record or found in Phase 2. Ask in rounds as `bio-interview` describes, each question with your recommended answer.
-
-**All workflows**
-
-- Inputs: formats, where they come from, expected size (records, GB), and which data policy applies.
-- Reference: assembly, annotation source and release, contig naming. Mismatches between inputs?
-- Coordinates: convention at each boundary (input, internal, output).
-- Outputs: format, consumers (from Phase 2), and the exact columns or fields.
-- **Independent check** (never skipped; the source of expected values, see `bio-tdd`): hand-computed small test input file, simulation, truth set, or established tool, strong enough for the cost of being wrong from Phase 2.
-- Scale target: runtime and memory on realistic input (minutes, GB).
-- Out of scope: what we will explicitly not do.
-
-**Package, Python:** public API (functions and types users import); CLI or library or both; supported Python versions; heavy dependencies to avoid; distribution (PyPI, bioconda).
-
-**Package, other language:** public API; CLI or library or both; supported runtime versions, test framework, formatter and linter, lockfile and environment, distribution channel and CI (the stack contract in `bio-setup/references/stack-contract.md`).
-
-**Package, R:** exported functions and the Bioconductor classes they take and return; R and Bioconductor release; target (GitHub only, CRAN, or Bioconductor); heavy dependencies to avoid.
-
-**Rust tool:** new tool or port; if a port, the reference tool and version whose behaviour we must match, and where we intend to differ; per behaviour, whether output must match exactly, within a tolerance, or may differ; what counts as well-formed input (what the reference accepts, not only what the spec allows) and the malformed-input policy; where a benchmark input will come from; I/O crates (noodles, rust-htslib); threading model; target platforms. Changing an existing Rust codebase is the Maintenance workflow.
-
-**Pipeline, Nextflow:** (see `references/pipeline-contract.md` for the rules shared with every engine) stages and the tools for each; which nf-core modules to reuse; sample sheet schema; where it will run and the container engine (the `execution` block: local, Slurm or cloud; Docker, Apptainer, Podman, conda or none); resume behaviour; the test profile's data.
-
-**Pipeline, other engine (WDL, CWL, Galaxy, Make):** the engine and its runner; stages and the tool for each; sample sheet and parameter schema; where it will run and the container engine; the test data. Follow `references/pipeline-contract.md`.
-
-**Pipeline, Snakemake:** rules and the tool for each; which Snakemake wrappers to reuse; config and sample sheet schemas; where it will run and how software is deployed (the `execution` block: local, Slurm or cloud; conda, Apptainer, container or none); conda envs vs containers; the `.test` data. If the engine is not yet chosen, that is the first question and a decision record.
-
-**Analysis:** language (Python, R, another, or several, and which steps in which); the question as a statement that could be shown wrong; experimental design (conditions, replicates, batches, confounders); statistical model and multiple-testing correction; what result would change the conclusion; how much is exploratory vs confirmatory; replicates per group and whether the design can detect the expected effect; for machine-learning questions, how train and test are split (so test data does not leak into training via homology, chromosome or patient). Keep this short: `/bio-explore` continues it.
-
-**Figures:** language and library (matplotlib and ggplot2 have craft skills; any other follows the `bio-figure` rules by hand); the single claim each figure supports; the journal and its size limits (mm) and font rules; colour-blind-safe palette; which statistics are shown and how; source data requirements. Keep this short: `/bio-figure` continues it.
-
-**Web app:** read `bio-webapp` first; its rules shape the questions. Record "no backend, user data never leaves the browser" as a decision record (`Kind: engineering`, status `proposed`; with no `docs/decisions` yet, create it from `skills/bio-setup/references/decision-template.md`). A later backend proposal supersedes it. Ask which kind (results explorer or public calculator), inputs and size limit, what is shipped versus user-supplied, genome build and coordinate conventions, the data contract for each view, prior art, genome view, theming, hosting (GitHub Pages by default), and how data leaving the browser will be tested. Keep this short: `/bio-spec` continues it.
-
-**Maintenance:** the change wanted (fix, refactor or extension) and the behaviour that must not change; the stack and its existing tests; whether outputs may change numerically (if so, a changelog entry and a decision record); which test boundaries exist today (survey with `bio-module-design` before any edit); the test that freezes current output, written first. Follow the existing repo's layout and tools; do not plan a migration to this set's stack.
-
-**Reproduction:** the paper (PMID or DOI) and the exact tables, figures and numbers to reproduce; the tolerance that counts as reproduced; public data accessions and tool versions the paper states, and what it leaves unstated; the tolerance stated both ways (recall and precision), since a one-sided overlap criterion is trivially met by a permissive method; where your method or data will differ from the paper's (a divergence table in the scoping note); anything controlled-access, which the human runs under `bio-data-policy`. Keep this short: `/bio-explore` continues it.
-
-## Phase 4: write down and hand off
-
-1. Write `docs/scoping/YYYY-MM-DD-<slug>.md` from `references/scoping-note.md` (leave it and any decision-record drafts uncommitted for `/bio-spec`, which commits them on the spec branch; with no spec step, commit them on a working branch): the request, the chosen workflow and why, prior art found, facts, risks, open questions with owners, decisions (with decision record numbers).
-2. Draft a decision record (`Kind: scientific`, `engineering` or `data-policy`, status `proposed`) for every decision that is scientific or hard to reverse. GLOSSARY.md should already be current, because terms are written inline as they settle (`bio-interview` step 7); check nothing was missed.
-3. Summarise in five to ten lines and ask the user to confirm shared understanding.
-4. Recommend the next command from the Phase 1 table. Do not run it.
+Full path only: read `references/full-path.md` for the rest of Phase 2 (data surprises, consumers, cost of being wrong, pre-mortem, stakeholders, scale, history, "make it unnecessary"), Phase 3 (the interview through the workflow checklist) and Phase 4 (write the scoping note and hand off). The light path stops after Phase 2 items 0 and 1.
 
 ## Rules
 

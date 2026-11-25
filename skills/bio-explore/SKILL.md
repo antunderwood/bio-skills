@@ -1,12 +1,14 @@
 ---
 name: bio-explore
-description: Rigorous exploratory or bespoke analysis. Writes an analysis plan before the first model, keeps a lab log with counted comparisons, checks the design and controls, runs a fixed robustness set and reports effect sizes with uncertainty and a stability statement. Also runs the Reproduction workflow. Use when the answer's shape is not yet known, or to re-derive a paper's numbers.
+description: Rigorous exploratory or bespoke analysis. Writes an analysis plan before the first model, keeps a lab log with counted comparisons, checks the design and controls, runs a fixed robustness set and reports effect sizes with uncertainty and a stability statement. Also runs the Reproduction workflow. Use when the answer's shape is not yet known, to explore data from your own group (unpublished, in-house), or to re-derive a paper's numbers.
 disable-model-invocation: true
 ---
 
 # bio-explore
 
 Spec-first does not fit work whose answer is unknown. This skill keeps exploration honest and traceable: exploration generates hypotheses, it does not confirm them. Checklists live in `references/`: `analysis-plan.md`, `robustness-checklist.md`, `count-data.md`, `setup.md`, `reproduction.md`. Literature sources for them are in `references/sources.md`.
+
+**Data sources.** Public data, a paper's data (Reproduction), or your own group's data (unpublished, in-house). Own-group data has no published answer to check against, so the controls, robustness set and status labels carry the whole burden of trust. Its data policy is usually `restricted` (see `bio-data-policy`): read headers and aggregates only, and log which samples and metadata the human supplied.
 
 **Modes.** Full mode is the default. Light mode is for a quick look: the plan keeps only its first seven lines, and sample QC and diagnostics take one line each (or a reason they do not apply).
 
