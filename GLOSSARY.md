@@ -57,7 +57,7 @@ _Avoid_: Repo kind
 There are eight workflows: Package, Rust tool (new, or a port from another language), Pipeline (Nextflow, Snakemake or another engine), Analysis, Figures, Maintenance (changing existing code in any stack), Reproduction (re-deriving a published result) and Web app (a static, client-side page for biological data, with no backend).
 
 **Web app**:
-A static, client-side page that shows or computes on biological data in the browser, either a results explorer (shipped, precomputed public data) or a public calculator (a small user file processed locally); it has no backend, and user data never leaves the browser, which a test of the page's network traffic proves.
+A static, client-side page that shows or computes on biological data in the browser, either a results explorer (shipped, precomputed public data) or a public calculator (a small user file processed locally); it has no backend, and a test of the page's network traffic enforces the data-flow policy agreed at scoping (by default, nothing leaves the browser).
 _Avoid_: Dashboard, web service
 
 **Standard sequence**:

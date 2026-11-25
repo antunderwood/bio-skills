@@ -1,6 +1,6 @@
 ---
 name: bio-webapp
-description: Conventions for static, client-side web apps for biological data using React, TypeScript, Vite, Vitest and Playwright: layout, typed parsing and scoring modules, small test input files with provenance, and a test proving user data never leaves the browser. Use when creating or changing a web app.
+description: Conventions for static, client-side web apps for biological data using React, TypeScript, Vite, Vitest and Playwright: layout, typed parsing and scoring modules, small test input files with provenance, and a browser test enforcing the agreed data-flow policy. Use when creating or changing a web app.
 ---
 
 # bio-webapp
@@ -9,7 +9,13 @@ description: Conventions for static, client-side web apps for biological data us
 
 ## Browser apps
 
-Static, client-side apps only: no backend, and user data never leaves the browser. The build output is one static folder. Large indexed inputs (BAM, CRAM, bigWig) and anything needing a server are out of scope; stop and tell the human. This skill is the single home for web-app rules; other skills point here.
+Static, client-side apps only: no backend. The build output is one static folder.
+
+**Data-flow policy**, a decision record from `/bio-scope`:
+- **None leaves** (default): requests only to the app's own origin.
+- **Named public services:** listed origins (for example Ensembl REST), public identifiers only, never user file content.
+- **User data sent to a server:** out of scope; stop and re-scope.
+ Large indexed inputs (BAM, CRAM, bigWig) and anything needing a server are out of scope; stop and tell the human. This skill is the single home for web-app rules; other skills point here.
 
 ## Layout
 
@@ -42,23 +48,23 @@ CSP is the browser's Content-Security-Policy: a rule telling the browser which a
 - Dev dependencies: `vite @vitejs/plugin-react typescript vitest @playwright/test`; runtime: `react react-dom`.
 - Scripts: `build` (`tsc && vite build`, output in `dist/`), `test` (Vitest), `e2e` (Playwright), `verify:dist` (see `references/provenance.md`). Set `base: "./"` so the folder works under any path; `BASE_PATH` is in `references/deploy.md`.
 - Playwright `webServer` runs `vite preview` on a fixed port with `--strictPort`. Install browsers with `npx playwright install chromium` (about 100 MB; needs network once); in CI add `--with-deps`.
-- Thin end-to-end first version: before deepening anything, get one test file through to one rendered value (file input, parse, score, displayed number) in under 60 seconds of test time. Add formats, views and styling only after it is green.
+- Thin end-to-end first version: before deepening anything, get one test file through to one rendered value (file input, parse, score, displayed number) in under 60 seconds of test time, with the Playwright test of the data-flow policy (`npm run e2e`) passing from this first version on. Add formats, views and styling only after it is green.
 - Feedback loop: `npm test`, `npm run build`, `npm run verify:dist` (if the app ships data files), then `npm run e2e`.
 
-## Test that no data leaves the browser
+## Test of the data-flow policy
 
-One Playwright test runs against the built app (`vite preview`), loads a test file through the file input, asserts the rendered expected value, and fails if any request leaves the app. It must finish in under 60 s.
+One Playwright test runs against the built app (`vite preview`), loads a test file through the file input, asserts the rendered expected value, and fails on any request the policy does not allow. It must finish in under 60 s.
 
-- Record every `request` and `requestfailed` event whose URL is not the app's own origin (data URLs excepted).
+- Record every `request` and `requestfailed` event whose URL is not the app's own origin or a listed service (data URLs excepted). For named public services, also fail if any request URL or body contains a marker string from the test file.
 - Also fail on console messages that mention Content Security Policy. Under a strict policy a blocked third-party fetch produces only console messages and no `request` event, so a request-only listener would pass while the app tries to send data out.
 - Assert the privacy statement is visible (`toBeVisible`) before any file is loaded, so removing it fails the build.
 - A file over the size limit stated in the app (50 MB by default) is refused with a one-line error before parsing; check `file.size` before reading. Test it with a valid file padded just over the limit, written to disk (Playwright refuses in-memory buffers over 50 MB).
-- Prove the test can fail: add a deliberate third-party fetch of user-derived data, see the test go red, then remove it. Record that you did.
+- Prove the test can fail: add a deliberate fetch of user-derived data to an origin the policy does not allow, see the test go red, then remove it. Record that you did.
 
 ## Privacy controls
 
-- Content-Security-Policy (stated here once): `default-src 'self'; connect-src 'self'; img-src 'self' data:`, no third-party origins. Only if the app uses Rust compiled to WebAssembly, add `script-src 'self' 'wasm-unsafe-eval'`; never otherwise. Generate the policy once and emit it as a meta tag in the built `index.html` and as a header snippet (`csp-header.txt`, or `preview.headers` in `vite.config.ts` to test it locally). Delivery: `references/deploy.md`.
-- Forbidden at runtime: analytics, CDN scripts, runtime web fonts (bundle fonts into the build), and any `fetch` of user data.
+- Content-Security-Policy (stated here once): `default-src 'self'; connect-src 'self'; img-src 'self' data:`; under a named-services policy, add exactly those origins to `connect-src` and nothing else. Only if the app uses Rust compiled to WebAssembly, add `script-src 'self' 'wasm-unsafe-eval'`; never otherwise. Generate the policy once and emit it as a meta tag in the built `index.html` and as a header snippet (`csp-header.txt`, or `preview.headers` in `vite.config.ts` to test it locally). Delivery: `references/deploy.md`.
+- Forbidden at runtime, whatever the policy: analytics, CDN scripts, runtime web fonts (bundle fonts into the build), and any `fetch` carrying user data.
 - Show a visible privacy statement matching the actual data flow, and state the accepted formats, size limit (about 50 MB, parsed in memory) and genome build before upload.
 - Errors, labels, keyboard operation and non-colour encodings: `references/accessibility-theming.md`.
 

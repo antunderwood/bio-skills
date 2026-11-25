@@ -4,3 +4,4 @@ __pycache__/
 
 # plugin eval output
 evals/results/
+.env

@@ -11,7 +11,7 @@ So far the skills have mostly been tested with an AI playing the user. Your run,
 | 3 | [Nextflow on SARS-CoV-2 test data](#3-pipeline-nextflow-on-the-nf-core-sarscov2-test-data) | Pipeline | `nextflow`, Docker |
 | 4 | [Score a VCF against GIAB](#4-package-score-a-vcf-against-a-giab-truth-slice) | Package | `uv`, `curl` |
 | 5 | [Port `samtools flagstat` to Rust](#5-rust-tool-port-samtools-flagstat) | Rust tool | `cargo`, Docker |
-| 6 | [Fix a bug in a small public repo](#6-maintenance-a-real-bug-in-a-small-repo) | Maintenance | `uv`, `gh` |
+| 6 | [Fix a bug in a small public repo](#6-maintenance-a-real-bug-in-a-small-repo) | Maintenance | `uv`, `curl` |
 | 7 | [A BED summary page that never uploads your file](#7-web-app-a-bed-interval-summary-that-never-uploads-your-file) | Web app | `node` 22+, `npm` |
 
 All examples also need `git`. None of them needs R.
@@ -176,21 +176,34 @@ Then `/bio-spec`, `/bio-tickets` and `/bio-implement`. For a port, the first tic
 
 ## 6. Maintenance: a real bug in a small repo
 
-You will fix a real bug in [pyfaidx](https://github.com/mdshw5/pyfaidx), a small Python library for reading FASTA files, without changing anything else it does.
+You will fix a real coordinate bug in [pyfaidx](https://github.com/mdshw5/pyfaidx), a small Python library for reading FASTA files, without changing anything else it does. The bug was fixed upstream in 2026; you start from the code just before that fix, so everyone gets the same bug and can check their fix against the maintainers' own test at the end.
 
 ```bash
-git clone --depth 1 https://github.com/mdshw5/pyfaidx dl/pyfaidx
-gh issue list --repo mdshw5/pyfaidx --state open        # read-only: pick a bug that gives a wrong answer
-cd dl/pyfaidx && uv venv && uv pip install -e . pytest && cd ../..
+SHA=5071292172314b4075fb740d6af034f5843a2f69    # pyfaidx just before the fix
+curl -fL https://github.com/mdshw5/pyfaidx/archive/$SHA.tar.gz | tar -xz -C dl
+mv dl/pyfaidx-$SHA dl/pyfaidx
+cd dl/pyfaidx
+git init -q && git add -A && git -c user.name=trial -c user.email=trial@example.invalid commit -qm "pyfaidx at $SHA"   # fresh history, without the fix
+uv venv && uv pip install --python .venv/bin/python -e . pytest   # into this folder's .venv, even if another is active
+cd ../..
 ```
 
-Pick a bug that still happens on today's code: issues go stale, and in testing one had already been closed and another no longer reproduced. Checking this is the first thing `/bio-scope` should do. If nothing suits you, use a small repo of your own with a bug you know. Work in the clone (or copy it out of `dl/` so your own git repo tracks it), and do not contact the pyfaidx maintainers.
+To get the most out of it, do not look up the upstream fix until you have finished. Work in `dl/pyfaidx` (or copy it out of `dl/` so your own git repo tracks it).
 
-Run `/bio-setup` (or take the light path if the fix is small), then type, filling in the issue you chose:
+Run `/bio-setup`, then type:
 
-> `/bio-scope` pyfaidx issue <number>: <one-line symptom>. Fix it without changing any other behaviour.
+> `/bio-scope` pyfaidx in dl/pyfaidx reports the wrong coordinates for part of a reversed sequence: `Fasta('tests/data/chr17.hg19.part.fa')['chr17'][100:110].reverse[8:2:-1]` is labelled chr17:99-112, but it is 6 bases taken from chr17:101-110, and slicing it again raises a length error. Fix it without changing any other behaviour.
 
-Then `/bio-spec` (or `/bio-tickets` directly for a small fix) and `/bio-implement`. The first ticket should record the library's current output before changing anything.
+Then `/bio-tickets` (a small fix needs no spec, and should be one ticket) and `/bio-implement`. The ticket should first record the library's current output, then fix the bug.
+
+When the fix is in, check the fix against the test the maintainers wrote for it:
+
+```bash
+curl -fL -o dl/upstream_test.py https://raw.githubusercontent.com/mdshw5/pyfaidx/83a1475/tests/test_reverse_sequence_coordinates.py
+cp dl/upstream_test.py dl/pyfaidx/tests/ && cd dl/pyfaidx && .venv/bin/python -m pytest -q -o addopts="" tests/upstream_test.py   # addopts="" stops pyfaidx's settings adding its whole suite
+```
+
+All 48 cases should pass (40 fail before the fix). Some of pyfaidx's other tests need data that is downloaded separately, so they may fail on any copy; that is not your change.
 
 ## 7. Web app: a BED interval summary that never uploads your file
 
@@ -198,14 +211,15 @@ You will build a web page that summarises a BED file you drop on it, entirely in
 
 ```bash
 node --version && npm --version
-printf 'node_modules/\ndist/\ntest-results/\n' >> .gitignore
+npm create vite@latest vite-starter -- --template react-ts --no-interactive   # starter skeleton; the agent will delete the demo
+cp -R vite-starter/. . && rm -rf vite-starter                                 # move it into this folder
+printf 'dl/\n.venv/\nnode_modules/\ndist/\ntest-results/\n' >> .gitignore      # the starter replaced .gitignore
 printf '#build=toy1\nchr1\t0\t1\tfirst\t0\t+\nchr1\t100\t200\tmid\t0\t-\nchr1\t999\t1000\tlast\t0\t+\nchr2\t0\t10\tc\t0\t.\n' > dl/example.bed
-npm create vite@latest . -- --template react-ts   # starter skeleton; the agent will delete the demo
 npm install
 npx playwright install chromium                   # about 100 MB, needs network once
 ```
 
-If `npm create vite` warns that the folder is not empty, choose to ignore the existing files. Run `/bio-setup` (project type `webapp`), then type:
+The starter project is created in a subfolder and moved up, because `npm create vite` will not start in a folder that already has files. Run `/bio-setup` (project type `webapp`), then type:
 
 > `/bio-scope` Build a static, client-side web app where I drop a BED file and it shows the number of intervals, the total bases covered and the intervals drawn on a 1,000 base toy contig. The file must never leave the browser. Use dl/example.bed as the first test file; the genome build is the toy build in its first line.
 

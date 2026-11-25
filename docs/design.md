@@ -245,9 +245,9 @@ Agreement with a paper shows the method was followed, not that the paper is righ
 
 A page that shows or computes on biological data in the browser, with no backend: a results explorer (shipped, precomputed public data) or a public calculator (a small file or typed input processed locally). The main path applies, with `bio-webapp` as the stack skill, and **all web-app rules live in that skill**; this section only explains the shape.
 
-1. `/bio-scope` makes the privacy decision first: no backend, and user data never leaves the browser. This is recorded as a decision record (the decision record written during the scoping interview), superseded by a new one if a backend is ever proposed.
+1. `/bio-scope` makes the privacy decision first: no backend, and a data-flow policy (by default nothing leaves the browser; otherwise requests only to named public services, never carrying user data). This is recorded as a decision record (the decision record written during the scoping interview), superseded by a new one if the policy changes or a backend is ever proposed.
 2. The first ticket is a thin end-to-end first version: starter skeleton, one hand-checked test file, one rendered number.
-3. The single test boundary is a browser test against the built app, which also checks that no data leaves the browser.
+3. The single test boundary is a browser test against the built app, which also enforces the data-flow policy.
 
 The independent checks are a hand-verified test file for positions on screen, a reference tool such as bedtools for scorers, and the data-leaving-the-browser test as the privacy proof.
 

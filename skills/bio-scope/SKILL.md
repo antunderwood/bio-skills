@@ -54,7 +54,7 @@ For small, self-contained, low-stakes work. It keeps the data policy and a writt
 2. **Premise check and prior art, one line each** (Phase 2 items 0 and 1 only), plus one line on the reference assembly and annotation release of the data and whether they fit the question. Say whether each was looked up or is from memory and unverified.
 3. **One round of at most three questions** (separate from the combined confirmation): the question or claim; how we will know the result is right, in one line (never skipped); never ask whether to add a failing test or an independent check, since both are always required (`bio-tdd`): name the check you will use, and ask only if there is a real choice between checks; anything the data policy rules out. Skip any the request already answers.
 4. **Short note** (about ten lines) in `docs/scoping/YYYY-MM-DD-<slug>.md`: request, workflow, data and policy, premise and prior-art lines, pass criterion, decisions. No decision records (put decisions in the note or LOG.md), no spec or tickets. Analysis and Reproduction also keep the lab log (`/bio-explore`).
-5. **Hand off** to `/bio-explore`, `/bio-figure` or `/bio-tickets`.
+5. **Hand off** to `/bio-explore`, `/bio-figure` or `/bio-tickets`. Other defects found while scoping are listed in the note as follow-ups, never added to this piece of work.
 
 **Escalate to full** the moment any of these appears:
 - the data contradicts the request;

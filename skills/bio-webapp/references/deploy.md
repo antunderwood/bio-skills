@@ -2,7 +2,7 @@
 
 Default: a GitHub Actions workflow that publishes `dist/` to GitHub Pages. Otherwise any static host serves `dist/` plus the CSP header snippet. Do not prescribe a host beyond this default.
 
-The workflow has two jobs. The `build` job runs `npm ci` (never `npm install`), Vitest, the build, installs Chromium and runs the Playwright test that no data leaves the browser against the built app. Publishing is a separate `deploy` job with `needs: build`, so a red privacy test stops the release before publishing. `verify:dist` (see `provenance.md`) runs right after the build and fails the job on a checksum mismatch, so nothing is published. Shape (pin action versions that are current when you write it):
+The workflow has two jobs. The `build` job runs `npm ci` (never `npm install`), Vitest, the build, installs Chromium and runs the Playwright test of the data-flow policy against the built app. Publishing is a separate `deploy` job with `needs: build`, so a red privacy test stops the release before publishing. `verify:dist` (see `provenance.md`) runs right after the build and fails the job on a checksum mismatch, so nothing is published. Shape (pin action versions that are current when you write it):
 
 ```yaml
 on: { push: { branches: [main] }, workflow_dispatch: {} }

@@ -23,6 +23,7 @@ Adapted from Matt Pocock's `grilling`.
 
 ## Question style
 
+- **Format, every question, no exceptions:** the recommended option is the first option and its label ends with "(Recommended)".
 - Short, concrete, answerable. Bad: "How should we handle edge cases?" Good: "Reads with MAPQ 0: drop them (recommended, they are multi-mappers and inflate counts) or keep and flag?"
 - When the human does not know, offer to write a short questionnaire (Markdown file or a tracker issue with the `bio:needs-human` label) for the person who does, and park the branch.
 - Do not interview on things that are cheap to change later. Note them as defaults instead.

@@ -176,7 +176,7 @@ R_=skills/bio-webapp/references
 S_=docs/smoke-test.md
 has_heading $W_ '## Layout'
 has_heading $W_ '## Commands'
-has_heading $W_ '## Test that no data leaves the browser'
+has_heading $W_ '## Test of the data-flow policy'
 has_heading $W_ '## Privacy controls'
 has_heading $W_ '## Test files and independent checks'
 has_heading $W_ '## Data contract'
@@ -192,10 +192,10 @@ in_section $W_ '## Commands' 'pinned versions file'
 in_section $W_ '## Commands' 'Commit a `.nvmrc`'
 in_section $W_ '## Commands' 'Thin end-to-end first version'
 absent_in $W_ 'engines. or'
-in_section $W_ '## Test that no data leaves the browser' 'request-only'
-line_in_section $W_ '## Test that no data leaves the browser' 'privacy statement.*toBeVisible' "the egress test asserting the visible privacy statement"
-in_section $W_ '## Test that no data leaves the browser' 'over the size limit'
-in_section $W_ '## Test that no data leaves the browser' 'before parsing'
+in_section $W_ '## Test of the data-flow policy' 'request-only'
+line_in_section $W_ '## Test of the data-flow policy' 'privacy statement.*toBeVisible' "the egress test asserting the visible privacy statement"
+in_section $W_ '## Test of the data-flow policy' 'over the size limit'
+in_section $W_ '## Test of the data-flow policy' 'before parsing'
 in_section $W_ '## Privacy controls' 'Content-Security-Policy'
 in_section $W_ '## Privacy controls' 'privacy statement'
 in_section $W_ '## Privacy controls' "script-src 'self' 'wasm-unsafe-eval'"
