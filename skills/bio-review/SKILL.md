@@ -12,7 +12,7 @@ Review has three axes, run in parallel by separate reviewer agents. The third ax
 ## Run
 
 1. Gather: the diff (`git diff <base>...HEAD`, where the base is the default branch or, after local merges, the recorded commit), the ticket and spec issues, linked decision records (in `docs/decisions/`), GLOSSARY.md, test output.
-2. Launch three reviewer agents **in parallel**, each with only the material it needs and the checklist in `references/checklists.md`, and wait for all three in the same turn: never end a step while a review is still running.
+2. Launch three reviewer agents **in parallel**, each with only the material it needs and the checklist in `references/checklists.md`, and wait for all three in the same turn: never end a step while a review is still running. Run the engineering and spec reviewers on a cheaper model (`sonnet`); they check against written checklists. The scientific reviewer runs on a strong model different from yours where possible.
    - Give each the absolute path of the repo and tell it to use `git -C <path>` (worktree isolation can leave reviewers with nothing to read).
    - Include the before-and-after test evidence (the failing run, then passing).
    - Reviewers run only fast unit tests (or none), using the repo's own test command with any option that widens its scope overridden (for example pytest `addopts`), and check `git status` afterwards. Slow or networked suites are run by the implementer, who passes the evidence.
