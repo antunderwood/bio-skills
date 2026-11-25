@@ -26,5 +26,6 @@ Adapted from Matt Pocock's `grilling`.
 - **Format, every question, no exceptions:** the recommended option is the first option and its label ends with "(Recommended)".
 - Short, concrete, answerable. Bad: "How should we handle edge cases?" Good: "Reads with MAPQ 0: drop them (recommended, they are multi-mappers and inflate counts) or keep and flag?"
 - When the human does not know, offer to write a short questionnaire (Markdown file or a tracker issue with the `bio:needs-human` label) for the person who does, and park the branch.
-- Do not interview on things that are cheap to change later. Note them as defaults instead.
+- Do not interview on things that are cheap to change later (interface shape, output layout, supported versions, file locations, test boundary). State them as defaults in the confirmation summary, where the human can correct them in one reply.
+- Keep each command to about ten questions. Spend them on scientific and hard-to-reverse choices; when a list grows past that, the rest are defaults. The budget never defers a decision that would block the first ticket (including "should we build this at all"): ask it now, while the human is here.
 - Do not ask about things the skills already require: a test that fails before a code change and passes after it ("change nothing else" limits the code, never that test), an independent check of expected values (`bio-tdd`), and the data policy. State them as facts; ask only when there is a real choice of how.

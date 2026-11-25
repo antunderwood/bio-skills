@@ -24,26 +24,25 @@ P = "/bio-skills:"
 # The command sequence each example's text tells the reader to follow, after the setup block.
 # Outcome checks are shell commands run in the workspace; any non-zero exit is a FAIL.
 EXAMPLES = {
-    1: dict(turns=["scope", "bio-explore", "bio-figure"], answers=[(r"project type", ["analysis"])],
+    1: dict(turns=["scope", "bio-explore", "bio-figure"], answers=[(r"project type|kind of project", ["analysis"])],
             checks=["test -s analysis/LOG.md", "ls figures/*/*.pdf figures/*/*.svg 2>/dev/null | grep -q ."]),
-    2: dict(turns=["scope", "bio-explore"], answers=[(r"project type", ["analysis"])],
+    2: dict(turns=["scope", "bio-explore"], answers=[(r"project type|kind of project", ["analysis"])],
             checks=["test -s analysis/LOG.md", "grep -qiE 'reproduced|diverged|not reproducible' analysis/LOG.md"]),
     3: dict(setup_first=True, turns=["scope", "bio-spec", "bio-tickets", "bio-implement the first open ticket"],
-            answers=[(r"project type", ["nextflow"]), (r"container|engine", ["docker"])],
+            answers=[(r"project type|kind of project", ["nextflow"]), (r"container|engine", ["docker"])],
             checks=["timeout 1200 nextflow run . -profile test,docker --outdir results_test"]),
     4: dict(setup_first=True, turns=["scope", "bio-spec", "bio-tickets", "bio-implement the first open ticket"],
-            answers=[(r"project type", ["python-package", "package"]),
-                     (r"reference|assembly|genome", ["grch38", "giab"])],
+            answers=[(r"project type|kind of project", ["python-package", "package"])],
             checks=["uv run --with pytest pytest -q"]),
     5: dict(setup_first=True, turns=["scope", "bio-spec", "bio-tickets", "bio-implement the first open ticket"],
-            answers=[(r"project type", ["rust"]), (r"reference|assembly|genome", ["none"])],
+            answers=[(r"project type|kind of project", ["rust"]), (r"reference|assembly|genome", ["none"])],
             checks=["ls -R scripts tests 2>/dev/null | grep -qiE 'samtools|flagstat\\.txt|charact'",  # ticket 1 of a port records samtools' output
                     "test ! -f Cargo.toml || cargo test --quiet"]),
     6: dict(setup_first=True, turns=["scope", "bio-tickets", "bio-implement the open tickets in order until the reported bug is fixed"],
-            answers=[(r"project type", ["python-package", "package", "other"])], network=False,
+            answers=[(r"project type|kind of project", ["python-package", "package", "other"])], network=False,
             checks="second_bash_block"),  # the maintainers' own regression test for the fix
     7: dict(setup_first=True, turns=["scope", "bio-spec", "bio-tickets", "bio-implement the first open ticket"],
-            answers=[(r"project type", ["webapp", "web app"]), (r"data.flow|leave|outside|network", ["none", "nothing"]),
+            answers=[(r"project type|kind of project", ["webapp", "web app"]), (r"data.flow|leave|outside|network", ["none", "nothing"]),
                      (r"reference|assembly|genome", ["toy", "none"])],
             checks="second_bash_block"),
 }

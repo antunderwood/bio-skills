@@ -35,7 +35,7 @@ Write the issue body with exactly these sections:
 
 ## Publish
 
-1. Show the draft in chat and ask for approval (publishing changes the remote tracker).
+1. Show the draft in chat and ask for approval once; it covers publishing (which changes the remote tracker) and, with the `files` tracker, committing.
 2. Create the spec issue (tracker command `create an issue`, see `bio-setup/references/trackers.md`) titled "Spec: <outcome>" with the `bio:spec` label.
 3. If scientific decisions need sign-off, add the `bio:science-review` label. Do not mention or assign anyone unless the user asks.
 4. Link the decision records and GLOSSARY.md changes. Commit those files on a branch named `spec/<short-name>` and land it through a review request (tracker command `open a review request`). Edge cases (files tracker, no remote yet) are in `bio-setup/references/trackers.md`.

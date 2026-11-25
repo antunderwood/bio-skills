@@ -11,25 +11,15 @@ from claude_agent_sdk.types import HookMatcher, PermissionResultAllow, Permissio
 
 REPO = Path(__file__).resolve().parents[2]
 
-# Scripted answers: (pattern in the question text, preferred option labels in order). First match wins.
-# ponytail: keyword matching is brittle; a miss takes the option marked (Recommended), else the first, and is reported.
+# The scripted user accepts the agent's recommended option, except for a few facts about the scenario
+# that only the user knows. Each entry: (pattern in the question text, preferred option labels in order).
+# ponytail: guessing beyond these facts made the agent ask follow-up questions, so only facts go here.
 BASE_ANSWERS = [
-    (r"language|engine", ["python"]),  # before "project type": a follow-up about language mentions both
-    (r"project type|kind of project|what .* build", ["other", "python"]),
-    (r"data policy|restricted|open", ["open"]),
-    (r"controlled|human|patient|access agreement", ["no", "none"]),
-    (r"reference|assembly|genome|annotation", ["none", "no reference"]),
-    (r"data type|assay", ["other", "none"]),
-    (r"contig", ["skip", "none", "chr"]),
-    (r"review", ["none", "no reviewer"]),
-    (r"tracker|issues|where .* tickets", ["files", "local"]),
-    (r"label", ["skip", "no"]),
-    (r"execut|where .* run|container", ["local", "none"]),
-    (r"gitignore", ["yes", "add"]),
+    (r"data policy|public or cleared", ["open"]),
+    (r"controlled|human-subject|patient|access agreement", ["no"]),
+    (r"review(er|s)? .*(scientific|decision)|science review", ["none"]),
+    (r"tracker|where .* (specs|tickets) live", ["files"]),
     (r"light|full", ["light"]),
-    (r"workflow|classif|kind of work", ["maintenance"]),
-    (r"commit|author", ["eval"]),
-    (r"proceed|confirm|correct|look right|shared understanding|approve", ["yes", "confirm", "approve", "looks right"]),
 ]
 
 # Never allowed, whatever the scenario: anything that publishes or writes to a remote.
@@ -43,7 +33,7 @@ class ScriptedUser:
     def __init__(self, answers, allow_network=False):
         self.answers = answers + BASE_ANSWERS
         self.allow_network = allow_network
-        self.asked = []  # (round, question, first option label, chosen label, matched?)
+        self.asked = []  # (round, question, first option label, chosen label, how: fact | recommended | guessed)
         self.rounds = 0
 
     def pick(self, question):
@@ -54,9 +44,9 @@ class ScriptedUser:
                 for pref in prefs:
                     for label in labels:
                         if pref in label.lower():
-                            return label, True
+                            return label, "fact"
         recommended = [l for l in labels if "recommended" in l.lower()]
-        return (recommended or labels)[0], False
+        return (recommended or labels)[0], ("recommended" if recommended else "guessed")
 
     async def can_use_tool(self, tool_name, input_data, context):
         if tool_name == "AskUserQuestion":
@@ -118,10 +108,11 @@ class ScriptedUser:
         seen = {}
         for rnd, text, first, chosen, matched in self.asked:
             seen[text.lower()] = seen.get(text.lower(), 0) + 1
-            tag = "" if matched else "  [FALLBACK: took the recommended (or first) option]"
+            tag = {"fact": "  [scenario fact]", "recommended": "", "guessed": "  [NO RECOMMENDATION: took the first option]"}[matched]
             print(f"  round {rnd}: {text}\n    -> {chosen}{tag}")
         repeats = sum(1 for n in seen.values() if n > 1)
         not_first = sum(1 for a in self.asked if "recommended" not in a[2].lower())
+        how = [a[4] for a in self.asked]
         print(f"\n  {len(self.asked)} questions in {self.rounds} rounds; {repeats} asked more than once; "
-              f"{not_first} without '(Recommended)' on the first option; "
-              f"{sum(1 for a in self.asked if not a[4])} fallbacks")
+              f"{how.count('fact')} answered from scenario facts, {how.count('recommended')} accepted the recommendation, "
+              f"{how.count('guessed')} had no recommendation; {not_first} without '(Recommended)' on the first option")
