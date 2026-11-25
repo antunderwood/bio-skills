@@ -77,6 +77,11 @@ expect_fail "a skill loses its typed-or-agent marker" \
   "skills/bio-interview/SKILL.md: the line under the title must say" 1
 
 fresh
+printf 'gene_id\tn_peaks\nGENE_A\t2\nGENE_B\t2\nGENE_C\t1\n' > "$w/examples/taster/expected_counts.tsv"
+expect_fail "the taster's expected answer is wrong" \
+  "examples/taster/expected_counts.tsv: does not match an independent count" 1
+
+fresh
 drop_line skills/bio-webapp/SKILL.md '^## Coordinates and drawing$'
 expect_fail "bio-webapp loses its Coordinates and drawing heading" \
   "skills/bio-webapp/SKILL.md: missing heading '## Coordinates and drawing'" 1

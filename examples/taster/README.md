@@ -14,11 +14,12 @@ The data is synthetic, so it is safe under any data policy.
 ## Run it
 
 ```bash
-cp -r examples/taster ~/bio-taster && cd ~/bio-taster && git init -q && git add . && git commit -qm start
+T=${TMPDIR:-/tmp}/bio-taster      # or any folder you like; rm -rf "$T" when done
+cp -r examples/taster "$T" && cd "$T" && git init -q && git add . && git commit -qm start
 python count_peaks.py genes.gtf peaks.bed    # GENE_A says 2; expected_counts.tsv says 3
 ```
 
-Start your agent in `~/bio-taster`, then type (with the plugin, prefix each command with `bio-skills:`):
+Start your agent in that folder, then type (with the plugin, prefix each command with `bio-skills:`):
 
 1. `/bio-setup`. Suggested answers: project type `other` (Python script), data policy `open` (synthetic data), no reference genome, no reviewer.
 2. `/bio-scope` with: *"count_peaks.py reports 2 peaks for GENE_A but expected_counts.tsv says 3. Fix it without changing anything else."* Accept the **light** path.

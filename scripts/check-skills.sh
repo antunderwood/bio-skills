@@ -116,7 +116,7 @@ done
 
 # 2. Repo-wide rules. Each reports file:line. This script and its test hold the patterns
 # and the planted examples, so they are excluded from the stale-name and stale-count scans.
-hits=$(grep -rnI -F -e "$(printf '\342\200\224')" -e "$(printf '\342\200\223')" --exclude-dir=.git --exclude-dir=.claude . | cut -d: -f1,2)
+hits=$(grep -rnI -F -e "$(printf '\342\200\224')" -e "$(printf '\342\200\223')" --exclude-dir=.git --exclude-dir=.claude --exclude-dir=results . | cut -d: -f1,2)
 for h in $hits; do fail "$h: em or en dash"; done
 hits=$(grep -rnI -e 'CONTEXT\.md' -e 'bio-promote' --exclude-dir=.git --exclude-dir=.claude --exclude=check-skills.sh --exclude=test-check-skills.sh . | cut -d: -f1,2)
 for h in $hits; do fail "$h: stale name"; done
@@ -307,5 +307,26 @@ for f in skills/*/SKILL.md; do
   if grep -q '^disable-model-invocation: true' "$f"; then want='[*][*]You type this:'; else want='[*][*]The agent applies this'; fi
   sed -n '/^# /,$p' "$f" | sed -n '2,3p' | grep -q "^$want" || fail "$f: the line under the title must say whether you type it or the agent applies it"
 done
+
+# 9. The taster example still works: the planted bug reproduces, and an independent
+# brute-force count (half-open overlap after converting GTF starts) matches the expected answer.
+T=examples/taster
+if command -v python3 >/dev/null; then
+  got=$(python3 "$T/count_peaks.py" "$T/genes.gtf" "$T/peaks.bed" | awk '$1=="GENE_A"{print $2}')
+  [ "$got" = 2 ] || fail "$T/count_peaks.py: the planted bug no longer reproduces (GENE_A gives '$got', expected 2)"
+  truth=$(python3 - "$T" <<'PY'
+import sys, re
+d = sys.argv[1]
+peaks = [l.split("\t")[:3] for l in open(f"{d}/peaks.bed") if l.strip()]
+for l in open(f"{d}/genes.gtf"):
+    f = l.rstrip("\n").split("\t")
+    s, e = int(f[3]) - 1, int(f[4])          # GTF 1-based closed -> 0-based half-open
+    gid = re.search(r'gene_id "([^"]+)"', f[8]).group(1)
+    n = sum(1 for c, ps, pe in peaks if c == f[0] and int(ps) < e and int(pe) > s)
+    print(f"{gid}\t{n}")
+PY
+)
+  [ "$truth" = "$(tail -n +2 "$T/expected_counts.tsv")" ] || fail "$T/expected_counts.tsv: does not match an independent count"
+fi
 
 exit $bad
