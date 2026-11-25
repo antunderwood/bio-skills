@@ -116,7 +116,7 @@ done
 
 # 2. Repo-wide rules. Each reports file:line. This script and its test hold the patterns
 # and the planted examples, so they are excluded from the stale-name and stale-count scans.
-hits=$(grep -rnI -F -e "$(printf '\342\200\224')" -e "$(printf '\342\200\223')" --exclude-dir=.git --exclude-dir=.claude . | cut -d: -f1,2)
+hits=$(grep -rnI -F -e "$(printf '\342\200\224')" -e "$(printf '\342\200\223')" --exclude-dir=.git --exclude-dir=.claude --exclude-dir=results . | cut -d: -f1,2)
 for h in $hits; do fail "$h: em or en dash"; done
 hits=$(grep -rnI -e 'CONTEXT\.md' -e 'bio-promote' --exclude-dir=.git --exclude-dir=.claude --exclude=check-skills.sh --exclude=test-check-skills.sh . | cut -d: -f1,2)
 for h in $hits; do fail "$h: stale name"; done
@@ -137,9 +137,9 @@ says GLOSSARY.md 'There are @W@ workflows'
 
 # 4. The Web app workflow is routed, defined and listed everywhere a workflow should be.
 [ -f skills/bio-webapp/SKILL.md ] || fail "skills/bio-webapp/SKILL.md: file is missing"
-table_row skills/bio-grill/SKILL.md '## Phase 1' "Web app in the workflow table" 2 '^Web app$' 3 '/bio-spec'
-line_in_section skills/bio-grill/SKILL.md '## Phase 3' '^[*][*]Web app:[*][*]' "the Web app checklist in Phase 3"
-table_row skills/bio-router/SKILL.md '## Decision table' "web app routed to /bio-grill in the decision table" 1 '[Ww]eb app' 2 '/bio-grill'
+table_row skills/bio-scope/SKILL.md '## Phase 1' "Web app in the workflow table" 2 '^Web app$' 3 '/bio-spec'
+line_in_section skills/bio-scope/references/workflow-checklists.md '## Checklists' '^[*][*]Web app:[*][*]' "the Web app checklist"
+table_row skills/bio-router/SKILL.md '## Decision table' "web app routed to /bio-scope in the decision table" 1 '[Ww]eb app' 2 '/bio-scope'
 table_row README.md '### The [a-z0-9]+ kinds of work' "Web app in the kinds-of-work table" 1 '^[*][*]Web app[*][*]$'
 table_row README.md '## Skills' "bio-webapp in the stack table" 2 '^`bio-webapp`$'
 table_row docs/design.md '## Skill catalogue' "bio-webapp in the skill catalogue" 1 '^`bio-webapp`$'
@@ -148,24 +148,25 @@ line_in_section GLOSSARY.md '### Work shapes' '^[*][*]Web app[*][*]:' "definitio
 in_sec GLOSSARY.md '### Work shapes' 'Web app (a static'
 line_in_section skills/bio-setup/references/bio-skills.template.yaml '-' '^project_types:.*webapp' "webapp in the project_types list"
 in_section skills/bio-setup/SKILL.md '-' '`webapp`'
-line_in_section skills/bio-grill/references/scoping-note.md '-' '^- Workflow: .*[|] Web app' "Web app in the Workflow line"
-line_in_section skills/bio-grill/references/scoping-note.md '-' '^- Next command: .*/bio-spec [(].*Web app' "/bio-spec as the next command for Web app"
-line_in_section docs/skill-flow.dot '-' '^ *grill -> spec .*web app' "web app on the grill to spec edge"
-in_section docs/skill-flow.dot '-' 'webapp'
+line_in_section skills/bio-scope/references/scoping-note.md '-' '^- Workflow: .*[|] Web app' "Web app in the Workflow line"
+line_in_section skills/bio-scope/references/scoping-note.md '-' '^- Next command: .*/bio-spec [(].*Web app' "/bio-spec as the next command for Web app"
+for f in docs/figures/skill-flow-light.svg docs/figures/skill-flow-dark.svg; do
+  in_section "$f" '-' 'maintenance, web app'
+done
 
-# 5. bio-grill Web app rules.
-G=skills/bio-grill/SKILL.md
+# 5. bio-scope Web app rules.
+G=skills/bio-scope/SKILL.md
 line_in_section $G '## Phase 0' '^1\. .*Web app, Package, Rust tool and Pipeline' "Web app among the workflows that continue as restricted without .bio-skills.yaml"
-line_in_section $G '## Phase 0' '^1\. .*record that no config exists' "the instruction to record that no config exists"
-line_in_section $G '## Phase 1' '^3\. .*For a new Package, Rust tool, Pipeline or Web app, skip the question and say "full [(]light does not apply[)]"' "Web app among the full-only workflows in step 3"
-line_in_section $G '## Phase 1' '^5\. If the request fits the Web app row but hits its exclusions' "step 5, the Web app exclusions rule"
+line_in_section $G '## Phase 0' '^1\. .*record in the scoping note that no config exists' "the instruction to record that no config exists"
+line_in_section $G '## Phase 1' '^ *For a new Package, Rust tool, Pipeline or Web app, skip the question and say "full [(]light does not apply[)]"' "Web app among the full-only workflows in step 3"
+line_in_section $G '## Phase 1' '^5\. If the request fits the Web app row but hits the exclusions in `bio-webapp`' "step 5, the Web app exclusions rule"
 in_section $G '## Phase 1' 'needs a backend or accounts, holds customer data on a server'
 in_section $G '## Phase 1' 'results explorer for a small derived output'
 in_section $G '## Phase 1' 'record it as uncovered and stop'
-line_in_section $G '## Phase 3' '^[*][*]Web app:[*][*] Read the `bio-webapp` skill' "the Web app checklist telling the agent to read bio-webapp"
-in_section $G '## Phase 3' 'record this as an ADR during the grill'
-line_in_section $G '## Phase 3' 'no `docs/adr` yet.*skills/bio-setup/references/adr-template[.]md' "the ADR template pointer for a repo with no docs/adr"
-in_section docs/design.md '## Web app workflow' 'ADR written during the grill'
+line_in_section skills/bio-scope/references/workflow-checklists.md '## Checklists' '^[*][*]Web app:[*][*] read `bio-webapp`' "the Web app checklist telling the agent to read bio-webapp"
+in_section skills/bio-scope/references/workflow-checklists.md '## Checklists' 'as a decision record'
+line_in_section skills/bio-scope/references/workflow-checklists.md '## Checklists' 'no `docs/decisions` yet.*skills/bio-setup/references/decision-template[.]md' "the decision-template pointer for a repo with no docs/decisions"
+in_section docs/design.md '## Web app workflow' 'decision record written during the scoping interview'
 
 # 6. bio-webapp: the body keeps the core. Deploy, Accessibility and theming and Shipped data
 # provenance live in references/, with one pointer line each in the body's References section.
@@ -175,41 +176,35 @@ R_=skills/bio-webapp/references
 S_=docs/smoke-test.md
 has_heading $W_ '## Layout'
 has_heading $W_ '## Commands'
-has_heading $W_ '## Egress test'
+has_heading $W_ '## Test of the data-flow policy'
 has_heading $W_ '## Privacy controls'
-has_heading $W_ '## Fixtures and oracles'
+has_heading $W_ '## Test files and independent checks'
 has_heading $W_ '## Data contract'
-has_heading $W_ '## Differential tests'
+has_heading $W_ '## Comparison with a reference tool'
 has_heading $W_ '## Rust and WebAssembly'
-has_heading $W_ '## Coordinates'
-has_heading $W_ '## Genome views and theming'
+has_heading $W_ '## Coordinates and drawing'
 has_heading $W_ '## References'
 line_in_section $W_ '## References' 'references/deploy[.]md' "the pointer to references/deploy.md"
 line_in_section $W_ '## References' 'references/accessibility-theming[.]md' "the pointer to references/accessibility-theming.md"
 line_in_section $W_ '## References' 'references/provenance[.]md' "the pointer to references/provenance.md"
 line_in_section $W_ '## Layout' '^[.]nvmrc ' "the .nvmrc entry in the layout"
-in_section $W_ '## Commands' 'lock file'
+in_section $W_ '## Commands' 'pinned versions file'
 in_section $W_ '## Commands' 'Commit a `.nvmrc`'
-in_section $W_ '## Commands' 'Tracer bullet first'
+in_section $W_ '## Commands' 'Thin end-to-end first version'
 absent_in $W_ 'engines. or'
-in_section $W_ '## Egress test' 'request-only'
-line_in_section $W_ '## Egress test' 'privacy statement.*toBeVisible' "the egress test asserting the visible privacy statement"
-in_section $W_ '## Egress test' 'setOffline'
-in_section $W_ '## Egress test' 'after first load only'
-in_section $W_ '## Egress test' 'oversize'
-in_section $W_ '## Egress test' 'before parsing'
-in_section $W_ '## Egress test' 'with the CSP present and absent'
+in_section $W_ '## Test of the data-flow policy' 'request-only'
+line_in_section $W_ '## Test of the data-flow policy' 'privacy statement.*toBeVisible' "the egress test asserting the visible privacy statement"
+in_section $W_ '## Test of the data-flow policy' 'over the size limit'
+in_section $W_ '## Test of the data-flow policy' 'before parsing'
 in_section $W_ '## Privacy controls' 'Content-Security-Policy'
 in_section $W_ '## Privacy controls' 'privacy statement'
 in_section $W_ '## Privacy controls' "script-src 'self' 'wasm-unsafe-eval'"
 in_section $W_ '## Privacy controls' 'csp-header.txt'
 in_section $W_ '## Data contract' 'columns, units, filters'
-in_section $W_ '## Rust and WebAssembly' 'median of at least 5 runs'
-in_section $W_ '## Rust and WebAssembly' 'main thread over 200 ms'
 in_section $W_ '## Rust and WebAssembly' 'bio-rust-tool'
-in_section $W_ '## Fixtures and oracles' 'bio-tdd'
-in_section $W_ '## Coordinates' 'bio-conventions'
-in_section $W_ '## Genome views and theming' 'single position-to-pixel'
+in_section $W_ '## Test files and independent checks' 'bio-tdd'
+in_section $W_ '## Coordinates and drawing' 'bio-conventions'
+in_section $W_ '## Coordinates and drawing' 'single position-to-pixel'
 # Stated once: the CSP policy lives in the body, the Pages meta-tag weakness in deploy.md.
 absent_in $W_ 'cannot cover framing'
 absent_in $R_/deploy.md "default-src"
@@ -234,7 +229,7 @@ in_section $R_/deploy.md '-' 'BASE_PATH'
 in_section $R_/deploy.md '-' 'one source'
 in_section $R_/deploy.md '-' 'only as a meta tag'
 in_section $R_/deploy.md '-' 'primary proof'
-in_section $R_/deploy.md '-' 'Privacy controls'
+in_section $R_/deploy.md '-' 'stated once in `SKILL.md`'
 # The workflow runs the built-copy check after the build and before the upload.
 body_of $R_/deploy.md '-' && { printf '%s\n' "$BODY" | awk '
   /run: npm run build$/ { b = NR }
@@ -245,13 +240,11 @@ body_of $R_/deploy.md '-' && { printf '%s\n' "$BODY" | awk '
 
 has_heading $R_/accessibility-theming.md '# Accessibility and theming'
 in_section $R_/accessibility-theming.md '-' 'theme.css'
-in_section $R_/accessibility-theming.md '-' 'theme.bsb.css'
 in_section $R_/accessibility-theming.md '-' 'WCAG'
 in_section $R_/accessibility-theming.md '-' '4.5:1'
 in_section $R_/accessibility-theming.md '-' '3:1'
 in_section $R_/accessibility-theming.md '-' 'computed, not eyeballed'
 in_section $R_/accessibility-theming.md '-' 'non-colour'
-in_section $R_/accessibility-theming.md '-' 'Swap test'
 in_section $R_/accessibility-theming.md '-' 'keyboard'
 in_section $R_/accessibility-theming.md '-' 'naming line and column'
 in_section $R_/accessibility-theming.md '-' 'Before you upload'
@@ -260,7 +253,6 @@ has_heading $R_/provenance.md '# Shipped data provenance'
 in_section $R_/provenance.md '-' 'sha256'
 in_section $R_/provenance.md '-' 'built copy'
 in_section $R_/provenance.md '-' 'does not prove'
-in_section $R_/provenance.md '-' 'bio-review'
 
 # Run logs, in the dated verification section of the smoke-test document.
 V_='## Scratch-app verification notes for bio-webapp'
@@ -276,28 +268,65 @@ in_section $S_ "$V_" 'not linted'
 in_section $S_ "$V_" 'Not run: a screen reader'
 
 # 7. Other skills and docs that cover the Web app workflow.
-has_heading skills/bio-conventions/SKILL.md '## Browser boundary'
-has_heading skills/bio-tdd/SKILL.md '## The browser seam'
-has_heading skills/bio-data-policy/SKILL.md '## Runtime'
-in_section skills/bio-data-policy/SKILL.md '## Runtime' 'never transmit'
-in_section skills/bio-data-policy/SKILL.md '## Runtime' 'never reads real restricted records'
+has_heading skills/bio-conventions/SKILL.md '## Web apps'
+in_section skills/bio-conventions/SKILL.md '## Web apps' 'bio-webapp'
+in_section skills/bio-tdd/SKILL.md '-' 'bio-webapp'
+has_heading skills/bio-data-policy/SKILL.md '## Web apps'
+in_section skills/bio-data-policy/SKILL.md '## Web apps' 'leaving the browser'
+in_section skills/bio-data-policy/SKILL.md '## Web apps' 'never reads real restricted records'
 has_heading skills/bio-repro/SKILL.md '## Shipped data provenance'
 in_section skills/bio-repro/SKILL.md '-' 'package-lock.json'
 in_section skills/bio-repro/SKILL.md '-' 'npm ci'
 in_section skills/bio-repro/SKILL.md '## Shipped data provenance' 'checksum'
-has_heading skills/bio-review/references/checklists.md '### Web app items'
-in_section skills/bio-review/references/checklists.md '### Web app items' 'egress'
-in_section skills/bio-review/references/checklists.md '### Web app items' 'provenance'
-in_section skills/bio-review/references/checklists.md '### Web app items' 'build'
+has_heading skills/bio-review/references/checklists.md '### Web app diffs'
+in_section skills/bio-review/references/checklists.md '### Web app diffs' 'bio-webapp'
+in_section skills/bio-review/references/checklists.md '### Web app diffs' 'provenance'
+in_section skills/bio-review/references/checklists.md '### Web app diffs' 'data-leaving-the-browser'
 in_section skills/bio-rust-tool/SKILL.md '-' 'wasm32-unknown-unknown'
 in_section skills/bio-rust-tool/SKILL.md '-' 'bio-webapp'
 has_heading docs/try-it.md '## 7[.] Web app'
-for s in 'npm create vite' 'npx playwright install chromium' 'npm run e2e' '/bio-grill'; do
+for s in 'npm create vite' 'npx playwright install chromium' 'npm run e2e' '/bio-scope'; do
   in_section docs/try-it.md '## 7[.] Web app' "$s"
 done
 has_heading docs/smoke-test.md '## Web app case'
 for s in 'not a simulated agent run' 'collector.example.invalid' 'connect-src'; do
   in_section docs/smoke-test.md '## Web app case' "$s"
 done
+
+# 7. Token budget: a SKILL.md body is read in full every time its skill runs, so keep it short.
+# Move rarely-needed detail to references/ (read on demand) instead of raising the limit.
+MAX_WORDS=1600
+for f in skills/*/SKILL.md; do
+  w=$(wc -w < "$f" | tr -d " ")
+  [ "$w" -le "$MAX_WORDS" ] || fail "$f: $w words, over the $MAX_WORDS word budget (move detail to references/)"
+done
+
+# 8. Each SKILL.md says on the line under its title whether you type it or the agent applies it,
+# matching its disable-model-invocation setting.
+for f in skills/*/SKILL.md; do
+  if grep -q '^disable-model-invocation: true' "$f"; then want='[*][*]You type this:'; else want='[*][*]The agent applies this'; fi
+  sed -n '/^# /,$p' "$f" | sed -n '2,3p' | grep -q "^$want" || fail "$f: the line under the title must say whether you type it or the agent applies it"
+done
+
+# 9. The taster example still works: the planted bug reproduces, and an independent
+# brute-force count (half-open overlap after converting GTF starts) matches the expected answer.
+T=examples/taster
+if command -v python3 >/dev/null; then
+  got=$(python3 "$T/count_peaks.py" "$T/genes.gtf" "$T/peaks.bed" | awk '$1=="GENE_A"{print $2}')
+  [ "$got" = 2 ] || fail "$T/count_peaks.py: the planted bug no longer reproduces (GENE_A gives '$got', expected 2)"
+  truth=$(python3 - "$T" <<'PY'
+import sys, re
+d = sys.argv[1]
+peaks = [l.split("\t")[:3] for l in open(f"{d}/peaks.bed") if l.strip()]
+for l in open(f"{d}/genes.gtf"):
+    f = l.rstrip("\n").split("\t")
+    s, e = int(f[3]) - 1, int(f[4])          # GTF 1-based closed -> 0-based half-open
+    gid = re.search(r'gene_id "([^"]+)"', f[8]).group(1)
+    n = sum(1 for c, ps, pe in peaks if c == f[0] and int(ps) < e and int(pe) > s)
+    print(f"{gid}\t{n}")
+PY
+)
+  [ "$truth" = "$(tail -n +2 "$T/expected_counts.tsv")" ] || fail "$T/expected_counts.tsv: does not match an independent count"
+fi
 
 exit $bad

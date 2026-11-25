@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests scripts/check-skills.sh at its one seam: the exit status and the FAIL lines.
+# Tests scripts/check-skills.sh at its one test boundary: the exit status and the FAIL lines.
 # Each case copies the repo (without .git and .claude) to a temp directory, applies ONE
 # mutation, and asserts the checker exits non-zero with a message naming exactly that item.
 # A clean copy must exit 0.
@@ -67,14 +67,29 @@ fresh
 expect_pass "clean tree"
 
 fresh
-drop_line skills/bio-webapp/SKILL.md '^## Coordinates$'
-expect_fail "bio-webapp loses its Coordinates heading" \
-  "skills/bio-webapp/SKILL.md: missing heading '## Coordinates'" 1
+yes word | head -2000 >> "$w/skills/bio-handoff/SKILL.md"
+expect_fail "a SKILL.md body goes over the word budget" \
+  "skills/bio-handoff/SKILL.md: [0-9]+ words, over the 1600 word budget" 1
 
 fresh
-drop_line skills/bio-grill/SKILL.md '^\| .* \| Web app \| '
-expect_fail "bio-grill workflow table loses the Web app row" \
-  "skills/bio-grill/SKILL.md: missing table row: Web app in the workflow table" 1
+drop_line skills/bio-interview/SKILL.md '^[*][*]The agent applies this'
+expect_fail "a skill loses its typed-or-agent marker" \
+  "skills/bio-interview/SKILL.md: the line under the title must say" 1
+
+fresh
+printf 'gene_id\tn_peaks\nGENE_A\t2\nGENE_B\t2\nGENE_C\t1\n' > "$w/examples/taster/expected_counts.tsv"
+expect_fail "the taster's expected answer is wrong" \
+  "examples/taster/expected_counts.tsv: does not match an independent count" 1
+
+fresh
+drop_line skills/bio-webapp/SKILL.md '^## Coordinates and drawing$'
+expect_fail "bio-webapp loses its Coordinates and drawing heading" \
+  "skills/bio-webapp/SKILL.md: missing heading '## Coordinates and drawing'" 1
+
+fresh
+drop_line skills/bio-scope/SKILL.md '^\| .* \| Web app \| '
+expect_fail "bio-scope workflow table loses the Web app row" \
+  "skills/bio-scope/SKILL.md: missing table row: Web app in the workflow table" 1
 
 fresh
 printf 'There are seven workflows.\n' >> "$w/docs/smoke-test.md"
@@ -121,7 +136,7 @@ expect_fail "README kinds-of-work table loses a row so the derived workflow coun
 fresh
 drop_line skills/bio-router/SKILL.md '^\| .*[Ww]eb app'
 expect_fail "bio-router loses its web app row" \
-  "skills/bio-router/SKILL.md: missing table row: web app routed to /bio-grill in the decision table" 1
+  "skills/bio-router/SKILL.md: missing table row: web app routed to /bio-scope in the decision table" 1
 
 fresh
 replace_in docs/smoke-test.md 'Verified on a scratch app (coordinates)' 'Checked'
@@ -152,11 +167,6 @@ fresh
 replace_in skills/bio-webapp/references/provenance.md 'does not prove' 'proves'
 expect_fail "bio-webapp provenance reference no longer says what the check does not prove" \
   "skills/bio-webapp/references/provenance.md: does not say 'does not prove'" 1
-
-fresh
-replace_in skills/bio-webapp/references/accessibility-theming.md 'Swap test' 'Restyle test'
-expect_fail "bio-webapp accessibility reference loses the swap test" \
-  "skills/bio-webapp/references/accessibility-theming.md: does not say 'Swap test'" 1
 
 fresh
 rm "$w/skills/bio-webapp/references/provenance.md"

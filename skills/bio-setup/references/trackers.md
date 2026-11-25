@@ -1,8 +1,8 @@
 # Tracker verbs
 
-`tracker.kind` in `.bio-skills.yaml` (`github`, `gitlab` or `files`) decides how the spine skills (`bio-spec`, `bio-tickets`, `bio-implement`, `bio-router`, `bio-handoff`) reach the tracker. Skills name the verb; this file gives the command. Label names come from `tracker.labels` (the defaults are `bio:spec`, `bio:ticket`, `bio:decision`, `bio:needs-human`, `bio:ready-for-agent` and `bio:science-review`). An older `github:` block is read as `tracker` with `kind: github`, and `github: none` as `kind: files`.
+`tracker.kind` in `.bio-skills.yaml` (`github`, `gitlab` or `files`) decides how the standard-sequence skills (`bio-spec`, `bio-tickets`, `bio-implement`, `bio-router`, `bio-handoff`) reach the tracker. Skills name the verb; this file gives the command. Label names come from `tracker.labels` (the defaults are `bio:spec`, `bio:ticket`, `bio:decision`, `bio:needs-human`, `bio:ready-for-agent` and `bio:science-review`).
 
-Status: `github` and `files` were exercised in smoke tests. The `gitlab` column was run on 10 Nov 2026 against a private throwaway project on gitlab.com (free tier) with `glab` 1.101.0: labels, issue creation, read, list by label, comment, label add and remove, close, and a merge request with `Closes #<n>` (which closed the issue on merge) all worked, with `-R <project>` from a folder that has no remote. Not verified: GitLab on a self-managed host, other tiers, and Jira.
+Status: `github` and `files` were tried out. `gitlab` was verified on gitlab.com (free tier) with `glab` 1.101.0, using `-R <project>` from a folder with no remote. Not verified: self-managed GitLab, other tiers, Jira.
 
 | Verb | `github` (`gh`) | `gitlab` (`glab`) | `files` |
 | --- | --- | --- | --- |

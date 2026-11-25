@@ -1,4 +1,4 @@
-# NNNN. Title in the form of the decision
+# NNNN. Title in the form of the decision (a decision record)
 
 - Status: proposed | accepted | superseded by NNNN
 - Date: YYYY-MM-DD

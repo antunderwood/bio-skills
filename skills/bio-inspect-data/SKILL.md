@@ -5,6 +5,8 @@ description: Inspect biological data files before writing code or asking questio
 
 # bio-inspect-data
 
+**The agent applies this when relevant. You do not type it.**
+
 Facts come from the files, not from the human's memory or your assumptions. Apply `bio-data-policy` first: under `restricted`, read headers and aggregates only.
 
 ## Per format
@@ -13,7 +15,7 @@ The table covers common genomic formats. For any other format (single-cell objec
 
 | Format | Check | Safe command (aggregate or header only) |
 | --- | --- | --- |
-| SAM/BAM/CRAM | Assembly via `@SQ` lengths (chr1 = 248,956,422 in GRCh38; 249,250,621 in GRCh37), contig style, sort order (`@HD SO`), aligner and version (`@PG`), read groups count | `samtools view -H f.bam \| grep -v '^@RG'`; `samtools idxstats f.bam \| head`; `samtools flagstat f.bam` |
+| SAM/BAM/CRAM | Assembly via `@SQ` lengths (chr1 lengths: `bio-conventions/references/conventions.md`), contig style, sort order (`@HD SO`), aligner and version (`@PG`), read groups count | `samtools view -H f.bam \| grep -v '^@RG'`; `samtools idxstats f.bam \| head`; `samtools flagstat f.bam` |
 | CRAM | Reference required and its MD5s (`@SQ M5`) | header as above |
 | FASTQ | Quality encoding (min char `!` → Phred+33), read length distribution, paired file count match if paired (report files that are two mates of one library as such, then ask whether they are to be treated as one sample or two), UMI or barcode in header | `seqkit stats`, length histogram; under restricted never print records |
 | VCF/BCF | `##reference`, `##contig` lengths, `INFO`/`FORMAT` definitions, caller and version, sample count (not names), normalisation state | `bcftools view -h f.vcf.gz \| grep '^##'`; `bcftools query -l f.vcf.gz \| wc -l`; `bcftools stats` |
@@ -21,12 +23,14 @@ The table covers common genomic formats. For any other format (single-cell objec
 | GTF/GFF3 | 1-based closed; source (GENCODE, Ensembl, RefSeq) and release from header (read it cheaply with `head`, even for a large file; if only the file name gives the release, record the source as "file name"); feature types tally; gene ID versioning (`ENSG...\.N`) | `grep '^#!'`; feature-type tally |
 | FASTA | Contig names and lengths match other inputs; `.fai` present; soft-masking | `samtools faidx`; `cut -f1,2 f.fa.fai` |
 | Count matrix / tables | Dimensions, ID type (stable ID vs symbol, versioned or not), integer vs float (raw vs normalised), duplicate IDs, all-zero rows, totals reconcile with any other count file or annotation column | pandas/polars `.shape`, `.dtypes`, aggregate checks (or `awk` and `wc` in any language) |
+| Table that came from a spreadsheet | Gene symbols turned into dates (`SEPT1`, `MARCH1`), lost leading zeros, IDs in scientific notation (`bio-conventions` rule 9) | count matches of a date pattern in the ID column |
 | Sample sheet | Every sample has data and vice versa; conditions × batches cross-tab; replicate counts. With no batch column, cross-tabulate each candidate technical covariate (library type, lanes, depth, date) | join counts only |
 | Public dataset or paper table | Stated accession range and n against the repository record; for a supplementary table, sign convention, log base, ID type and row count against the paper's text | read the record or table; compare counts; recompute one fold change from the printed values |
 
 ## Always report
 
-- The reference actually found (assembly and annotation, or a database release), versus what `.bio-skills.yaml` says. **Any mismatch is a stop-and-tell.**
+- The reference actually found (assembly and annotation, or a database release), versus every entry of `reference` in `.bio-skills.yaml` (a repo may list several by role: a spike-in or host genome, a transcriptome). Compare the genome and its annotation separately, since their source and release can differ. **Any mismatch is a stop-and-tell.**
+- If `controlled_access: true` in `.bio-skills.yaml`, treat the data as `restricted` whatever `data_policy` says.
 - Contig naming across all inputs; mismatches between files.
 - Coordinate convention per file.
 - Anything surprising (unsorted, mixed encodings, missing index, duplicated IDs).

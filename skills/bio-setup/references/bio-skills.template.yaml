@@ -4,11 +4,11 @@ version: 1
 project_types: [python-package]     # python-package | r-package | rust-tool | nextflow-pipeline | snakemake-pipeline | analysis | figures | webapp | other
 languages: [python]                 # any value: python and r have stack skills; others follow references/stack-contract.md (analysis, figures and other)
 
-data_policy: restricted             # restricted | open  (see docs/adr/0001-data-policy.md)
+data_policy: restricted             # restricted | open  (decision record in docs/decisions/0001-data-policy.md)
 # data_policy_overrides:            # optional: path to policy, for example a public test folder in a restricted repo
 #   tests/: open
 
-tracker:                          # where specs and tickets live; verbs in references/trackers.md. An older `github:` block is read as kind github, `github: none` as files
+tracker:                          # where specs and tickets live; verbs in references/trackers.md
   kind: github                    # github | gitlab | files
   project: owner/name             # OWNER/REPO or GROUP/NAMESPACE/REPO; omit for files
   labels:
@@ -19,18 +19,27 @@ tracker:                          # where specs and tickets live; verbs in refer
     ready_for_agent: "bio:ready-for-agent"
     science_review: "bio:science-review"
 
-reference:                        # the versioned thing the data is read against; or `reference: none`; a list of entries with `role: paper | input` for Reproduction
-  kind: genome                      # genome | database | none
-  organism: Homo sapiens            # genome only
-  assembly: GRCh38                  # genome: exact assembly name; database: its name
-  source: GENCODE                   # GENCODE | Ensembl | RefSeq | UCSC | other
-  release: "46"
-  contig_style: chr                 # genome only: chr | bare | other (for example a single accession-named contig)
+data_types: [rna-seq]               # assay or data types, for example wgs | rna-seq | chip | single-cell | long-read | proteomics | metagenomics; picks the glossary terms to seed
+controlled_access: false            # true if any data is human-subject or controlled-access (dbGaP, EGA, an access agreement); forces restricted
+
+reference:                          # versioned things the data is read against, one entry each; or `reference: none`. Use roles such as primary | spike-in | host | transcriptome; Reproduction uses paper | input
+  - role: primary
+    kind: genome                    # genome | database
+    organism: Homo sapiens          # genome only
+    assembly: GRCh38                # genome: exact assembly name; database: its name
+    source: Ensembl                 # genome source: GENCODE | Ensembl | RefSeq | UCSC | other
+    release: "112"
+    contig_style: chr               # genome only: chr | bare | other (for example a single accession-named contig)
+    annotation:                     # genome only; may differ from the genome's source
+      source: GENCODE
+      release: "46"
+
+environment: uv                     # the committed environment manager, detected not migrated: uv | pixi | conda | renv | docker | other
 
 paths:
   glossary: GLOSSARY.md
-  adr_dir: docs/adr
-  fixtures: tests/fixtures
+  decisions_dir: docs/decisions
+  test_files: tests/test-files
   lab_log: analysis/LOG.md          # analysis projects only
   figures: figures
 
@@ -38,13 +47,13 @@ science_reviewer: "@handle"         # set per repo by bio-setup; "none" is the r
 science_reviewer_backup: "@handle"  # used when the primary reviewer is away
 
 r:                                  # R projects only; omit otherwise
-  bioconductor_release: "3.xx"      # only if Bioconductor is used; see docs/adr/0002
+  bioconductor_release: "3.xx"      # only if Bioconductor is used; see docs/decisions/0002-bioconductor-release.md
   r_version: "4.x"
-  cran_snapshot: "YYYY-MM-DD"       # CRAN-only R projects
+  cran_snapshot: "YYYY-MM-DD"       # CRAN-only R projects (no Bioconductor); see docs/decisions/0002-r-package-snapshot.md
 
 execution:                          # pipelines and heavy analyses
   where: local                      # local | slurm | lsf | sge | cloud | other; a list if the work runs in more than one place
   containers: docker                # docker | apptainer | singularity | podman | conda | none
 
-feedback_loop:
-  max_seconds: 60                   # the end-to-end fixture run must finish within this
+feedback_loop:                      # key name kept for compatibility: the fast end-to-end check
+  max_seconds: 60                   # the end-to-end test-file run must finish within this

@@ -17,7 +17,7 @@ Apply after rendering at final size. Write the result of every item ("pass", "fi
 
 ## Run the checks
 
-11. Text at least the venue minimum at final size, with no scaling afterwards (`figqc.check(fig, min_pt=...)`).
+11. Text at least the venue minimum at final size, with no scaling afterwards (`figqc.check(fig, min_pt=...)`, matplotlib only).
 12. No text clipped by the canvas or by the axes (same function).
 13. Category colours are distinguishable under simulated deuteranomaly, protanomaly and tritanomaly (`figqc.palette_report(hex_list)`; the distance threshold is a working heuristic, not a standard).
 14. `pdffonts figure.pdf` shows every font embedded and no Type 3.
@@ -25,8 +25,6 @@ Apply after rendering at final size. Write the result of every item ("pass", "fi
 
 ## Notes
 
-- `figqc.py` checks matplotlib figures only. For ggplot2, render the PNG, inspect it by eye, and compare label and legend placement against the plan; no automated check for R has been tested.
-- Greyscale: a numeric luminance floor is a warning only. Eight Okabe-Ito colours cannot all be 0.15 apart in luminance, so rely on redundant coding (shape, line style, direct labels) as the primary defence.
-- Colour-vision simulation is approximate (colorspacious uses the Machado model). Treat it as a screen, not proof.
-- Dimension-reduction plots are illustrations: label the axes UMAP1 and UMAP2 (or t-SNE), state the seed, neighbours or perplexity and input space, and pair the plot with a summary in the original space.
-- Contrast floors (4.5:1 for text, 3:1 for thin marks that carry meaning) come from Nature's figure guide and WCAG, applied here as a heuristic for print.
+- `figqc.py` checks matplotlib figures only. For ggplot2, inspect the PNG by eye and compare label and legend placement against the plan.
+- Greyscale: a luminance floor is a warning only. Eight Okabe-Ito colours cannot all be far apart in greyscale, so rely on shape, line style and direct labels.
+- Colour-vision simulation and the colour distance threshold are screens, not proof.

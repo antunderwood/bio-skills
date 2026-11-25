@@ -46,15 +46,15 @@ Cited issue or claim re-checked against current state: date, result.
 
 ## Cost of being wrong
 
-One line; sets the oracle strength and whether human scientific review is required.
+One line; sets how strong the independent check must be and whether human scientific review is required.
 
-## Pre-mortem
+## Pre-mortem (imagine it failed)
 
 Top three ways this fails, and what we do about each.
 
 ## Decisions
 
-- ADR NNNN: title
+- Decision record NNNN: title
 
 ## Out of scope
 

@@ -5,6 +5,8 @@ description: Reproducibility discipline for bioinformatics: pinned environments,
 
 # bio-repro
 
+**The agent applies this when relevant. You do not type it.**
+
 ## Environments
 
 | Project type | Pin with (the language's native lockfile; these are the supported stacks) |
@@ -18,6 +20,8 @@ description: Reproducibility discipline for bioinformatics: pinned environments,
 | other language or engine | that ecosystem's native lockfile or version manager (for example `Manifest.toml`, `go.sum`, a pinned build file, `conda-lock` or `pixi.lock`), or a container pinned by digest; see `bio-setup/references/stack-contract.md` |
 | analysis / figures | uv project (`uv.lock`) for Python (or `pixi.lock` or `conda-lock` where non-Python system libraries matter, as on a shared cluster); `renv.lock` for R (record `sessionInfo()` with each result); external CLI tools via a pinned container or pixi/conda lockfile, named in LOG.md |
 
+If `.bio-skills.yaml` sets `environment` to a manager the repo already uses (for example `conda` or `renv`), keep it and pin it with its own lock file; do not migrate to the table's default.
+
 ## References and external data
 
 - Record every reference file in `references.yaml` (or the pipeline params): assembly, source, release, URL, MD5/SHA256. Verify checksums on use.
@@ -25,12 +29,7 @@ description: Reproducibility discipline for bioinformatics: pinned environments,
 
 ## Shipped data provenance
 
-Any data file shipped inside an app or package (a gene list, an annotation subset, precomputed scores) sits beside a provenance record, and the record is checked, not just written.
-
-- The record carries tool, tool version, reference build, date and a SHA-256 checksum of the file. For a hand-written file, the tool is "hand-written" and the version is the file's own revision.
-- Show the same values where the user sees the data (in a web app, next to the results; `bio-webapp`), so a result can be traced to a file and build.
-- One test fails if the recorded checksum differs from the file on disk. A second test asserts the displayed values, with the expected checksum computed from the file in the test, not read back from the record. Editing the file without updating the record must turn both red. If a build copies the file, check the built copy too before release (`bio-webapp`).
-- Never ship a file derived from restricted records (`bio-data-policy`).
+Any data file shipped inside an app or package (a gene list, an annotation subset, precomputed scores) sits beside a record of tool, tool version, reference build, date and SHA-256 checksum (for a hand-written file, the tool is "hand-written"). A test fails if the checksum differs from the file. Web apps also show these values to the user: see `bio-webapp`. Never ship a file derived from restricted records (`bio-data-policy`).
 
 ## Runs and outputs
 
@@ -38,7 +37,7 @@ Any data file shipped inside an app or package (a gene list, an annotation subse
 - Every output directory gets a `provenance.json` (or Nextflow's `pipeline_info/`): git commit, dirty flag, command, environment lock hash, reference checksums, date. A tool that only prints to standard output has no output directory: it reports its version and key dependency versions on request (`--version`) instead.
 - A tool with no dependencies beyond the interpreter has an empty lock: pin the interpreter by version (or container digest) and record why the lock is empty. For an Apptainer image record the `.sif` checksum and the pinned base image.
 - Results must be regenerable from a clean clone with one documented command.
-- A reference tool used as an oracle is pinned by image digest, with its platform (an emulated platform is slower and worth a note), and the fixture sources are recorded with their upstream hashes.
+- A reference tool used as the independent check in tests is pinned by image digest, with its platform (an emulated platform is slower and worth a note), and the test file sources are recorded with their upstream hashes.
 
 ## Check before sharing a result
 

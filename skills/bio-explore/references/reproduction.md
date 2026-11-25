@@ -1,6 +1,6 @@
 # Reproduction mode
 
-Use when the scoping note's workflow is Reproduction. The paper is the hypothesis and its published numbers are the oracle.
+Use when the scoping note's workflow is Reproduction. The paper is the hypothesis and its published numbers are the independent check. Fix targets and a two-way tolerance first, take inputs from the paper, treat differences as findings, and never tune parameters until the numbers match.
 
 1. **Fix the target before running anything.** In LOG.md list each table, figure or number to reproduce, with the paper's PMID or DOI, and the tolerance that counts as reproduced (for example counts within 1%, the same top 10 genes, p-values within an order of magnitude; for a method-divergent reproduction, the same top genes and direction with the count within an order of magnitude). State the tolerance both ways, recall and precision (or a Jaccard index): a one-sided overlap criterion is trivially met by a permissive method. Do not change it afterwards without logging a post hoc change.
 2. **Take inputs from the paper.** Data accessions, tool versions, reference and annotation releases. Anything the paper leaves unstated is logged as a **choice** with the alternatives considered, not assumed silently. Check each published table before using it (sign convention, log base, ID type, row count against the paper's stated number). When the paper gives only symbols, join by symbol with the symbol source and date recorded, fall back to coordinates with a stated overlap rule, and report unmapped and one-to-many genes.

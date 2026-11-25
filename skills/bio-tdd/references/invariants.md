@@ -1,4 +1,4 @@
-# Invariants worth property-testing
+# Rules that must always hold, worth testing on many inputs
 
 ## Sequences
 - `revcomp(revcomp(s)) == s`
@@ -20,16 +20,6 @@
 - Downsampling to fraction f never increases any count
 
 ## Variants
-- Normalisation (left-align, trim) is idempotent
+- Normalisation (left-align, trim) gives the same result when applied twice
 - Splitting multi-allelics then rejoining preserves alleles
 - Allele frequency in [0, 1]; genotype allele indices within ALT count
-
-## Statistics and normalisation
-- Library-size normalisation is invariant to scaling all counts by a constant (where the method claims this)
-- Permuting sample order does not change per-feature results
-- Adjusted p-values are monotone in raw p-values and never smaller than raw
-
-## Pipelines
-- Running twice with the same inputs and seed gives identical outputs (checksums)
-- Resume after interruption gives the same outputs as an uninterrupted run
-- Output sample set equals input sample set (nothing silently dropped)
