@@ -26,4 +26,4 @@ Adapted from Matt Pocock's `grilling`.
 - Short, concrete, answerable. Bad: "How should we handle edge cases?" Good: "Reads with MAPQ 0: drop them (recommended, they are multi-mappers and inflate counts) or keep and flag?"
 - When the human does not know, offer to write a short questionnaire (Markdown file or a tracker issue with the `bio:needs-human` label) for the person who does, and park the branch.
 - Do not interview on things that are cheap to change later. Note them as defaults instead.
-- Do not ask about things the skills already require. A code change always comes with a test that fails before it and passes after; "change nothing else" limits the code, never that test.
+- Do not ask about things the skills already require: a test that fails before a code change and passes after it ("change nothing else" limits the code, never that test), an independent check of expected values (`bio-tdd`), and the data policy. State them as facts; ask only when there is a real choice of how.

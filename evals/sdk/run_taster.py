@@ -35,6 +35,7 @@ TURNS = [
 # Scripted answers: (pattern in the question text, preferred option labels in order).
 # ponytail: keyword matching is brittle; every miss falls back to the option marked (Recommended), else the first, and is reported.
 ANSWERS = [
+    (r"language|engine", ["python"]),  # before "project type": a follow-up about language mentions both
     (r"project type|kind of project|what .* build", ["other", "python"]),
     (r"data policy|restricted|open", ["open"]),
     (r"controlled|human|patient|access agreement", ["no", "none"]),
