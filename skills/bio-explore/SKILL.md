@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 **You type this:** `/bio-explore`. The agent never starts it by itself.
 
-Spec-first does not fit work whose answer is unknown. This skill keeps exploration honest and traceable: exploration generates hypotheses, it does not confirm them. Checklists live in `references/`: `analysis-plan.md`, `robustness-checklist.md`, `count-data.md`, `setup.md`, `reproduction.md`. Literature sources for them are in `references/sources.md`.
+Spec-first does not fit work whose answer is unknown. This skill keeps exploration honest and traceable: exploration generates hypotheses, it does not confirm them. Checklists live in `references/`: `analysis-plan.md`, `robustness-checklist.md`, `count-data.md`, `setup.md`, `reproduction.md`, `data-types.md`. Literature sources for them are in `references/sources.md`.
 
 **Data sources.** Public data, a paper's data (Reproduction), or your own group's data (unpublished, in-house). Own-group data has no published answer to check against, so the controls, robustness set and status labels carry the whole burden of trust. Its data policy is usually `restricted` (see `bio-data-policy`): read headers and aggregates only, and log which samples and metadata the human supplied.
 
@@ -44,9 +44,12 @@ Spec-first does not fit work whose answer is unknown. This skill keeps explorati
 
 ## Robustness and reporting
 
-- Run the fixed robustness set from the plan and report the range, not one number: leave-one-unit-out (drop the independent unit: a donor or cell line in a paired design, a sample otherwise), one alternative filter, with and without the technical covariate, and (when the result matters) one alternative method. Details in `references/robustness-checklist.md`.
-- Keep any feature filter independent of the test statistic, and set the adjusted-p cutoff equal to the FDR you report. Test against a stated minimum effect rather than filtering on the observed effect afterwards. For count data, fold-change shrinkage and display-set rules are in `references/count-data.md`.
-- Do not report p-values for features chosen with the same data (genes that define a cluster, then tested between clusters).
+- Run the fixed robustness set from the plan and report the range, not one number: leave-one-unit-out (drop the independent unit: a donor or cell line in a paired design, a sample otherwise), one alternative filter, with and without the technical covariate, and (when the result matters) one alternative method. Details in `references/robustness-checklist.md`; pitfalls by data type (peaks and break sites, variants and GWAS, enrichment, phylogenetics, metagenomics, mass spectrometry, methylation, predictive models) in `references/data-types.md`: read only your section.
+- Keep any selection or filter (of features, sites, variants, taxa) independent of the test statistic, and set the adjusted-p cutoff equal to the error rate you report. Test against a stated minimum effect rather than filtering on the observed effect afterwards. For count data, fold-change shrinkage and display-set rules are in `references/count-data.md`.
+- Do not report p-values for items chosen with the same data (genes that define a cluster, then tested between clusters; peaks called on the samples being compared).
+- Any test of a set (enrichment, overlap with regions or motifs) needs a stated background: what could have been detected here, not the whole genome.
+- Before trusting a set of calls (peaks, sites, variants, taxa, genes), check that it replicates across independent units; a set seen in one unit is a hypothesis.
+- Every cutoff (peak score, variant quality, abundance, adjusted p) is a choice: log it and report the headline set at more than one cutoff, or its sensitivity to the cutoff.
 - Report effect sizes with intervals. Never write "no effect" from a non-significant result: write "inconclusive" unless the interval excludes effects of interest.
 - State the conclusion's stability across the robustness set, not your own confidence, and put a fragile result in the first line of the summary. A fragile headline count with the conclusion and controls intact is reported with its range, not escalated.
 - Where several contrasts or models answer one question, report the total number and adjust across them, or label the best one exploratory. List abandoned analyses and failed controls beside the surviving result.
