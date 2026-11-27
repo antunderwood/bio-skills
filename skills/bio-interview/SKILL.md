@@ -23,6 +23,7 @@ Adapted from Matt Pocock's `grilling`.
 
 ## Question style
 
+- **Never ask in prose.** Do not write "Q1: ... Q2: ..." or "I recommend settling Q1 and Q2 first" and move on. Every question that needs the human goes through the question tool as a selectable chip, with an "Ignore, not needed" option where that is a real choice. A question you recommend settling is a question you ask now.
 - **Format, every question, no exceptions:** the recommended option is the first option and its label ends with "(Recommended)".
 - Short, concrete, answerable. Bad: "How should we handle edge cases?" Good: "Reads with MAPQ 0: drop them (recommended, they are multi-mappers and inflate counts) or keep and flag?"
 - When the human does not know, offer to write a short questionnaire (Markdown file or a tracker issue with the `bio:needs-human` label) for the person who does, and park the branch.

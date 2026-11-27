@@ -25,7 +25,7 @@ Write the issue body with exactly these sections:
    - Assumptions and the numbers of their decision records (in `docs/decisions/`).
 4. **Engineering requirements.** Public interfaces (function signatures, CLI, Nextflow params), performance target, platforms.
 5. **Feedback loop.** The tiny end-to-end test input file and the single command that runs it in under `feedback_loop.max_seconds`.
-6. **Out of scope.**
+6. **Out of scope.** Everything on the scoping note's "Not now" list, and anything the request did not ask for. The spec describes the smallest version that answers the request, not the best possible tool: do not add requirements (provenance records, extra reports, documentation, real-data runs, packaging) that the user did not ask for. Offer them as one line under Open questions at most.
 7. **Open questions.** Each with an owner, labelled `bio:needs-human` if blocking.
 8. **Data policy note.** Which policy applies and anything it rules out. Under `restricted` policy never paste data records or sample identifiers into the issue.
 

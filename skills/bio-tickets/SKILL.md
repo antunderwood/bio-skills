@@ -19,6 +19,7 @@ disable-model-invocation: true
 - **Scientific decisions are tickets of their own** when unresolved (`bio:needs-human`), and block the pieces that depend on them.
 - **Define the final output schema in ticket 1**, or mark transitional columns, so later tickets do not rewrite earlier tests.
 - **Small fix** (one file, no output-format change, under about 30 changed lines): skip the spec; `/bio-scope` goes straight to `/bio-tickets` with exactly one ticket, which first records current output and then makes the fix.
+- **Stop at the smallest version.** Ticket only what the spec's outcome needs. Hardening, packaging, documentation, extra formats and real-data runs are not tickets unless the spec asks for them; list them in one comment on the spec issue as "Later, not ticketed". Fewer tickets is better.
 - **Stay in scope.** When the request says "change nothing else", other defects found on the way go in the scoping note or the pull request as suggested follow-ups, not into tickets, unless the human asks.
 - **Files tracker:** write tickets as `docs/issues/NN-slug.md` with header lines `Part of:`, `Blocked by:` and `Labels:`, and treat "closed" as merged to main. Work pulled forward from a later ticket is recorded in the ticket, not only in the commit.
 
