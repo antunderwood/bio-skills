@@ -34,6 +34,7 @@ Run a single ticket exactly as the Steps below say.
     - Ask once before committing and pushing (for a batch, once for the whole wave), and follow the user's rule for commit author if they have one.
     - Branch name: `ticket/<n>-<slug>`.
     - Open a pull request (tracker command `open a review request`). With the `files` tracker, merge to the default branch locally instead.
+    - Label tickets whose blockers are now closed `bio:ready-for-agent`, and end with one line, "Next: ..." (the next ticket, or `/bio-implement all ready`).
     - Pull request text: what changed (with a changelog entry), the independent check and evidence it passes, review findings, and `Closes #<n>` where the host supports it.
 
 ## Rules
