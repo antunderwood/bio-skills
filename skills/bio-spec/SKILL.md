@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 **You type this:** `/bio-spec`. The agent never starts it by itself.
 
-Synthesise, do not interview again. Read the scoping note from `/bio-scope` in `docs/scoping/` first: its risks feed the spec, and its blocking open questions become `bio:needs-human` tickets. If something essential is missing, ask at most three questions, together in one round, and mark the rest as open questions.
+Synthesise, do not interview again. Read the scoping note from `/bio-scope` in `docs/scoping/` first: its risks feed the spec, and its blocking open questions become `bio:needs-human` tickets. If something essential is missing, or an open question blocks the first ticket or could change or cancel the project, ask it now through the question tool (chips, recommended first, with "Ignore, not needed" and "Park: ask the person who knows" where they are real choices). Never finish with "Q1 and Q3 still block /bio-tickets": a blocking question is asked before the spec is published, and only questions the user parks become `bio:needs-human` open questions.
 
 ## Spec structure
 

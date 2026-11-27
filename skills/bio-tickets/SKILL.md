@@ -25,7 +25,7 @@ disable-model-invocation: true
 
 ## Steps
 
-1. Read the spec issue (tracker command `read an issue`, `bio-setup/references/trackers.md`), linked decision records, and GLOSSARY.md.
+1. Ask now, through the question tool, any spec open question still blocking ticket 1 (never leave it as a typed note); then read the spec issue (tracker command `read an issue`, `bio-setup/references/trackers.md`), linked decision records, and GLOSSARY.md.
 2. Draft the ticket list in chat as a table: number, title, description, independent check, files touched, blocked by.
 3. Shape the list for the project type from `references/ticket-shapes.md` (read only your type's line). Analysis and reproduction are not ticketed by default: use `/bio-explore` and ticket only formalisation work.
 4. Ask for approval once (it covers creating and, with the `files` tracker, committing them), then create the tickets in dependency order (tracker commands `create an issue` and `link parent and blockers`) with the `bio:ticket` label and `Part of:` and `Blocked by:` references (use the tracker's own issue numbers, which are not the ticket numbers in your table: the spec is usually #1). Label tickets without open blockers `bio:ready-for-agent`.
