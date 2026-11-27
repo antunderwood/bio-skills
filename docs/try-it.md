@@ -132,7 +132,7 @@ nextflow -version | head -3
 Now start Claude Code (`claude`) in the same folder and **run `/bio-setup` first, before anything else**. Do not skip it: `/bio-scope` and the later steps depend on the answers it records in `.bio-skills.yaml`. Then type:
 
 ```text
-/bio-scope Build a small Nextflow pipeline that takes a sample sheet of paired-end FASTQ files, aligns them to the SARS-CoV-2 reference, and reports per-sample mapped read counts.
+/bio-scope Build a small Nextflow pipeline that takes a sample sheet of paired-end FASTQ files, aligns them to the SARS-CoV-2 reference, and reports per-sample mapped read counts. Keep it minimal: no extra QC, trimming, variant calling or CI.
 ```
 
 Tell it the `SHA` above so it records exactly which test data you used. Then work through `/bio-spec`, `/bio-tickets` and `/bio-implement` (or `/bio-implement all ready` to run independent tickets in parallel).
@@ -175,7 +175,7 @@ This download script has not been tested exactly as written, so it may need a fi
 Now start Claude Code (`claude`) in the same folder and **run `/bio-setup` first, before anything else**. Do not skip it: `/bio-scope` and the later steps depend on the answers it records in `.bio-skills.yaml`. Then type:
 
 ```text
-/bio-scope Build a small Python package with a CLI that compares a query VCF against the GIAB HG002 truth set within the confident regions and reports precision and recall for SNVs and indels. Use only the chr20 slice in dl/.
+/bio-scope Build a small Python package with a CLI that compares a query VCF against the GIAB HG002 truth set within the confident regions and reports precision and recall for SNVs and indels. Use only the chr20 slice in dl/. Keep it minimal: no extra metrics, reports, provenance files or docs.
 ```
 
 It will ask you for a query VCF to test with. Ask the agent to make one from the truth slice with a few deliberate changes, so you know exactly what precision and recall should be. Then `/bio-spec`, `/bio-tickets` and `/bio-implement` for the first ticket.
@@ -207,7 +207,7 @@ Some of samtools' own test files are broken on purpose, so stick to normal BAM f
 Now start Claude Code (`claude`) in the same folder and **run `/bio-setup` first, before anything else**. Do not skip it: `/bio-scope` and the later steps depend on the answers it records in `.bio-skills.yaml`. Then type:
 
 ```text
-/bio-scope Port samtools flagstat to a small Rust CLI that gives identical output on well-formed BAM files.
+/bio-scope Port samtools flagstat to a small Rust CLI that gives identical output on well-formed BAM files. Keep it minimal: flagstat only, no other samtools commands.
 ```
 
 Then `/bio-spec`, `/bio-tickets` and `/bio-implement`. For a port, the first ticket is a script that runs the real samtools and records its output, so there is something to compare against.
@@ -237,7 +237,7 @@ To get the most out of it, do not look up the upstream fix until you have finish
 Now start Claude Code (`claude`) in the same folder and **run `/bio-setup` first, before anything else**. Do not skip it: `/bio-scope` and the later steps depend on the answers it records in `.bio-skills.yaml`. Then type:
 
 ```text
-/bio-scope pyfaidx in dl/pyfaidx reports the wrong coordinates for part of a reversed sequence: `Fasta('tests/data/chr17.hg19.part.fa')['chr17'][100:110].reverse[8:2:-1]` is labelled chr17:99-112, but it is 6 bases taken from chr17:101-110, and slicing it again raises a length error. Fix it without changing any other behaviour.
+/bio-scope pyfaidx in dl/pyfaidx reports the wrong coordinates for part of a reversed sequence: `Fasta('tests/data/chr17.hg19.part.fa')['chr17'][100:110].reverse[8:2:-1]` is labelled chr17:99-112, but it is 6 bases taken from chr17:101-110, and slicing it again raises a length error. Fix it without changing any other behaviour. Keep it minimal: no refactoring or extra tests beyond the fix.
 ```
 
 Then `/bio-tickets` (a small fix needs no spec, and should be one ticket) and `/bio-implement`. The ticket should first record the library's current output, then fix the bug.
@@ -274,7 +274,7 @@ npx playwright install chromium                   # about 100 MB, needs network 
 The starter project is created in a subfolder and moved up, because `npm create vite` will not start in a folder that already has files. Now start Claude Code (`claude`) in the same folder and **run `/bio-setup` first, before anything else**, choosing project type `webapp`. Do not skip it: `/bio-scope` and the later steps depend on the answers it records in `.bio-skills.yaml`. Then type:
 
 ```text
-/bio-scope Build a static, client-side web app where I drop a BED file and it shows the number of intervals, the total bases covered and the intervals drawn on a 1,000 base toy contig. The file must never leave the browser. Use dl/example.bed as the first test file; the genome build is the toy build in its first line.
+/bio-scope Build a static, client-side web app where I drop a BED file and it shows the number of intervals, the total bases covered and the intervals drawn on a 1,000 base toy contig. The file must never leave the browser. Use dl/example.bed as the first test file; the genome build is the toy build in its first line. Keep it minimal: no extra statistics or features.
 ```
 
 Then `/bio-spec`, `/bio-tickets` and `/bio-implement` for the first ticket, which should be the smallest working page: load the test file and show one number. When it is done, check it yourself (in a second terminal tab in the scratch folder, or inside Claude Code with a leading `!`):
