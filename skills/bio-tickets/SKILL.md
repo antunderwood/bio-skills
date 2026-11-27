@@ -14,6 +14,7 @@ disable-model-invocation: true
 - **Port or Maintenance:** ticket 1 instead records current outputs on test input files (a characterisation test, with tool and data versions), before any change. The first version is then ticket 2.
 - **Thin end-to-end pieces, not layers.** "Count reads per gene on the test input file, end to end" is a ticket. "Write the BAM parser" is a layer and is not.
 - **Each ticket names its independent check** (how expected values are established) and the test that will fail first.
+- **Independent tickets touch different files**, so `/bio-implement all ready` can run them in parallel. Name the files each ticket changes; when two must share a file, make one block the other.
 - **Each ticket fits one agent session**: a reviewer can read the changed lines in 15 minutes.
 - **Scientific decisions are tickets of their own** when unresolved (`bio:needs-human`), and block the pieces that depend on them.
 - **Define the final output schema in ticket 1**, or mark transitional columns, so later tickets do not rewrite earlier tests.
@@ -24,7 +25,7 @@ disable-model-invocation: true
 ## Steps
 
 1. Read the spec issue (tracker command `read an issue`, `bio-setup/references/trackers.md`), linked decision records, and GLOSSARY.md.
-2. Draft the ticket list in chat as a table: number, title, description, independent check, blocked by.
+2. Draft the ticket list in chat as a table: number, title, description, independent check, files touched, blocked by.
 3. Shape the list for the project type from `references/ticket-shapes.md` (read only your type's line). Analysis and reproduction are not ticketed by default: use `/bio-explore` and ticket only formalisation work.
 4. Ask for approval once (it covers creating and, with the `files` tracker, committing them), then create the tickets in dependency order (tracker commands `create an issue` and `link parent and blockers`) with the `bio:ticket` label and `Part of:` and `Blocked by:` references (use the tracker's own issue numbers, which are not the ticket numbers in your table: the spec is usually #1). Label tickets without open blockers `bio:ready-for-agent`.
 5. Post a checklist comment on the spec issue linking all tickets.
