@@ -23,6 +23,7 @@ Adapted from Matt Pocock's `grilling`.
 
 ## Question style
 
+- **Never settle a results-changing decision yourself.** Thresholds, filters, tolerances, normalisation, what counts as a match, and anything else that changes a number in the output belong to the human. Ask each as a chip with your recommendation first, even when working alone or in one pass. Record who decided in the decision record; "agent" is never the decider of a scientific choice.
 - **Never ask in prose.** Do not write "Q1: ... Q2: ..." or "I recommend settling Q1 and Q2 first" and move on. Every question that needs the human goes through the question tool as a selectable chip, with an "Ignore, not needed" option where that is a real choice. A question you recommend settling is a question you ask now.
 - **End every command with one clear next action.** Finish with a line starting "Next:" that names exactly one thing the user should do or type, and put any decision or missing prerequisite that blocks it (a needs-human ticket, a tool that is not installed) to the user as a chip in the same turn, not as "I can walk you through it if you like". Do not close with a list of gaps and no action.
 - **Format, every question, no exceptions:** the recommended option is the first option and its label ends with "(Recommended)".
