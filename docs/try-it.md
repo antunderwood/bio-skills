@@ -124,6 +124,7 @@ cd dl
 curl -fLO $BASE/genome/genome.fasta
 curl -fLO $BASE/illumina/fastq/test_1.fastq.gz
 curl -fLO $BASE/illumina/fastq/test_2.fastq.gz
+printf 'Source: %s\nRepository: nf-core/test-datasets, commit %s\nLicence: MIT (public test data)\n' "$BASE" "$SHA" > SOURCE.txt
 cd ..
 docker info > /dev/null && echo "docker ok"
 nextflow -version | head -3
@@ -132,10 +133,10 @@ nextflow -version | head -3
 Now start Claude Code (`claude`) in the same folder and **run `/bio-setup` first, before anything else**. Do not skip it: `/bio-scope` and the later steps depend on the answers it records in `.bio-skills.yaml`. Then type:
 
 ```text
-/bio-scope Build a small Nextflow pipeline that takes a sample sheet of paired-end FASTQ files, aligns them to the SARS-CoV-2 reference, and reports per-sample mapped read counts. Keep it minimal: no extra QC, trimming, variant calling or CI.
+/bio-scope Build a small Nextflow pipeline that takes a sample sheet of paired-end FASTQ files, aligns them to the SARS-CoV-2 reference, and reports per-sample mapped read counts. Keep it minimal: no extra QC, trimming, variant calling or CI. The test data in dl/ is public (nf-core/test-datasets, MIT licence); its source and commit are in dl/SOURCE.txt.
 ```
 
-Tell it the `SHA` above so it records exactly which test data you used. Then work through `/bio-spec`, `/bio-tickets` and `/bio-implement` (or `/bio-implement all ready` to run independent tickets in parallel).
+The request points the agent at `dl/SOURCE.txt`, so it records exactly which test data you used and treats it as public. Then work through `/bio-spec`, `/bio-tickets` and `/bio-implement` (or `/bio-implement all ready` to run independent tickets in parallel).
 
 Once the container images are downloaded, `nextflow run . -profile test,docker --outdir results_test` should finish in seconds; the first download takes longer. On an Apple silicon Mac the images run under emulation and are slower.
 
