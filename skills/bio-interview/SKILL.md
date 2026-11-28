@@ -21,6 +21,10 @@ Adapted from Matt Pocock's `grilling`.
 8. **Record decisions as you go.** Each scientific or hard-to-reverse decision becomes a draft decision record in `docs/decisions/` (status `proposed`), using the repo's template, because here decision records double as the methods section. Engineering decisions that are easy to reverse (CI, conventions, test tiers, provenance extras, file layout, tool versions) never get one: put them in one line of the spec. Only decisions that change a scientific result get a record, and a small piece of work should need about one to three. If you are about to write more than five, you have widened the scope: stop and re-check the smallest version. The human accepts a decision record (status `accepted`) when the work it supports is approved.
 9. **Stop condition.** Do not act until the human confirms shared understanding. Summarise the decisions in five to ten lines and ask for confirmation.
 
+## Thorough mode
+
+When the user types `/bio-scope thorough` (or asks to be grilled), drop the budget and follow the original grilling method: ask the whole frontier each round, ask cheap-to-change choices too instead of defaulting them, dispatch sub-agents for facts without blocking the other questions, and stop only when the frontier is empty and nothing is silently assumed. Thorough mode always uses the full path, never light.
+
 ## Question style
 
 - **Never settle a results-changing decision yourself.** Thresholds, filters, tolerances, normalisation, what counts as a match, and anything else that changes a number in the output belong to the human. Ask each as a chip with your recommendation first, even when working alone or in one pass. Record who decided in the decision record; "agent" is never the decider of a scientific choice.
@@ -30,5 +34,5 @@ Adapted from Matt Pocock's `grilling`.
 - Short, concrete, answerable. Bad: "How should we handle edge cases?" Good: "Reads with MAPQ 0: drop them (recommended, they are multi-mappers and inflate counts) or keep and flag?"
 - When the human does not know, offer to write a short questionnaire (Markdown file or a tracker issue with the `bio:needs-human` label) for the person who does, and park the branch.
 - Do not interview on things that are cheap to change later (interface shape, output layout, supported versions, file locations, test boundary). State them as defaults in the confirmation summary, where the human can correct them in one reply.
-- Keep each command to about ten questions. Spend them on scientific and hard-to-reverse choices; when a list grows past that, the rest are defaults. The budget never defers a decision that would block the first ticket (including "should we build this at all"): ask it now, while the human is here.
+- **Default budget:** about ten questions per command, spent on the choices below, with the rest stated as defaults. The budget never applies to scientific or hard-to-reverse decisions (anything that changes a number in the output, what counts as a match, the data policy, whether to build this at all): ask every one, however many there are. It only limits questions about cheap-to-change choices.
 - Do not ask about things the skills already require: a test that fails before a code change and passes after it ("change nothing else" limits the code, never that test), an independent check of expected values (`bio-tdd`), and the data policy. State them as facts; ask only when there is a real choice of how.

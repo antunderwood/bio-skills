@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # bio-scope (the planning interview)
 
-**You type this:** `/bio-scope`. The agent never starts it by itself.
+**You type this:** `/bio-scope`, or `/bio-scope thorough` (full path, no question budget; see `bio-interview`). The agent never starts it by itself.
 
 Reach shared understanding before anything is built, including about the things nobody has thought to ask yet. Uses `bio-interview` (the interview method), `bio-inspect-data` (facts from data), `bio-conventions`, and `bio-data-policy`.
 
@@ -25,7 +25,7 @@ Never skip this phase or the prior-art step, even for tasks that look obvious.
 
 1. Classify the task with the table below. It may be more than one workflow; if so, order them (e.g. analysis first, then figures).
 2. State your recommendation and the runner-up with one line each on why, then ask the user to confirm.
-3. For Analysis, Figures, Reproduction or a small Maintenance fix, **light is the default**: fold "light or full?" into the step 2 confirmation (one combined question). Recommend full instead when any of these holds:
+3. In thorough mode, skip this step: the path is full. For Analysis, Figures, Reproduction or a small Maintenance fix, **light is the default**: fold "light or full?" into the step 2 confirmation (one combined question). Recommend full instead when any of these holds:
    - more than one dataset or a few files, or data that is not public or open;
    - more than one question or deliverable, or new reusable code;
    - the result feeds a publication or a clinical-adjacent output (a figure styled to publication standard does not count; a result being submitted does).
@@ -53,8 +53,8 @@ For small, self-contained, low-stakes work. It keeps the data policy and a writt
 1. **Data policy (never skipped).** Apply `bio-data-policy`. Public, provenance-recorded data may be read as `open`: record that as one line in the note, not a decision record. If `.bio-skills.yaml` is missing, treat the repo as `restricted` and say so in the note.
 2. **Premise check and prior art, one line each** (Phase 2 items 0 and 1 only), plus one line on the reference assembly and annotation release of the data and whether they fit the question. Say whether each was looked up or is from memory and unverified.
 3. **One round of at most three questions** (separate from the combined confirmation): the question or claim; how we will know the result is right, in one line (never skipped); never ask whether to add a failing test or an independent check, since both are always required (`bio-tdd`): name the check you will use, and ask only if there is a real choice between checks; anything the data policy rules out. Skip any the request already answers.
-4. **Short note** (about ten lines, including the smallest version that answers the request and a "Not now" list; "small" or "quick" in the request is a limit) in `docs/scoping/YYYY-MM-DD-<slug>.md`: request, workflow, data and policy, premise and prior-art lines, pass criterion, decisions. No decision records (put decisions in the note or LOG.md), no spec or tickets. Analysis and Reproduction also keep the lab log (`/bio-explore`).
-5. **Ask any open question that could change or cancel the work** through the question tool (chips, recommended first, with "Ignore" where that is a real choice), never as typed "Q1, Q2" in prose. Then **hand off** to `/bio-explore`, `/bio-figure` or `/bio-tickets`. Other defects found while scoping are listed in the note as follow-ups, never added to this piece of work.
+4. **Short note** (about ten lines, with the smallest version and a "Not now" list) in `docs/scoping/YYYY-MM-DD-<slug>.md`: request, workflow, data and policy, premise and prior-art lines, pass criterion, decisions. No decision records (put decisions in the note or LOG.md), no spec or tickets. Analysis and Reproduction also keep the lab log (`/bio-explore`).
+5. **Ask any open question that could change or cancel the work** as chips (see `bio-interview`), then **hand off** to `/bio-explore`, `/bio-figure` or `/bio-tickets`. Other defects found while scoping are listed in the note as follow-ups, never added to this piece of work.
 
 **Escalate to full** the moment any of these appears:
 - the data contradicts the request;
@@ -67,7 +67,7 @@ A headline count that is fragile (for example under leave-one-out) while the con
 
 ## Phase 2: discovery sweep (things nobody has asked yet)
 
-Checklists only find what someone anticipated. This phase looks for what nobody has thought of. Do the lookups yourself first, then ask only about what remains. Aim for at most ten questions in this phase; record everything else as a finding.
+Checklists only find what someone anticipated. This phase looks for what nobody has thought of. Do the lookups yourself first, then ask only about what remains. Aim for at most ten questions here, never dropping a scientific or hard-to-reverse one; record the rest as findings. No limit in thorough mode.
 
 0. **Premise check.** If the request cites an issue, bug or claim, re-run it against the current code and read the issue's current state and last comments. If it is closed, declined, already fixed or no longer reproduces, say so and re-scope before anything else.
 1. **Prior art (always, proportionate).** Search the registries that fit the task before anything is built, and record which you skipped and why. For Maintenance this means: is it already fixed or tracked upstream, and which established tool could serve as a comparison (and is it valid at the edge case?). For Reproduction: the authors' code and data deposits, corrigenda, existing re-analyses, processed-data packages and supplementary files. Otherwise search, by kind:

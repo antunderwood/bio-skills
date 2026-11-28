@@ -36,7 +36,7 @@ Inside Claude Code:
 - For **Analysis** and **Reproduction** (examples 1 and 2), go straight to `/bio-scope`. It will offer a quick "light" path, which suits these.
 - For all the others (examples 3 to 7), **run `/bio-setup` first, before `/bio-scope`.** It asks a few questions about the project (type, data policy, who reviews the science) and writes them to `.bio-skills.yaml`.
 - Each example gives you a `/bio-scope` request in a grey box. Paste the whole line, command and text together, in one go. If the agent says it got no request text, paste the request again.
-- If the agent offers the light path and it seems right for the task, accept it.
+- If the agent offers the light path and it seems right for the task, accept it. To be asked more, type `/bio-scope thorough` instead of `/bio-scope` (full path, no question budget).
 - Wherever a step below says "run" a command, you can run it yourself or ask the agent to.
 
 ## 1. Analysis then figure: pasilla knock-down

@@ -94,6 +94,8 @@ In each repo, run `/bio-setup` once (`/bio-skills:bio-setup` if you installed th
 4. **Follow the command it suggests next.** Each command does one step and stops. Code work runs `/bio-spec`, then `/bio-tickets`, then `/bio-implement`.
 5. **Use `/bio-implement all ready` when a spec has several tickets.** Tickets with no open blockers run in parallel, each in its own worktree, with one review and one approval per wave. Plain `/bio-implement` does one ticket.
 
+Add `thorough` (`/bio-scope thorough <request>`) when you want to be grilled until nothing is assumed: the full path, every question asked, no question budget. By default the agent asks about every scientific or hard-to-reverse decision and states cheap-to-change choices as defaults, about ten questions per command.
+
 Expect to answer a handful of questions per command. Where the ticket or scoping note already states something (test boundary, independent check), the agent should proceed without asking. If it asks something it could look up, or asks twice, tell it so.
 
 ## How the skills fit together
