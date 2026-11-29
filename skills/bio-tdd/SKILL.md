@@ -7,6 +7,8 @@ description: Test-first development for bioinformatics (write a failing test, ma
 
 **The agent applies this when relevant. You do not type it.**
 
+**Write for a bioinformatician, not a software engineer**, in code comments, commit messages, pull requests, documents and chat. Say "independent check" or "expected values", never "oracle"; "test file", not "fixture"; "stand-in", not "mock" or "stub"; "restructure", not "refactor"; "gives the same result when run again", not "idempotent"; "randomised tests", not "property-based tests"; "a change broke something that worked", not "regression". If a software term is unavoidable, explain it in a few words the first time.
+
 The loop is: write a failing test, make it pass, tidy. The addition that matters most in bioinformatics is an **independent check** of the expected values. If the same agent writes the code and the expected values from one misunderstanding, the tests pass and the science is wrong.
 
 ## Independent checks (use the strongest available)
@@ -14,7 +16,7 @@ The loop is: write a failing test, make it pass, tidy. The addition that matters
 1. **Hand-verified small test input file.** Tiny input (a handful of reads, intervals, or variants) where a human computed or confirmed the expected output. The human signs off in the pull request or ticket. Strongest for logic.
 2. **Simulation with known truth.** Generate data where the answer is known by construction (simulated reads from a known genome with known variants or expression). See `bio-test-files`.
 3. **Community truth set.** e.g. GIAB for small variants, published benchmark datasets. Compare with the standard tool (e.g. `hap.py`) and a stated tolerance (the allowed numeric difference). When code compares calls with a truth set, read `references/truth-sets.md` first.
-4. **Comparison with an established tool** (bedtools, samtools, bcftools, a published package), pinned version, stated tolerance. Agreement is evidence, not proof; both can share a bug class. Run the tool on the edge case first: many tools mishandle zero-length intervals, and a tool that is wrong there cannot check them.
+4. **Comparison with an established tool** (bedtools, samtools, bcftools, a published package), pinned version, stated tolerance. Get the tool at the version already named in the request, scoping note or setup, in this order: a container already pulled or named there, then a project-local `pixi` environment from bioconda with `pixi.lock` committed, then the repo's own manager. Never `brew install`, a global conda install, or a different version; if none is available, ask which of these to use as a chip (pixi recommended). Agreement is evidence, not proof; both can share a bug class. Run the tool on the edge case first: many tools mishandle zero-length intervals, and a tool that is wrong there cannot check them.
 5. **Rules that must always hold,** tested on many generated inputs (a random-input testing library such as Python's `hypothesis` or Rust's `proptest`, or a seeded loop elsewhere). See `references/invariants.md`.
 6. **Characterisation tests** (record today's output, check it is unchanged). They prove "unchanged", never "correct". Use only to protect behaviour during refactors or ports, alongside at least one of 1 to 4.
 

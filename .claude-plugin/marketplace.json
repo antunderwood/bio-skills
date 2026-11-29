@@ -9,7 +9,7 @@
       "name": "bio-skills",
       "source": "./",
       "description": "Agent skills for bioinformatics development: scoping, specs, tickets, TDD with independent checks, data policy, and review for scientific validity.",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "category": "engineering",
       "keywords": ["bioinformatics", "tdd", "nextflow", "snakemake", "reproducibility"]
     }

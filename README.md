@@ -34,7 +34,7 @@ Small, composable skills you start yourself, adapted from Matt Pocock's [mattpoc
 
 Before using the skills on your own code, fix a planted bug in a tiny synthetic example: [`examples/taster`](examples/taster). `count_peaks.py` miscounts BED peaks on a gene because of a classic off-by-one between GTF and BED coordinates. You run `/bio-setup`, `/bio-scope`, `/bio-tickets` and `/bio-implement`, and tick off what good agent behaviour looks like: reading headers itself, freezing current output, a failing test built from hand-checked expected values, and a three-part review.
 
-Then try a real task of about 45 minutes in [docs/try-it.md](docs/try-it.md):
+Then try a real task of about 45 minutes in [docs/try-it.md](docs/try-it.md). Each example has two stages: shell commands in your terminal, then the slash commands inside Claude Code.
 
 | Example | Kind of work |
 | --- | --- |
@@ -84,7 +84,19 @@ Plugin: `claude plugin marketplace update bio-skills`, then `claude plugin updat
 
 ### After installing
 
-In each repo, run `/bio-setup` once (`/bio-skills:bio-setup` if you installed the plugin), then start any piece of work with `/bio-scope`.
+In each repo, run `/bio-setup` once (`/bio-skills:bio-setup` if you installed the plugin), then start any piece of work with `/bio-scope`. See [How to use them](#how-to-use-them).
+
+## How to use them
+
+1. **Prepare in a normal terminal**: create the project folder, download or copy the data, install dependencies. Then start your agent in that folder (`claude`). Shell commands in the docs are meant for the terminal, not for the agent prompt (inside Claude Code, a leading `!` runs one).
+2. **Run `/bio-setup` once per repo, before anything else**, unless the work is a quick Analysis, Figures or Reproduction. It records the project type, data policy and reviewer in `.bio-skills.yaml`, and every later command reads it.
+3. **Start each piece of work with `/bio-scope` and your request on the same line**, for example `/bio-scope Fix the strandedness bug in count_reads.py without changing other output`. If the agent says it got no request text, paste the request again.
+4. **Follow the command it suggests next.** Each command does one step and stops. Code work runs `/bio-spec`, then `/bio-tickets`, then `/bio-implement`.
+5. **Use `/bio-implement all ready` when a spec has several tickets.** Tickets with no open blockers run in parallel, each in its own worktree, with one review and one approval per wave. Plain `/bio-implement` does one ticket.
+
+Add `thorough` (`/bio-scope thorough <request>`) when you want to be grilled until nothing is assumed: the full path, every question asked, no question budget. By default the agent asks about every scientific or hard-to-reverse decision and states cheap-to-change choices as defaults, about ten questions per command.
+
+Expect to answer a handful of questions per command. Where the ticket or scoping note already states something (test boundary, independent check), the agent should proceed without asking. If it asks something it could look up, or asks twice, tell it so.
 
 ## How the skills fit together
 
@@ -130,7 +142,7 @@ Commands you type:
 | `/bio-scope` | Start here for any work: classifies the task into one of eight workflows (package, Rust tool, pipeline, analysis, figures, maintenance, reproduction, web app), checks for surprises (prior art, data problems, cost of being wrong), then interviews you through the workflow checklist |
 | `/bio-spec` | Conversation to a GitHub spec issue with scientific requirements |
 | `/bio-tickets` | Spec to thin end-to-end tickets that say which must finish first |
-| `/bio-implement` | Ticket to tested code to three-part review to pull request |
+| `/bio-implement` | One ticket, or `all ready` (parallel waves), to tested code, three-part review and pull request |
 | `/bio-explore` | Step 1 of an analysis or reproduction: exploratory work under a lab log, until a result matters |
 | `/bio-formalise` | Step 2, after `/bio-explore`: turns its exploratory code into a tested module or pipeline step |
 | `/bio-figure` | Claim to publication figure with source data |
