@@ -68,7 +68,7 @@ _Avoid_: Spine, Pipeline (reserved for the Pipeline workflow)
 
 **Independent check**:
 A source of expected values that does not come from the implementer alone, so tests cannot merely confirm the implementer's own misunderstanding. Ranked strongest to weakest: hand-verified test file, simulation with known truth, community truth set, comparison with an established tool, test of a rule that must always hold, characterisation test.
-_Avoid_: Reference values, golden values
+_Avoid_: Oracle, reference values, golden values
 
 **Characterisation test**:
 A test that freezes current output to prove "unchanged", never "correct"; the weakest level of independent check and never sufficient alone.

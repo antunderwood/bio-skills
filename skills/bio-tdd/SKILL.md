@@ -7,6 +7,8 @@ description: Test-first development for bioinformatics (write a failing test, ma
 
 **The agent applies this when relevant. You do not type it.**
 
+Say "independent check" (or "expected values"), never "oracle", in code, comments, commit messages, documents and chat: readers outside software testing do not know the term.
+
 The loop is: write a failing test, make it pass, tidy. The addition that matters most in bioinformatics is an **independent check** of the expected values. If the same agent writes the code and the expected values from one misunderstanding, the tests pass and the science is wrong.
 
 ## Independent checks (use the strongest available)
