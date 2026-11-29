@@ -30,3 +30,4 @@ Review has three axes, run in parallel by separate reviewer agents. The third ax
 - A blocker that widens the ticket's scope holds the merge until a follow-up ticket exists and is linked.
 - Reviewers do not edit code. The implementer fixes or explains.
 - For high-stakes changes (anything feeding a publication or clinical-adjacent output), recommend a human scientific reviewer in addition.
+- Write for a bioinformatician, not a software engineer: plain words, no jargon such as "oracle" or "fixture" (word list in `bio-tdd`).

@@ -40,3 +40,4 @@ Write the issue body with exactly these sections:
 3. If scientific decisions need sign-off, add the `bio:science-review` label. Do not mention or assign anyone unless the user asks.
 4. Link the decision records and GLOSSARY.md changes. Commit those files on a branch named `spec/<short-name>` and land it through a review request (tracker command `open a review request`). Edge cases (files tracker, no remote yet) are in `bio-setup/references/trackers.md`.
 5. End with one line, "Next: `/bio-tickets`", after asking any blocking question as a chip.
+- Write for a bioinformatician, not a software engineer: plain words, no jargon such as "oracle" or "fixture" (word list in `bio-tdd`).

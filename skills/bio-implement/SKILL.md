@@ -42,3 +42,4 @@ Run a single ticket exactly as the Steps below say.
 - Do only what the ticket says. No extra features, reports, provenance files, documentation, benchmark or real-data runs, or new dependencies the ticket does not name. Useful extras go in the PR as suggested follow-ups, not in the diff.
 - Never weaken or delete a failing test to get green. If a test is wrong, say so and ask.
 - Never update expected values to match new output without stating why the old values were wrong.
+- Write for a bioinformatician, not a software engineer: plain words, no jargon such as "oracle" or "fixture" (word list in `bio-tdd`).

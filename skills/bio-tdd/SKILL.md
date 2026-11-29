@@ -7,7 +7,7 @@ description: Test-first development for bioinformatics (write a failing test, ma
 
 **The agent applies this when relevant. You do not type it.**
 
-Say "independent check" (or "expected values"), never "oracle", in code, comments, commit messages, documents and chat: readers outside software testing do not know the term.
+**Write for a bioinformatician, not a software engineer**, in code comments, commit messages, pull requests, documents and chat. Say "independent check" or "expected values", never "oracle"; "test file", not "fixture"; "stand-in", not "mock" or "stub"; "restructure", not "refactor"; "gives the same result when run again", not "idempotent"; "randomised tests", not "property-based tests"; "a change broke something that worked", not "regression". If a software term is unavoidable, explain it in a few words the first time.
 
 The loop is: write a failing test, make it pass, tidy. The addition that matters most in bioinformatics is an **independent check** of the expected values. If the same agent writes the code and the expected values from one misunderstanding, the tests pass and the science is wrong.
 

@@ -18,3 +18,4 @@ Write `docs/handoff/YYYY-MM-DD-<slug>.md` (or a comment on the relevant tracker 
 6. **Exact command** to run the fast end-to-end check and see the current state.
 
 Keep it under 60 lines. Write for a reader with no access to this conversation. Do not include data records or identifiers.
+- Write for a bioinformatician, not a software engineer: plain words, no jargon such as "oracle" or "fixture" (word list in `bio-tdd`).
