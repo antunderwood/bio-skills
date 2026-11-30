@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="#see-what-the-skills-produce">Worked examples</a> ·
   <a href="#try-it-in-15-minutes">Try it</a> ·
   <a href="#install">Install</a> ·
   <a href="#how-the-skills-fit-together">How it works</a> ·
@@ -29,6 +30,29 @@ Small, composable skills you start yourself, adapted from Matt Pocock's [mattpoc
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/skill-flow-dark.svg">
   <img alt="Skill flow: /bio-setup once, then /bio-scope picks one of three routes (build or change code; answer a question or reproduce a paper; make a figure). Code routes end in the /bio-implement quality gate: failing test, independent check, three-part review." src="docs/figures/skill-flow-light.svg">
 </picture>
+
+## See what the skills produce
+
+New here? Read a finished project before you install anything. Each repository below was built in Claude Code with these skills by one bioinformatician answering the agent's questions. They are worked examples, not maintained tools, and they were built while 0.6.0 was being finished, so the questions you see may differ slightly from the released version.
+
+| Repository | Task | What it shows | Start with |
+| --- | --- | --- | --- |
+| [rust-flagstat](https://github.com/antunderwood/rust-flagstat) | Port `samtools flagstat` to Rust (try-it example 5) | The port route: the reference tool is characterised first, expected values come from samtools itself, and review found a real difference (samtools prints `73.37%` where plain division gives `73.38%`) | [`docs/bio-skills-walkthrough.md`](https://github.com/antunderwood/rust-flagstat/blob/main/docs/bio-skills-walkthrough.md) |
+| [trial-sarscov2-pipeline](https://github.com/antunderwood/trial-sarscov2-pipeline) | A small Nextflow pipeline counting mapped reads (try-it example 3) | An ambiguous metric ("mapped read count") pinned down before any code, a first test that could not tell the metrics apart until review caught it, and tickets run in parallel | [`docs/bio-skills-walkthrough.md`](https://github.com/antunderwood/trial-sarscov2-pipeline/blob/main/docs/bio-skills-walkthrough.md) |
+| [rust-mapper](https://github.com/antunderwood/rust-mapper) | A short-read mapper with its own FM-index, to learn how mapping works (not from try-it) | The whole chain on a fresh idea, from an empty repository through scoping, spec, tickets, building, a second scoping round and a benchmark, ending in an honest result (6 to 7 times slower than BWA-MEM2 at 1 Mb, stated plainly) | [`docs/bio-skills-walkthrough.md`](https://github.com/antunderwood/rust-mapper/blob/main/docs/bio-skills-walkthrough.md) |
+
+### How to judge the skills from these repositories (about 20 minutes)
+
+1. **Read one walkthrough's command table.** It lists each command, what it produced and what you were asked. This is the cost and the shape of the process.
+2. **Open the scoping note** in `docs/scoping/` and look for the "Not now" list. This is how a "small" request stays small.
+3. **Open one decision record** in `docs/decisions/`. Ask whether it is a choice you would want to make yourself, and whether it is written in words you can read.
+4. **Open one ticket** in `docs/issues/`. Each names its independent check (where the expected values come from) and ends with a Result section.
+5. **Find "What the skills caught"** in the walkthrough and ask whether you would have caught each item. This is the evidence for the skills, and it is also where they are weakest: it is one run each.
+6. **Check a claim yourself.** For rust-flagstat run `cargo test`; for the pipeline run `nf-test test`; for rust-mapper run the tests (see its README).
+
+Three things to weigh. The example 3 walkthrough counts about 45 questions answered over several days, about 12 of them "commit now, and as which author?". The skills add checks and documents you would not normally write. And there is still no evidence that they improve results beyond these runs. If those costs are not worth it for your work, `/bio-scope` still has a light path.
+
+When you are ready to try it yourself, start with the 15-minute taster below.
 
 ## Try it in 15 minutes
 
