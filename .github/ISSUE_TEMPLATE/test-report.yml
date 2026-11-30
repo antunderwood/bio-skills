@@ -1,0 +1,39 @@
+name: Test report
+description: You ran a skill and want to tell us how it went (good or bad).
+labels: [needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing. Do not post patient records, human-subject, controlled-access or unpublished data. Share headers, aggregates, or synthetic or public examples only, and redact paths, sample IDs and names. Check any transcript before pasting it.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill and command
+      placeholder: "/bio-scope, /bio-implement all ready"
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      placeholder: "Claude Code, plugin version"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and the step where it went wrong
+    validations:
+      required: true
+  - type: textarea
+    id: caught
+    attributes:
+      label: What it caught that you would have missed
+      description: Optional, but useful evidence.
