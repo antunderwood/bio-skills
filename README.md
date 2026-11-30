@@ -72,7 +72,7 @@ Then try a real task of about 45 minutes in [docs/try-it.md](docs/try-it.md). Ea
 
 ## Install
 
-The repo is private, so you need GitHub access first (`gh auth login`, or an SSH key on your account). Pick one method per agent, because installing both gives you every skill twice.
+Pick one method per agent, because installing both gives you every skill twice.
 
 ### Claude Code (plugin, updates itself)
 
