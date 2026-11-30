@@ -1,12 +1,10 @@
 # Bio Skills: Agent Skills for Bioinformatics Development
 
-Last updated 21 Nov 2026 (version 0.4.2)
-
 The skills in `skills/` are the source of truth for what each skill does. This document explains why the set exists and how the pieces fit together, and points to the skills for detail.
 
 ## Purpose and scope
 
-Bio Skills is a set of 28 small, composable agent skills for building bioinformatics software and analyses, adapted from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills). It keeps his core moves (interview the human before building, a shared glossary, tight feedback loops, thin end-to-end pieces, modules with small interfaces, review against the spec) and changes them where bioinformatics differs.
+Bio Skills is a set of small agent skills for building bioinformatics software and analyses, adapted from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills). It keeps his core moves (interview the human before building, a shared glossary, tight feedback loops, thin end-to-end pieces, modules with small interfaces, review against the spec) and changes them where bioinformatics differs.
 
 Three differences drive every adaptation:
 
@@ -43,7 +41,7 @@ Five rules hold across every skill:
 
 ## Skill catalogue
 
-The set has 10 user-invoked skills and 18 model-invoked skills, of which 8 are stack skills (the skill for one language or engine, chosen by project type). A user-invoked skill may call any model-invoked skill but never another user-invoked skill; it suggests the next one instead, so the human stays in control of each step.
+Skills are either user-invoked or model-invoked. Some of the model-invoked ones are stack skills (the skill for one language or engine, chosen by project type). A user-invoked skill may call any model-invoked skill but never another user-invoked skill; it suggests the next one instead, so the human stays in control of each step.
 
 **User-invoked (you type the command)**
 
@@ -70,7 +68,7 @@ The set has 10 user-invoked skills and 18 model-invoked skills, of which 8 are s
 | `bio-conventions` | Coordinates, builds, contig names, strand, IDs, units at every boundary | new |
 | `bio-tdd` | Write a failing test, make it pass, tidy, with six levels of independent check | tdd |
 | `bio-test-files` | Hand-written, simulated-with-truth, or public-subsample test input files | new |
-| `bio-diagnose` | Signal first, shrink to a region or record, conventions check, regression test | diagnosing-bugs |
+| `bio-diagnose` | Signal first, shrink to a region or record, conventions check, a test that keeps the bug fixed | diagnosing-bugs |
 | `bio-review` | Engineering, spec and scientific-validity axes as separate reviewing agents | code-review |
 | `bio-repro` | Pinned environments, reference checksums, seeds, provenance | new |
 | `bio-module-design` | Modules with small interfaces: readers, domain types, pure science functions | codebase-design |
@@ -193,7 +191,7 @@ An engine-neutral contract (`skills/bio-scope/references/pipeline-contract.md`) 
 
 This is where a spec-first workflow does not fit: it would lock in assumptions before the data has been seen. Analysis runs in two phases: explore under a lab log, then formalise what matters into tested code.
 
-**Phase A: explore** (`/bio-explore`). A short interview (at most five questions) fixes the question as a falsifiable statement, the design and confounders, and what result would change the conclusion. Each step is written to `analysis/LOG.md` before it runs. Before any model is fitted, condition is cross-tabulated against every technical covariate (an aliased covariate means "not separable"), and a plan freezes the contrast, filters, controls and robustness checks. Every result gets positive and negative controls and a fixed set of robustness checks, reported as a range. The log counts every comparison tried and labels any post hoc change.
+**Phase A: explore** (`/bio-explore`). A short interview fixes the question as a falsifiable statement, the design and confounders, and what result would change the conclusion. Each step is written to `analysis/LOG.md` before it runs. Before any model is fitted, condition is cross-tabulated against every technical covariate (an aliased covariate means "not separable"), and a plan freezes the contrast, filters, controls and robustness checks. Every result gets positive and negative controls and a fixed set of robustness checks, reported as a range. The log counts every comparison tried and labels any post hoc change.
 
 **Phase B: formalise** (`/bio-formalise`), triggered when a result will be published, reused, or fed into a pipeline. It lists every implicit decision as a decision record or a `bio:needs-human` question, freezes current outputs with a snapshot test so restructuring cannot silently change results, adds at least one independent check (a snapshot proves "unchanged", not "right"), then rebuilds the code in tested pieces. The result's log entry becomes `pre-specified` only if the plan was logged before any outcome was viewed, and `confirmed` only if also tested on data not used to form the hypothesis; otherwise it stays `exploratory`.
 
@@ -218,7 +216,7 @@ All figures in one paper use one language and one style file unless a decision r
 
 ## Maintenance workflow: maintaining existing code
 
-Changing code that already exists, in any stack: a bug fix, a refactor or an extension. **Record current behaviour before you change it**: current output is the first independent check, and every intentional change is a decision record.
+Changing code that already exists, in any stack: a bug fix, a restructure or an extension. **Record current behaviour before you change it**: current output is the first independent check, and every intentional change is a decision record.
 
 1. `/bio-scope` asks what must not change, whether outputs may change numerically, and which tests exist. `bio-inspect-data` and `bio-conventions` check the code's real conventions against its documentation, because old code often disagrees with its own README.
 2. `bio-module-design` runs as a survey first: agree the test boundaries before any edit.
@@ -226,7 +224,7 @@ Changing code that already exists, in any stack: a bug fix, a refactor or an ext
 4. Each behaviour change ships with a test pinning the new behaviour and, if the old behaviour was wrong, an independent check showing why.
 5. Anything that changes numeric output gets a changelog entry.
 
-**Where it usually goes wrong:** a refactor that silently changes numeric output; a fix to one convention that breaks a downstream consumer; snapshot tests that freeze a bug and then defend it.
+**Where it usually goes wrong:** a restructure that silently changes numeric output; a fix to one convention that breaks a downstream consumer; snapshot tests that freeze a bug and then defend it.
 
 ## Reproduction workflow: reproducing a published result
 
@@ -245,7 +243,7 @@ Agreement with a paper shows the method was followed, not that the paper is righ
 
 A page that shows or computes on biological data in the browser, with no backend: a results explorer (shipped, precomputed public data) or a public calculator (a small file or typed input processed locally). The main path applies, with `bio-webapp` as the stack skill, and **all web-app rules live in that skill**; this section only explains the shape.
 
-1. `/bio-scope` makes the privacy decision first: no backend, and a data-flow policy (by default nothing leaves the browser; otherwise requests only to named public services, never carrying user data). This is recorded as a decision record (the decision record written during the scoping interview), superseded by a new one if the policy changes or a backend is ever proposed.
+1. `/bio-scope` makes the privacy decision first: no backend, and a data-flow policy (by default nothing leaves the browser; otherwise requests only to named public services, never carrying user data). This is recorded as a decision record, superseded by a new one if the policy changes or a backend is ever proposed.
 2. The first ticket is a thin end-to-end first version: starter skeleton, one hand-checked test file, one rendered number.
 3. The single test boundary is a browser test against the built app, which also enforces the data-flow policy.
 

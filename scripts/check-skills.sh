@@ -126,9 +126,7 @@ for h in $hits; do fail "$h: stale workflow or skill count"; done
 # 3. Counts, derived from the repo (skill folders, rows of the README kinds-of-work table).
 has_section README.md '### The @W@ kinds of work'
 says README.md 'one of @W@ workflows'
-says README.md '@S@ skills in all'
 says docs/design.md '@W@ kinds of work, called workflows'
-says docs/design.md '@S@ small, composable agent skills'
 says docs/design.md 'Skill flow: @W@ workflows'
 says docs/design.md '@W@ workflows share one quality gate'
 in_sec docs/design.md '### Decided' '@W@ workflows; Maintenance'
@@ -166,7 +164,6 @@ in_section $G '## Phase 1' 'record it as uncovered and stop'
 line_in_section skills/bio-scope/references/workflow-checklists.md '## Checklists' '^[*][*]Web app:[*][*] read `bio-webapp`' "the Web app checklist telling the agent to read bio-webapp"
 in_section skills/bio-scope/references/workflow-checklists.md '## Checklists' 'as a decision record'
 line_in_section skills/bio-scope/references/workflow-checklists.md '## Checklists' 'no `docs/decisions` yet.*skills/bio-setup/references/decision-template[.]md' "the decision-template pointer for a repo with no docs/decisions"
-in_section docs/design.md '## Web app workflow' 'decision record written during the scoping interview'
 
 # 6. bio-webapp: the body keeps the core. Deploy, Accessibility and theming and Shipped data
 # provenance live in references/, with one pointer line each in the body's References section.

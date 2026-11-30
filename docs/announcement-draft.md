@@ -1,6 +1,6 @@
 # Announcement draft (v0.1)
 
-Not yet published. The repo is private; it must be made public first.
+Not yet published. The repo is public.
 
 ## Post
 
@@ -37,6 +37,6 @@ Issues and pull requests are welcome. Licence: MIT.
 
 ## Before posting
 
-- Make the repo public (it is private now) and check that install commands work for someone without access to your account.
+- Check that the install commands work for someone without access to your account.
 - Have one other person run a kind with a real question tool.
 - Check the claims above against `docs/smoke-test.md` and `docs/review.md` once more.

@@ -238,7 +238,7 @@ To get the most out of it, do not look up the upstream fix until you have finish
 Now start Claude Code (`claude`) in the same folder and **run `/bio-setup` first, before anything else**. Do not skip it: `/bio-scope` and the later steps depend on the answers it records in `.bio-skills.yaml`. Then type:
 
 ```text
-/bio-scope pyfaidx in dl/pyfaidx reports the wrong coordinates for part of a reversed sequence: `Fasta('tests/data/chr17.hg19.part.fa')['chr17'][100:110].reverse[8:2:-1]` is labelled chr17:99-112, but it is 6 bases taken from chr17:101-110, and slicing it again raises a length error. Fix it without changing any other behaviour. Keep it minimal: no refactoring or extra tests beyond the fix.
+/bio-scope pyfaidx in dl/pyfaidx reports the wrong coordinates for part of a reversed sequence: `Fasta('tests/data/chr17.hg19.part.fa')['chr17'][100:110].reverse[8:2:-1]` is labelled chr17:99-112, but it is 6 bases taken from chr17:101-110, and slicing it again raises a length error. Fix it without changing any other behaviour. Keep it minimal: no restructuring or extra tests beyond the fix.
 ```
 
 Then `/bio-tickets` (a small fix needs no spec, and should be one ticket) and `/bio-implement`. The ticket should first record the library's current output, then fix the bug.
