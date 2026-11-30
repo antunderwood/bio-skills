@@ -210,6 +210,10 @@ Out of scope: machine-learning model development, web services with a backend, d
 
 </details>
 
+## Report a problem or contribute
+
+This is an early release and needs testing. Open an issue using the "Test report" form to say where a skill asked too much, too little or the wrong thing, or what it caught that you would have missed. Do not post patient, human-subject, controlled-access or unpublished data. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose a change.
+
 ## Licence and credit
 
 MIT, see [LICENSE](LICENSE). The approach (interviews, GLOSSARY.md, decision records, thin end-to-end tickets, test-first development at agreed test boundaries, small modules with simple interfaces, three-part review) is adapted from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills), also MIT. The text of these skills is new.

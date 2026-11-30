@@ -1,0 +1,33 @@
+name: Change proposal
+description: Propose a change to a skill or the docs, before opening a pull request.
+labels: [needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not post patient records, human-subject, controlled-access or unpublished data. See CONTRIBUTING.md.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The real, repeated problem
+      description: What went wrong, in which skill, and how often. Describe the problem, not only the fix.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A transcript or worked example where the current wording fails.
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checks
+      options:
+        - label: It keeps the composition rule (a skill you type never calls another skill you type).
+        - label: It does not weaken the data policy.
