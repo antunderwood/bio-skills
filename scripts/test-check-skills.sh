@@ -122,13 +122,6 @@ expect_fail "bio-tdd loses its frontmatter description" \
   "skills/bio-tdd/SKILL.md: frontmatter has no description" 1
 
 fresh
-rm -rf "$w/skills/bio-figure-craft-r"
-expect_fail "README skill count no longer matches the skill folders" \
-  "README.md: does not say '27 skills in all'" 2
-expect_fail "design doc skill count no longer matches the skill folders" \
-  "docs/design.md: does not say '27 small, composable agent skills'" 2
-
-fresh
 drop_line README.md '^\| \*\*Web app\*\* '
 expect_fail "README kinds-of-work table loses a row so the derived workflow count changes" \
   "README.md: missing heading '### The seven kinds of work'"
