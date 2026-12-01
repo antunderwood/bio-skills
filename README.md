@@ -19,6 +19,8 @@
 
 A set of small skills for Claude Code and other coding agents. You start each one yourself. They are adapted from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills) for the problems that matter in bioinformatics. What they produce (a glossary, decision records, specs and tickets) is saved in your own repository.
 
+https://github.com/user-attachments/assets/39cb7d71-c7d9-4a16-8d1d-8629c7c87d9b
+
 | What goes wrong | What the skills do |
 | --- | --- |
 | **Silently wrong results:** a genome build, coordinate system or contig name crosses a boundary unconverted | Read every input's header first, carry the build and annotation release through the code, and stop when they disagree |
